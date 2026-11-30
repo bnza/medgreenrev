@@ -25,10 +25,4 @@ export type ResourceConfig = {
 }
 
 export type StratigraphicUnitRelationshipKey =
-  | 'c'
-  | 'C'
-  | 'e'
-  | 'f'
-  | 'F'
-  | 'x'
-  | 'X'
+  'c' | 'C' | 'e' | 'f' | 'F' | 'x' | 'X'

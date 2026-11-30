@@ -13,14 +13,14 @@ import { isEmptyObject } from '~/utils'
  * - `set`: splits an incoming payload (e.g. emitted by `@clone`) back into
  *   the two regle sub-forms, so the duplicate flow re-populates both pieces.
  */
-export const useCreateAbsDatingAnalysisItem = <Base extends Record<string, any>>(
-  r$: {
-    $value: {
-      base: Base
-      absDating: AbsoluteDatingRequestItem
-    }
-  },
-) => {
+export const useCreateAbsDatingAnalysisItem = <
+  Base extends Record<string, any>,
+>(r$: {
+  $value: {
+    base: Base
+    absDating: AbsoluteDatingRequestItem
+  }
+}) => {
   type Composed = Base & {
     absDatingAnalysis: AbsoluteDatingRequestItem | null
   }
@@ -33,9 +33,11 @@ export const useCreateAbsDatingAnalysisItem = <Base extends Record<string, any>>
       return base
     },
     set: (payload) => {
-      const { absDatingAnalysis, ...rest } = (payload ?? {}) as Partial<Composed>
+      const { absDatingAnalysis, ...rest } = (payload ??
+        {}) as Partial<Composed>
       r$.$value.base = rest as unknown as Base
-      r$.$value.absDating = (absDatingAnalysis ?? {}) as AbsoluteDatingRequestItem
+      r$.$value.absDating = (absDatingAnalysis ??
+        {}) as AbsoluteDatingRequestItem
     },
   })
   return { item }

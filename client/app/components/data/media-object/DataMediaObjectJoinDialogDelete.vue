@@ -47,7 +47,12 @@ const submit = async () => {
               Deleting
             </v-col>
             <v-col cols="6">
-              <v-progress-linear color="warning" height="6" indeterminate rounded />
+              <v-progress-linear
+                color="warning"
+                height="6"
+                indeterminate
+                rounded
+              />
             </v-col>
           </v-row>
         </v-container>
@@ -55,8 +60,8 @@ const submit = async () => {
           <v-row class="fill-height justify-center align-content-center">
             <v-col class="text-body-large text-center" cols="12">
               <v-icon icon="fas fa-triangle-exclamation" color="error" />
-              <br>
-              <br>
+              <br />
+              <br />
               Are you sure you want to delete this media object association?
             </v-col>
           </v-row>

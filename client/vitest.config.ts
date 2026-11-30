@@ -4,9 +4,9 @@ import { resolve } from 'path'
 export default defineVitestConfig({
   test: {
     alias: {
-      '~~': resolve(__dirname, './'),
-      '~': resolve(__dirname, './app'),
-      '@fixtures': resolve(__dirname, './tests/fixtures'),
+      '~~': resolve(import.meta.dirname, './'),
+      '~': resolve(import.meta.dirname, './app'),
+      '@fixtures': resolve(import.meta.dirname, './tests/fixtures'),
     },
     environment: 'nuxt',
     // You can also use 'jsdom' or 'happy-dom' for lighter tests

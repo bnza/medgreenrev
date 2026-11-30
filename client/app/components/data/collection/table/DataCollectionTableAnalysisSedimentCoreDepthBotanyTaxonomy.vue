@@ -15,7 +15,7 @@ const props = defineProps<{
   parent?: ResourceParent<'analysisSedimentCoreDepthBotany'>
 }>()
 const { id: parentId } = useResourceParent(props.parent)
-const { appPath, labels } = useResourceConfig(props.path)
+const { appPath } = useResourceConfig(props.path)
 const { deleteDialogState } = storeToRefs(
   useResourceDeleteDialogStore(
     '/api/data/analyses/sediment_core_depth_botany_taxonomies/{id}',

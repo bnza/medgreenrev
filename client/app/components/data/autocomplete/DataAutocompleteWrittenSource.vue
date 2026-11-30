@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { ApiResourcePath } from '~~/types'
-import { boolean } from '@regle/rules'
 
 const model = defineModel<string>()
 

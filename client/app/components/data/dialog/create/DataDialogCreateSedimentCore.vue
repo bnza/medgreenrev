@@ -21,9 +21,9 @@ const { item } = useCreateBaseItem(r$)
 </script>
 
 <template>
-  <data-dialog-create :item :path :regle="r$"  @refresh="emit('refresh')">
+  <data-dialog-create :item :path :regle="r$" @refresh="emit('refresh')">
     <template #default="{ duplicateItem }">
-      <data-item-form-create-sediment-core :parent :duplicate-item/>
+      <data-item-form-create-sediment-core :parent :duplicate-item />
     </template>
   </data-dialog-create>
 </template>

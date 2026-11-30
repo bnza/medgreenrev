@@ -5,7 +5,7 @@ import type { GetItemResponseMap } from '~~/types'
 const { panels } = storeToRefs(
   useResourceUiStore('/api/data/sediment_core_depths/{id}'),
 )
-const props = defineProps<{
+defineProps<{
   item: GetItemResponseMap['/api/data/sediment_core_depths/{id}']
 }>()
 </script>
@@ -28,46 +28,37 @@ const props = defineProps<{
             </v-col>
             <v-col cols="3" class="px-2">
               <v-checkbox
-                  :model-value="item.microCharcoal"
-                  label="microcharcoal"
+                :model-value="item.microCharcoal"
+                label="microcharcoal"
               />
             </v-col>
             <v-col cols="3" class="px-2">
               <v-checkbox
-                  :model-value="item.organicChemistry"
-                  label="organic chemistry"
+                :model-value="item.organicChemistry"
+                label="organic chemistry"
               />
             </v-col>
             <v-col cols="3" class="px-2">
-              <v-checkbox
-                  :model-value="item.oslDating"
-                  label="OSL dating"
-              />
+              <v-checkbox :model-value="item.oslDating" label="OSL dating" />
             </v-col>
           </v-row>
           <v-row>
             <v-col cols="3" class="px-2">
-              <v-checkbox
-                  :model-value="item.phytoliths"
-                  label="phytoliths"
-              />
+              <v-checkbox :model-value="item.phytoliths" label="phytoliths" />
             </v-col>
             <v-col cols="3" class="px-2">
               <v-checkbox
-                  :model-value="item.phytoliths"
-                  label="plant micro-remains"
+                :model-value="item.phytoliths"
+                label="plant micro-remains"
               />
             </v-col>
             <v-col cols="3" class="px-2">
-              <v-checkbox
-                  :model-value="item.pollen"
-                  label="pollen"
-              />
+              <v-checkbox :model-value="item.pollen" label="pollen" />
             </v-col>
             <v-col cols="3" class="px-2">
               <v-checkbox
-                  :model-value="item.sedimentaryDna"
-                  label="sedimentaryDna"
+                :model-value="item.sedimentaryDna"
+                label="sedimentaryDna"
               />
             </v-col>
           </v-row>

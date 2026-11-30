@@ -6,8 +6,7 @@ export default {
     PiniaColadaRetry({
       retry: (failureCount: number, error: unknown) => {
         const e = error as
-          | { status?: number; data?: { message?: string } }
-          | undefined
+          { status?: number; data?: { message?: string } } | undefined
         if (e?.status === 401 && e?.data?.message === 'Expired JWT Token') {
           console.log('retry')
           return failureCount < 2

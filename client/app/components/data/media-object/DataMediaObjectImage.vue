@@ -50,7 +50,11 @@ defineEmits<{
   >
     <template #placeholder>
       <v-row class="fill-height justify-center align-content-center">
-        <v-progress-circular v-if="mediaThumbnailUrl" color="warning" indeterminate />
+        <v-progress-circular
+          v-if="mediaThumbnailUrl"
+          color="warning"
+          indeterminate
+        />
         <v-icon v-else :icon="icon" :size="iconSize" :color="iconColor" />
       </v-row>
     </template>

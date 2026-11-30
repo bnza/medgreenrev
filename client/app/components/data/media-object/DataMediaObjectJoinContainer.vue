@@ -95,7 +95,12 @@ const { deletingMediaObjectJoinItem, isCreateDialogOpen } = mediaObjectJoin
         />
       </v-col>
     </v-row>
-    <v-row class="align-center justify-center" v-else no-gutters style="height: 200px">
+    <v-row
+      class="align-center justify-center"
+      v-else
+      no-gutters
+      style="height: 200px"
+    >
       <v-empty-state>
         <template #text>
           <p class="text-body-medium text-grey-lighten-1 pa-1">

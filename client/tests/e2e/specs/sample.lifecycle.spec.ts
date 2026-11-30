@@ -30,14 +30,13 @@ test.describe('Sample lifecycle', () => {
         .click()
       await page.getByRole('option', { name: 'Nivar' }).first().click() // Select first available site
 
-        // await page.keyboard.press('Tab')
-
+      // await page.keyboard.press('Tab')
 
       // Fill stratigraphic unit field (using autocomplete)
       await collectionPom.dataDialogCreate.form
         .getByLabel('stratigraphic unit')
         .click()
-      await page.getByRole('option', {name: /NI\./}).first().click() // Select first available stratigraphic unit
+      await page.getByRole('option', { name: /NI\./ }).first().click() // Select first available stratigraphic unit
 
       await collectionPom.dataDialogCreate.form.getByLabel('type').click()
       await page.getByRole('option', { name: /coal/ }).first().click()
@@ -114,7 +113,7 @@ test.describe('Sample lifecycle', () => {
       await collectionPom.dataDialogCreate.form
         .getByLabel('stratigraphic unit')
         .click()
-      await page.getByRole('option', {name: /NI\./}).first().click() // Select first available stratigraphic unit
+      await page.getByRole('option', { name: /NI\./ }).first().click() // Select first available stratigraphic unit
 
       await collectionPom.dataDialogCreate.form.getByLabel('type').click()
       await page.getByRole('option', { name: /coal/ }).first().click()

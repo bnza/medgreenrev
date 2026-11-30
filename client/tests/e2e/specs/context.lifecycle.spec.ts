@@ -36,7 +36,9 @@ test.describe('Context lifecycle', () => {
         .click()
       await page.getByRole('option', { name: /NI\./ }).first().click() // Select first available stratigraphic unit
 
-      await collectionPom.dataDialogCreate.form.getByLabel('type', {exact: true}).fill('fill')
+      await collectionPom.dataDialogCreate.form
+        .getByLabel('type', { exact: true })
+        .fill('fill')
 
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'name' })
@@ -107,7 +109,9 @@ test.describe('Context lifecycle', () => {
         .click()
       await page.getByRole('option', { name: /NI\./ }).first().click() // Select first available stratigraphic unit
 
-      await collectionPom.dataDialogCreate.form.getByLabel('type', {exact: true}).fill('fill')
+      await collectionPom.dataDialogCreate.form
+        .getByLabel('type', { exact: true })
+        .fill('fill')
 
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'name' })

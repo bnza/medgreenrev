@@ -10,7 +10,6 @@ import type {
   GetItemResponseMap,
   Iri,
   PatchItemPath,
-  PostCollectionPath,
 } from '~~/types'
 import type { DuplicablePostCollectionPath } from '~/utils'
 import { isDuplicablePostCollectionPath } from '~/utils'
@@ -25,7 +24,7 @@ defineSlots<{
   default(): any
 }>()
 
-const { findApiResourcePath, isPostOperationPath } = useOpenApiStore()
+const { findApiResourcePath } = useOpenApiStore()
 
 // Resolve the POST collection path for this resource, used to key the
 // create/duplicate dialog store. Falls back to `undefined` when the resource

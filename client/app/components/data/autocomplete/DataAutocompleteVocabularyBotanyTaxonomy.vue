@@ -30,7 +30,9 @@ const emit = defineEmits<{
   >
     <template #item="{ item, props: slotProps }">
       <v-list-item v-if="item.level" v-bind="slotProps" :title="undefined">
-        <span v-if="item.englishName" class="text-grey-darken-1">{{item.englishName}}</span>
+        <span v-if="item.englishName" class="text-grey-darken-1">{{
+          item.englishName
+        }}</span>
         <br v-if="item.englishName" />
         <span class="text-grey-darken-1">{{ item.level }}</span>
         - {{ item.flat.value }}

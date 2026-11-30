@@ -12,8 +12,7 @@ import type {
 type TaxonomyRef = { '@id': Iri }
 
 type TaxonomyItem =
-  | GetCollectionMemberResponseMap['/api/vocabulary/zoo/taxonomies']
-  | TaxonomyRef
+  GetCollectionMemberResponseMap['/api/vocabulary/zoo/taxonomies'] | TaxonomyRef
 
 const props = defineProps<{
   items?: TaxonomyItem[]

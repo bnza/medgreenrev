@@ -13,14 +13,18 @@ export function useAutocompleteQuery(
 
   const requestOptions = computed(() => ({
     query: {
-      ...queryParams?.value ?? {},
+      ...(queryParams?.value ?? {}),
       ...(search.value && { search: search.value }),
       ...(grantedOnly && { granted: grantedOnly }),
     },
   }))
 
   const queryOptions = defineQueryOptions((_search: Ref<string>) => ({
-    key: QUERY_KEYS.bySearch(_search.value ?? '', grantedOnly, queryParams?.value),
+    key: QUERY_KEYS.bySearch(
+      _search.value ?? '',
+      grantedOnly,
+      queryParams?.value,
+    ),
     query: () => getCollectionOperation.request(requestOptions.value),
   }))
 

@@ -58,7 +58,10 @@ const redirectToCollectionPath = useRedirectToCollectionPath(path)
             }"
           />
         </v-tabs-window-item>
-        <v-tabs-window-item value="botanicalAnalyses" data-testid="tab-window-botanical-analyses">
+        <v-tabs-window-item
+          value="botanicalAnalyses"
+          data-testid="tab-window-botanical-analyses"
+        >
           <data-collection-page-analysis-sample-botany
             path="/api/data/samples/{parentId}/analyses/botany"
             :parent="{

@@ -11,9 +11,6 @@ withDefaults(
   },
 )
 
-const vocabularyBotanyTaxonomy = useVocabularyStore(
-  '/api/vocabulary/botany/taxonomies',
-)
 const vocabularyBotanyElementParts = useVocabularyStore(
   '/api/vocabulary/botany/element_parts',
 )

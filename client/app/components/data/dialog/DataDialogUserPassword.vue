@@ -34,7 +34,12 @@ const copyToClipboard = useCopyToClipboard()
               </v-card-text>
             </v-col>
             <v-col cols="6">
-              <v-progress-linear color="warning" height="6" indeterminate rounded />
+              <v-progress-linear
+                color="warning"
+                height="6"
+                indeterminate
+                rounded
+              />
             </v-col>
           </v-row>
         </v-container>

@@ -16,8 +16,7 @@ import type { SearchableGetCollectionPath } from '~/utils/consts/configs/filters
 const props = defineProps<{
   path: P
   parent?:
-    | ResourceParent<'stratigraphicUnit'>
-    | ResourceParent<'archaeologicalSite'>
+    ResourceParent<'stratigraphicUnit'> | ResourceParent<'archaeologicalSite'>
   filterPath?: GetCollectionPath
 }>()
 

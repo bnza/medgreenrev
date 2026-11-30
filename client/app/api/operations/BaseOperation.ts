@@ -26,7 +26,10 @@ export abstract class BaseOperation<P extends keyof paths> {
     return finalPath
   }
 
-  protected async _request<T>(url: string, options: ApiRequestOptions = {}) {
+  protected async _request<T>(
+    url: string,
+    options: ApiRequestOptions = {},
+  ): Promise<T> {
     const {
       query,
       body,

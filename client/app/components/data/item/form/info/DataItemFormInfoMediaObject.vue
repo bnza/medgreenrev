@@ -101,9 +101,20 @@ const { isAuthenticated } = useAppAuth()
                 <data-media-object-image :item="item" :size="300" />
                 <template #actions>
                   <v-spacer />
-                  <v-btn v-if="downloadLink" class="mr-4" density="compact" :icon="true" data-testid="download-media-button" :href="mediaUrl" target="_blank" download>
+                  <v-btn
+                    v-if="downloadLink"
+                    class="mr-4"
+                    density="compact"
+                    :icon="true"
+                    data-testid="download-media-button"
+                    :href="mediaUrl"
+                    target="_blank"
+                    download
+                  >
                     <v-icon icon="fas fa-download" />
-                    <v-tooltip activator="parent" location="bottom">download</v-tooltip>
+                    <v-tooltip activator="parent" location="bottom"
+                      >download</v-tooltip
+                    >
                   </v-btn>
                 </template>
               </v-card>

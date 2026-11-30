@@ -14,7 +14,7 @@ export const useCreateBaseItem = <T extends Record<string, any>>(
   r$: { $value: [T] } | { $value: T[] },
 ) => {
   const item = computed<Partial<T>>({
-    get: () => (r$.$value as T[])[0] || {} as Partial<T>,
+    get: () => (r$.$value as T[])[0] || ({} as Partial<T>),
     set: (payload) => {
       ;(r$.$value as T[])[0] = { ...((payload ?? {}) as Partial<T>) } as T
     },

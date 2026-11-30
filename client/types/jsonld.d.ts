@@ -9,8 +9,8 @@ export interface JsonLdDocument extends JsonLdItem {
 
 export interface HydraMember<
   T extends Record<string, unknown> = Record<string, unknown>,
-> extends JsonLdItem,
-    T {}
+>
+  extends JsonLdItem, T {}
 
 export interface HydraView extends JsonLdItem {
   '@id': string
@@ -20,8 +20,9 @@ export interface HydraView extends JsonLdItem {
   previous?: string
 }
 
-export interface HydraCollection<T extends JsonLdItem = HydraMember>
-  extends JsonLdItem {
+export interface HydraCollection<
+  T extends JsonLdItem = HydraMember,
+> extends JsonLdItem {
   member: T[]
   totalItems: number
   view?: HydraView

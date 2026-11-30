@@ -2,9 +2,7 @@ import type { ResourceStaticFiltersDefinitionObject } from '~~/types'
 import {
   NumericOperations,
   API_FILTERS,
-  generateResourceDefinition,
 } from '~/utils/consts/configs/filters/definitions'
-import { propertyStaticFiltersDefinition as mediaObjectPropertyStaticDefinition } from './mediaObject'
 
 const { Exists, SearchPartial, SamplingSiteEquals } = API_FILTERS
 

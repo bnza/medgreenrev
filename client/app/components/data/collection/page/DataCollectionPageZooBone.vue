@@ -16,8 +16,7 @@ import DataCollectionTableZooBone from '~/components/data/collection/table/DataC
 defineProps<{
   path: P
   parent?:
-    | ResourceParent<'stratigraphicUnit'>
-    | ResourceParent<'archaeologicalSite'>
+    ResourceParent<'stratigraphicUnit'> | ResourceParent<'archaeologicalSite'>
   filterPath?: GetCollectionPath
 }>()
 

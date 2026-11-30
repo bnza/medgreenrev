@@ -1,4 +1,4 @@
-import { computed, type WritableComputedRef } from 'vue'
+import { computed } from 'vue'
 
 interface WritableLike<T> {
   value: T
@@ -22,9 +22,9 @@ interface WritableLike<T> {
 export function useLowercaseModel(
   model: WritableLike<string | undefined | null>,
 ) {
-  return computed<string|null>({
-    get: () => model.value ? model.value.toLocaleLowerCase() : null,
-    set: (value: string|undefined|null) => {
+  return computed<string | null>({
+    get: () => (model.value ? model.value.toLocaleLowerCase() : null),
+    set: (value: string | undefined | null) => {
       model.value = value ? value.toLocaleLowerCase() : null
     },
   })

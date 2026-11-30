@@ -4,7 +4,7 @@ import type {
   PatchItemRequestMap,
   ResourceParent,
 } from '~~/types'
-import { integer, maxValue, minLength, minValue, required } from '@regle/rules'
+import { integer, maxValue, minValue, required } from '@regle/rules'
 
 type Path = '/api/data/history/written_sources_cited_works/{id}'
 const props = defineProps<{

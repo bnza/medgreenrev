@@ -5,7 +5,6 @@ import type {
   type ApiResourcePath,
 } from '~/utils/consts/resources'
 import type { ExtentResponse } from '~~/types/map'
-import analysis from '~/utils/consts/configs/data/analysis'
 
 export type ApiSpec = {
   paths
@@ -202,22 +201,23 @@ export type ApiListItemPath = `${ApiResourcePath}/{value}` & GetItemPath
 export type ApiResourceKeyToItemPath<K extends ApiResourceKey> =
   `${(typeof API_RESOURCE_MAP)[K]}/{id}` & ApiResourceItemPath
 
-export type GetValidationPath = {
-  [K in keyof paths]: paths[K] extends { get: any }
-    ? K extends `/api/validator/unique/${string}`
-      ? K
-      : never
-    : never
-}[keyof paths]
+export type GetValidationPath = Extract<
+  GetItemPath,
+  `/api/validator/unique/${string}`
+>
 
 export type ValidationResponse = components['schemas']['UniqueValidator.jsonld']
 
 export type GetCollectionResponseMap = {
-  [K in GetCollectionPath]: paths[K]['get']['responses']['200']['content']['application/ld+json']
+  [
+    K in GetCollectionPath
+  ]: paths[K]['get']['responses']['200']['content']['application/ld+json']
 }
 
 export type GetCollectionMemberResponseMap = {
-  [K in GetCollectionPath]: paths[K]['get']['responses']['200']['content']['application/ld+json']['member'][0]
+  [
+    K in GetCollectionPath
+  ]: paths[K]['get']['responses']['200']['content']['application/ld+json']['member'][0]
 }
 
 export type PostCollectionResponseMap = {
@@ -259,15 +259,21 @@ export type FormDataFields<K extends PostCollectionPath> =
 // }
 
 export type PatchItemResponseMap = {
-  [K in PatchItemPath]: paths[K]['patch']['responses']['200']['content']['application/ld+json']
+  [
+    K in PatchItemPath
+  ]: paths[K]['patch']['responses']['200']['content']['application/ld+json']
 }
 
 export type PatchItemRequestMap = {
-  [K in PatchItemPath]: paths[K]['patch']['requestBody']['content']['application/merge-patch+json']
+  [
+    K in PatchItemPath
+  ]: paths[K]['patch']['requestBody']['content']['application/merge-patch+json']
 }
 
 export type GetItemResponseMap = {
-  [K in GetItemPath]: paths[K]['get']['responses']['200']['content']['application/ld+json']
+  [
+    K in GetItemPath
+  ]: paths[K]['get']['responses']['200']['content']['application/ld+json']
 }
 
 export type DeleteItemResponseMap = {
@@ -285,8 +291,7 @@ export type HydraConstraintViolation =
   components['schemas']['ConstraintViolation.jsonld-jsonld']
 
 export type ResourceParentSiteUserPrivilege =
-  | ResourceParent<'archaeologicalSite'>
-  | ResourceParent<'user'>
+  ResourceParent<'archaeologicalSite'> | ResourceParent<'user'>
 
 type AnalysisSubjectParentResourceKey = Extract<
   ApiResourceKey,
@@ -316,8 +321,7 @@ export type AnalysisSubjectWithAbsDatingResourceKey = Extract<
 >
 
 export type AnalysisSubjectResourceKey =
-  | AnalysisSubjectWithAbsDatingResourceKey
-  | AnalysisAssemblageResourceKey
+  AnalysisSubjectWithAbsDatingResourceKey | AnalysisAssemblageResourceKey
 
 type AnalysisBotanyTaxonomyResourceKey = Extract<
   ApiResourceKey,

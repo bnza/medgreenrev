@@ -12,8 +12,7 @@ export type ResourceParentUser = [
 ]
 
 export type ResourceParentSiteUserPrivilege =
-  | ResourceParentSite
-  | ResourceParentUser
+  ResourceParentSite | ResourceParentUser
 
 export function isResourceParentUser(
   parent?: ResourceParentUser | any,

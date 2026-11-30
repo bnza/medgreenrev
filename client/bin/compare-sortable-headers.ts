@@ -99,10 +99,7 @@ const collectSortableHeaderKeys = (cfg: ResourceConfigLike): string[] => {
 }
 async function main() {
   dotenv.config()
-  const configsDir = path.resolve(
-    projectRoot,
-    'app/utils/consts/configs/data',
-  )
+  const configsDir = path.resolve(projectRoot, 'app/utils/consts/configs/data')
   if (!fs.existsSync(configsDir)) {
     console.error(`Configs directory not found: ${configsDir}`)
     process.exit(1)

@@ -42,15 +42,17 @@ const vocabularyPotteryFunctionalGroupStore = useVocabularyStore(
         <data-item-info-box-row
           label="functional group"
           :text="
-            vocabularyPotteryFunctionalGroupStore.getValue(item.functionalForm?.functionalGroup?.['@id'])
-              .value
+            vocabularyPotteryFunctionalGroupStore.getValue(
+              item.functionalForm?.functionalGroup?.['@id'],
+            ).value
           "
         />
         <data-item-info-box-row
           label="form"
           :text="
-            vocabularyPotteryFunctionalFormStore.getValue(item.functionalForm?.['@id'])
-              .value
+            vocabularyPotteryFunctionalFormStore.getValue(
+              item.functionalForm?.['@id'],
+            ).value
           "
         />
         <data-item-info-box-row label="notes" :text="item.notes" />

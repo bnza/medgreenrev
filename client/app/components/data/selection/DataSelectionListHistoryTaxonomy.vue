@@ -8,7 +8,7 @@
     >
   "
 >
-import type { Iri, ListGetCollectionPath } from '~~/types'
+import type { ListGetCollectionPath } from '~~/types'
 import { useGetCollectionListQuery } from '~/composables/queries/useGetCollectionListQuery'
 import { GetCollectionOperation } from '~/api/operations/GetCollectionOperation'
 

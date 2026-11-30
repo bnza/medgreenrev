@@ -20,7 +20,6 @@ const { openUserPasswordDialog } = useUserPasswordDialog()
     :parent="undefined"
     :path
     :regle="r$"
-
     @refresh="emit('refresh')"
     @success="(event) => openUserPasswordDialog(event)"
   >

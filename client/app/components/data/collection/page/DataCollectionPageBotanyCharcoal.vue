@@ -16,8 +16,7 @@ import DataCollectionTableBotanyCharcoal from '~/components/data/collection/tabl
 defineProps<{
   path: P
   parent?:
-    | ResourceParent<'stratigraphicUnit'>
-    | ResourceParent<'archaeologicalSite'>
+    ResourceParent<'stratigraphicUnit'> | ResourceParent<'archaeologicalSite'>
   filterPath?: GetCollectionPath
 }>()
 

@@ -33,7 +33,6 @@ const isAbsoluteDatingAnalysis = ref(false)
     :parent
     :path
     :regle="r$"
-
     @refresh="emit('refresh')"
   >
     <template #default>

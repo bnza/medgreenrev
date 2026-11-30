@@ -17,7 +17,10 @@ const props = defineProps<{
 
 const model = props.duplicateItem
   ? ref(Object.assign({}, props.duplicateItem))
-  : generateEmptyPostModel(path, props.parent?.key === 'stratigraphicUnit' ? props.parent : undefined,)
+  : generateEmptyPostModel(
+      path,
+      props.parent?.key === 'stratigraphicUnit' ? props.parent : undefined,
+    )
 
 // const model = generateEmptyPostModel(
 //   path,

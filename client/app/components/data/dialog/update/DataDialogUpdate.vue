@@ -41,7 +41,7 @@ const submit = async () => {
 
   const { valid } = await props.regle.$validate()
 
-  const isValidItem = (value: any): value is PatchItemRequestMap[Path] => {
+  const isValidItem = (_value: any): _value is PatchItemRequestMap[Path] => {
     return valid
   }
 

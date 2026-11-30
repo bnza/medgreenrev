@@ -37,8 +37,7 @@ export function usePostCollectionMutation<P extends PostCollectionPath>(
     }: {
       param?: OperationPathParams<P, 'post'>
       model:
-        | PostCollectionRequestMap[P]
-        | TypedFormData<PostCollectionRequestMap[P]>
+        PostCollectionRequestMap[P] | TypedFormData<PostCollectionRequestMap[P]>
     }) => {
       return postCollectionOperation.request(param, { ...options, body: model })
     },

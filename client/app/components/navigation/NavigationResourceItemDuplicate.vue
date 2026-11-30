@@ -37,7 +37,6 @@ const disabledInternal = computed(() => props.disabled || !postPath.value)
 const duplicate = () => {
   createDialogState.value = props.item['@id']
 }
-
 </script>
 
 <template>

@@ -27,7 +27,6 @@ const patchedSubresourceMap: Partial<Record<ApiResourcePath, ApiResourcePath>> =
       '/api/data/analyses/absolute_dating/sediment_core_depths',
   }
 
-const patchedSubresourcePath = Object.keys(patchedSubresourceMap)
 export function usePatchItemMutation<P extends PatchItemPath>(path: P) {
   const patchItemOperation = new PatchItemOperation(path)
   const openApiStore = useOpenApiStore()

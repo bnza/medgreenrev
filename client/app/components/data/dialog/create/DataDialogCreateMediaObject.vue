@@ -17,7 +17,6 @@ const { item } = useCreateBaseItem(r$)
     :item
     :path
     :regle="r$"
-
     :post-request-options="{
       headers: { 'Content-Type': 'multipart/form-data' },
     }"

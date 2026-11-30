@@ -2,3 +2,8 @@
 .output
 .dist
 node_modules
+.pnpm-store
+playwright-report
+test-results
+.playwright
+playwright/.auth

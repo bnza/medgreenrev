@@ -20,8 +20,7 @@ import type {
 const props = defineProps<{
   path: Path
   parent?:
-    | ResourceParent<'stratigraphicUnit'>
-    | ResourceParent<'archaeologicalSite'>
+    ResourceParent<'stratigraphicUnit'> | ResourceParent<'archaeologicalSite'>
   filterPath?: GetCollectionPath
 }>()
 

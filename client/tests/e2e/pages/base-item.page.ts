@@ -1,8 +1,6 @@
 import { BaseDataPage } from '~~/tests/e2e/pages/base-data.page'
 import { DataItemFormComponent } from '~~/tests/e2e/components/data-item-form.component'
 import { expect } from '@playwright/test'
-import { DataDialogUpdateComponent } from '~~/tests/e2e/components/data-dialog-update.component'
-import { DataDialogDeleteComponent } from '~~/tests/e2e/components/data-dialog-delete.component'
 
 export abstract class BaseItemPage extends BaseDataPage {
   public readonly form = new DataItemFormComponent(this.page)

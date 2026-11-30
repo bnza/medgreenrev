@@ -27,7 +27,6 @@ const { item } = useCreateBaseItem(r$)
     :parent
     :path
     :regle="r$"
-
     @refresh="emit('refresh')"
   >
     <template #default>

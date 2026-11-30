@@ -4,7 +4,9 @@ import type { OperationPathParams, GetValidationPath } from '~~/types'
 export class GetValidationOperation<
   P extends GetValidationPath,
 > extends GetItemOperation<P> {
-  async isValid(queryParams: Record<string, string | number>) {
+  async isValid(
+    queryParams: Record<string, string | number>,
+  ): Promise<boolean> {
     // Use empty path params since we're using query params now
     return this.request({} as OperationPathParams<P, 'get'>, {
       query: queryParams,

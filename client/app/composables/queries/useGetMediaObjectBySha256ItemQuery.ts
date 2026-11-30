@@ -2,8 +2,7 @@ import { GetCollectionOperation } from '~/api/operations/GetCollectionOperation'
 import type { GetCollectionResponseMap } from '~~/types'
 
 type OptionalMediaObject =
-  | GetCollectionResponseMap['/api/data/media_objects']['member'][0]
-  | undefined
+  GetCollectionResponseMap['/api/data/media_objects']['member'][0] | undefined
 export const useGetMediaObjectBySha256ItemQuery = () => {
   const sha256 = ref<string>('')
   const getCollectionOperation = new GetCollectionOperation(

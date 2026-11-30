@@ -11,7 +11,8 @@ defineProps<{
   parent?: ResourceParent<'sedimentCoreDepth' | 'analysis'>
 }>()
 
-const path: PostCollectionPath = '/api/data/analyses/sediment_core_depths' as const
+const path: PostCollectionPath =
+  '/api/data/analyses/sediment_core_depths' as const
 
 const emit = defineEmits<{
   refresh: []
@@ -33,7 +34,6 @@ const isAbsoluteDatingAnalysis = ref(false)
     :parent
     :path
     :regle="r$"
-
     @refresh="emit('refresh')"
   >
     <template #default>

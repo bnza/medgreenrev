@@ -12,13 +12,11 @@
 >
 import type { CollectionAcl, GetCollectionPath, ResourceParent } from '~~/types'
 import type { SearchableGetCollectionPath } from '~/utils/consts/configs/filters'
-import { ApiSpecialistRole } from '~/utils/consts/auth'
 
 const props = defineProps<{
   path: Path
   parent?:
-    | ResourceParent<'stratigraphicUnit'>
-    | ResourceParent<'archaeologicalSite'>
+    ResourceParent<'stratigraphicUnit'> | ResourceParent<'archaeologicalSite'>
   filterPath?: GetCollectionPath
 }>()
 

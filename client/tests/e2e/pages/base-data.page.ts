@@ -14,7 +14,7 @@ export abstract class BaseDataPage extends BasePage {
   public readonly dataDialogUpdate = new DataDialogUpdateComponent(this.page)
 
   public readonly dataDialogDelete = new DataDialogDeleteComponent(this.page)
-  
+
   constructor(
     page: Page,
     actionMenuTestId: string,

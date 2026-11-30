@@ -69,10 +69,7 @@ const acl = defineModel<CollectionAcl>('acl', { required: true })
     <template #dialogs="{ refetch }">
       <data-dialog-download :path :title="labels[1]" :parent-id />
       <data-dialog-search :path :title="labels[1]" />
-      <data-dialog-create-analysis-individual
-        :parent
-        @refresh="refetch()"
-      />
+      <data-dialog-create-analysis-individual :parent @refresh="refetch()" />
       <data-dialog-delete-analysis-individual @refresh="refetch()" />
       <data-dialog-update-analysis-individual @refresh="refetch()" />
     </template>

@@ -1,9 +1,5 @@
 <script setup lang="ts">
-import useResourceUiStore from '~/stores/useResourceUiStore'
-
 const path = '/api/data/history/animals/{id}' as const
-
-const { tab } = storeToRefs(useResourceUiStore(path))
 
 const redirectToCollectionPath = useRedirectToCollectionPath(path)
 </script>

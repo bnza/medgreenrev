@@ -5,7 +5,7 @@ import type { GetItemResponseMap } from '~~/types'
 const { panels } = storeToRefs(
   useResourceUiStore('/api/data/sampling_sites/{id}'),
 )
-const props = defineProps<{
+defineProps<{
   item: GetItemResponseMap['/api/data/sampling_sites/{id}']
 }>()
 </script>

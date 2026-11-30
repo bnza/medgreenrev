@@ -2,7 +2,6 @@ import { BaseDataPage } from '~~/tests/e2e/pages/base-data.page'
 import { DataCollectionTableComponent } from '~~/tests/e2e/components/data-collection-table.component'
 import type { Locator, Page } from '@playwright/test'
 
-
 export abstract class BaseCollectionPage extends BaseDataPage {
   public table = new DataCollectionTableComponent(this.page)
 
@@ -11,8 +10,6 @@ export abstract class BaseCollectionPage extends BaseDataPage {
   })
 
   public abstract readonly apiUrl: string
-
-
 
   constructor(
     page: Page,

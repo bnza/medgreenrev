@@ -82,6 +82,7 @@ const acl = defineModel<CollectionAcl>('acl', { required: true })
         'pollen',
         'sedimentaryDna',
       ]"
+      :key="flag"
       #[`item.${flag}`]="{ item }"
     >
       <v-checkbox-btn
@@ -94,10 +95,7 @@ const acl = defineModel<CollectionAcl>('acl', { required: true })
     <template #dialogs="{ refetch }">
       <data-dialog-search :path :parent-id :title="labels[1]" />
       <data-dialog-download :path :title="labels[1]" :parent-id />
-      <data-dialog-create-sediment-core-depth
-        :parent
-        @refresh="refetch()"
-      />
+      <data-dialog-create-sediment-core-depth :parent @refresh="refetch()" />
       <data-dialog-delete-sediment-core-depth @refresh="refetch()" />
       <data-dialog-update-sediment-core-depth @refresh="refetch()" />
     </template>

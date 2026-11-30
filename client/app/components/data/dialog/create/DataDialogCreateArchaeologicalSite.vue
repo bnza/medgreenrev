@@ -18,11 +18,10 @@ const { item } = useCreateBaseItem(r$)
     :parent="undefined"
     :path
     :regle="r$"
-
     @refresh="emit('refresh')"
   >
     <template #default="{ duplicateItem }">
-      <data-item-form-create-archaeological-site :duplicate-item/>
+      <data-item-form-create-archaeological-site :duplicate-item />
     </template>
   </data-dialog-create>
 </template>

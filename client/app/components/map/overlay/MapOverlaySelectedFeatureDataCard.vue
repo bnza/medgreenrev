@@ -22,8 +22,7 @@ const position = computed(() => {
   if (!geometry) {
     return null
   }
-  const isPoint = (geom: Geometry): geom is Point =>
-    geometry.getType() === 'Point'
+  const isPoint = (geom: Geometry): geom is Point => geom.getType() === 'Point'
   if (isPoint(geometry)) {
     return geometry.getCoordinates()
   }

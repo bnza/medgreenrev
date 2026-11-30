@@ -92,10 +92,7 @@ const acl = defineModel<CollectionAcl>('acl', { required: true })
     <template #dialogs="{ refetch }">
       <data-dialog-download :path :title="labels[1]" :parent-id :filter-path />
       <data-dialog-search :path :title="labels[1]" />
-      <data-dialog-create-paleoclimate-sample
-        :parent
-        @refresh="refetch()"
-      />
+      <data-dialog-create-paleoclimate-sample :parent @refresh="refetch()" />
       <data-dialog-delete-paleoclimate-sample @refresh="refetch()" />
       <data-dialog-update-paleoclimate-sample @refresh="refetch()" />
     </template>

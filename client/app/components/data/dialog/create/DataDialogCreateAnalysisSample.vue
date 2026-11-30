@@ -39,7 +39,6 @@ const analysisQueryParams = {
     :parent
     :path
     :regle="r$"
-
     @refresh="emit('refresh')"
   >
     <template #default>

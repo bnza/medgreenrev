@@ -34,7 +34,6 @@ const isAbsoluteDatingAnalysis = ref(false)
     :parent
     :path
     :regle="r$"
-
     @refresh="emit('refresh')"
     @visible="$event ? void 0 : (isAbsoluteDatingAnalysis = false)"
   >

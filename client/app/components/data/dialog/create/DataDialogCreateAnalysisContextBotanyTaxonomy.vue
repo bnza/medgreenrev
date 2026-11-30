@@ -27,7 +27,6 @@ const { item } = useCreateBaseItem(r$)
     :parent
     :path
     :regle="r$"
-
     :redirect-option="false"
     @refresh="emit('refresh')"
   >

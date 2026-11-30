@@ -3,8 +3,7 @@ import type { GetItemResponseMap } from '~~/types'
 
 defineProps<{
   item:
-    | GetItemResponseMap['/api/data/paleoclimate_sampling_sites/{id}']
-    | undefined
+    GetItemResponseMap['/api/data/paleoclimate_sampling_sites/{id}'] | undefined
 }>()
 </script>
 

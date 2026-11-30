@@ -27,8 +27,6 @@ export const useMapVectorApiStyleStore = <P extends GetFeatureCollectionPath>(
     const overrideStyleFunction = computed(() => {
       // Capture reactive dependencies
       const fns = rawStyleFns.value
-      const showCount = showNumberMatched.value
-      const options = labelOptions.value
 
       return (
         feature: FeatureLike,

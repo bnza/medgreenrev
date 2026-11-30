@@ -15,8 +15,7 @@ import type { GetCollectionPath, ResourceParent } from '~~/types'
 defineProps<{
   path: P
   parent?:
-    | ResourceParent<'stratigraphicUnit'>
-    | ResourceParent<'archaeologicalSite'>
+    ResourceParent<'stratigraphicUnit'> | ResourceParent<'archaeologicalSite'>
   filterPath?: GetCollectionPath
 }>()
 

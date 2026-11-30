@@ -1,8 +1,5 @@
 import type { ResourceStaticFiltersDefinitionObject } from '~~/types'
-import {
-  NumericOperations,
-  API_FILTERS,
-} from '~/utils/consts/configs/filters/definitions'
+import { API_FILTERS } from '~/utils/consts/configs/filters/definitions'
 
 const { Exists, SearchExact, SearchPartial, VocabularyRegion } = API_FILTERS
 

@@ -29,7 +29,7 @@ const { item } = useCreateBaseItem(r$)
     @refresh="emit('refresh')"
   >
     <template #default="{ duplicateItem }">
-      <data-item-form-create-context :parent :duplicate-item/>
+      <data-item-form-create-context :parent :duplicate-item />
     </template>
   </data-dialog-create>
 </template>

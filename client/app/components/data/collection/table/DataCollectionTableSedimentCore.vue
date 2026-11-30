@@ -44,10 +44,7 @@ const acl = defineModel<CollectionAcl>('acl', { required: true })
     <template #dialogs="{ refetch }">
       <data-dialog-download :path :title="labels[1]" />
       <data-dialog-search :path :title="labels[1]" />
-      <data-dialog-create-sediment-core
-        :parent
-        @refresh="refetch()"
-      />
+      <data-dialog-create-sediment-core :parent @refresh="refetch()" />
       <data-dialog-delete-sediment-core @refresh="refetch()" />
       <data-dialog-update-sediment-core @refresh="refetch()" />
     </template>

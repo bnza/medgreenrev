@@ -1,8 +1,8 @@
 <script setup lang="ts" generic="Path extends DuplicablePostCollectionPath">
-import type { Iri, PostCollectionPath } from '~~/types'
+import type { Iri } from '~~/types'
 import { useResourceCreateDialogStore } from '~/stores/useResourceCreateDialogStore'
 import { useCollectionCanCreate } from '~/composables/useCollectionCanCreate'
-import type {DuplicablePostCollectionPath} from "~/utils";
+import type { DuplicablePostCollectionPath } from '~/utils'
 
 const props = defineProps<{
   path: Path

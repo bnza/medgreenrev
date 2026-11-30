@@ -5,11 +5,7 @@
     Path extends Extract<GetCollectionPath, '/api/data/history/written_sources'>
   "
 >
-import type {
-  CollectionAcl,
-  GetCollectionPath,
-  GetCollectionMemberResponseMap,
-} from '~~/types'
+import type { CollectionAcl, GetCollectionPath } from '~~/types'
 
 const props = defineProps<{
   path: Path

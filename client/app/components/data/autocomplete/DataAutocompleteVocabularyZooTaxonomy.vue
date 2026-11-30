@@ -26,14 +26,18 @@ const emit = defineEmits<{
   >
     <template #item="{ item, props: slotProps }">
       <v-list-item v-if="item.value" v-bind="slotProps" :title="undefined">
-        <span v-if="item.englishName" class="text-grey-darken-1">{{item.englishName}}</span>
+        <span v-if="item.englishName" class="text-grey-darken-1">{{
+          item.englishName
+        }}</span>
         <br v-if="item.englishName" />
         {{ item.value }}
       </v-list-item>
     </template>
     <template #selection="{ item }">
       <v-list-item v-if="item.value">
-        <span v-if="item.englishName" class="text-grey-darken-1">{{item.englishName}}</span>
+        <span v-if="item.englishName" class="text-grey-darken-1">{{
+          item.englishName
+        }}</span>
         <span v-if="item.englishName" class="text-grey-darken-1"> - </span>
         {{ item.value }}
       </v-list-item>

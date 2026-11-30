@@ -98,7 +98,12 @@ const disabled = computed(
               Download in progress
             </v-col>
             <v-col cols="6">
-              <v-progress-linear color="warning" height="6" indeterminate rounded />
+              <v-progress-linear
+                color="warning"
+                height="6"
+                indeterminate
+                rounded
+              />
             </v-col>
           </v-row>
         </v-container>
@@ -110,16 +115,31 @@ const disabled = computed(
         <v-container v-else>
           <v-row density="compact" class="my-0 py-0 mx-4 justify-center">
             <v-col cols="12">
-              <v-select v-model="selectedFormat" :items="formats" label="Output format" hide-details variant="outlined" />
+              <v-select
+                v-model="selectedFormat"
+                :items="formats"
+                label="Output format"
+                hide-details
+                variant="outlined"
+              />
             </v-col>
           </v-row>
-          <v-row density="compact" class="my-0 py-0 mx-4 pt-8 text-center justify-center">
+          <v-row
+            density="compact"
+            class="my-0 py-0 mx-4 pt-8 text-center justify-center"
+          >
             Are you sure you want to download
           </v-row>
-          <v-row density="compact" class="my-0 pt-0 mx-4 text-center text-secondary font-weight-bold justify-center">
+          <v-row
+            density="compact"
+            class="my-0 pt-0 mx-4 text-center text-secondary font-weight-bold justify-center"
+          >
             {{ totalItems }}
           </v-row>
-          <v-row density="compact" class="my-0 pt-0 mx-4 text-center justify-center">
+          <v-row
+            density="compact"
+            class="my-0 pt-0 mx-4 text-center justify-center"
+          >
             selected items?
           </v-row>
         </v-container>

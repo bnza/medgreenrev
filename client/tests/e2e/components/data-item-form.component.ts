@@ -1,5 +1,5 @@
 import { BaseComponent } from '~~/tests/e2e/components/base.component'
-import { type Locator, type Page, expect } from '@playwright/test'
+import { type Page, expect } from '@playwright/test'
 
 export class DataItemFormComponent extends BaseComponent {
   constructor(page: Page) {
