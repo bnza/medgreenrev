@@ -97,7 +97,7 @@ services:
       - POSTGRES_JNDI_RESOURCE_NAME=jdbc/postgres
       - NGINX_HOST=${NGINX_HOST:-localhost}
       # GeoServer CSRF filter: only accept web UI form posts whose Origin/Referer is this host
-      - GEOSERVER_CSRF_WHITELIST=${NGINX_HOST:-localhost}
+      - GEOSERVER_CSRF_WHITELIST=${GEOSERVER_CSRF_WHITELIST:-${NGINX_HOST:-localhost}}
       - APP_ENV=${APP_ENV:-dev}
       - GEOSERVER_ADMIN_USER=${GEOSERVER_ADMIN_USER:-admin}
       - GEOSERVER_ADMIN_PASSWORD=${GEOSERVER_ADMIN_PASSWORD:-geoserver}
