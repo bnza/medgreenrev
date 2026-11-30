@@ -130,6 +130,8 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml run --rm node pn
 docker compose -f docker-compose.yml -f docker-compose.prod.yml run --rm node pnpm generate
 ```
 
+*Note on Nginx Restart:* If Nginx is already running when client assets are generated or rebuilt, restart Nginx (`docker compose -f docker-compose.yml -f docker-compose.prod.yml restart nginx`) so it reattaches cleanly to the `/srv/client_output` directory and serves static assets without stale file handles or 403 Forbidden errors.
+
 ### 4. Start Infrastructure & Core Services
 
 Start services in detached mode:
@@ -147,13 +149,39 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml exec php bin/con
 docker compose -f docker-compose.yml -f docker-compose.prod.yml exec php bin/console doctrine:migrations:migrate --no-interaction
 ```
 
-### 6. Teardown
+### 6. Teardown & Reverting to Development Environment
 
-Stop and remove production containers when verification is finished:
+When local production testing is completed, follow these steps to return to the development environment:
 
-```bash
-docker compose -f docker-compose.yml -f docker-compose.prod.yml down
-```
+1. **Stop Production Stack:**
+   ```bash
+   docker compose -f docker-compose.yml -f docker-compose.prod.yml down
+   ```
+
+2. **Revert Root Environment:**
+   In `.env`, restore `APP_ENV=dev`.
+
+3. **Start Development Stack with PHP Dev Build:**
+   Rebuild and start services using standard Compose (which loads `docker-compose.override.yml` and targets `app_php_dev` with Xdebug and development `php.ini`):
+   ```bash
+   docker compose up -d --build php
+   ```
+
+4. **Clear Symfony Cache:**
+   ```bash
+   docker compose exec php bin/console cache:clear
+   ```
+
+5. **Client Generation & E2E Testing:**
+   * **For Playwright E2E Tests / Static Serving:** Generate the client bundle and restart Nginx so it reattaches to `/srv/client_output` (`http://localhost/app/`):
+     ```bash
+     docker compose run --rm node pnpm generate
+     docker compose restart nginx
+     ```
+   * **For Interactive UI Development:** Run the Vite dev server with Hot Module Reloading:
+     ```bash
+     docker compose run --rm --service-ports node pnpm dev
+     ```
 
 ---
 
