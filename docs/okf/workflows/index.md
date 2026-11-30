@@ -21,6 +21,7 @@ This directory defines standardized development, maintenance, and operational wo
 * [GeoServer Operations & Entity Integration Workflow](./geoserver_operations.md) – Procedures for creating PostGIS spatial views, registering REST feature types, configuring API Platform feature collection endpoints, and verifying WFS test suites.
 * [Server & Container Deployment Workflow](./server_deployment.md) – Automated production deployment pipeline, Docker Compose overrides, environment secrets, and systemd service supervision.
 * [Production Update Workflow (Running Server)](./production_update.md) – Ordered operations after `git pull` on a live server: backup, cache clear, php restart, client rebuild, verification, troubleshooting.
+* [Local Production Stack & SSL Workflow](./local_production_stack.md) – Procedures for simulating the full production container stack locally, managing trusted SSL certificates, and generating production client bundles.
 * [SSL Certificate Lifecycle & Renewal Workflow](./ssl_certificate_lifecycle.md) – Two-stage SSL certificate initialization, Let's Encrypt ACME renewal, and Nginx automated reload.
 * [Client Synchronization & Build Workflow](./client_sync.md) – Procedures for synchronizing OpenAPI schemas, restarting PHP schema caches, and compiling Nuxt static assets.
 * [Testing Execution Workflow](./testing.md) – Standard commands for running backend PHPUnit suites, Vitest component tests, and Playwright E2E suites.
