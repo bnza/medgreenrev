@@ -9,7 +9,7 @@ export interface SubjectConfig {
   subjectOption: RegExp
   analysisOption: RegExp
   nonDatingAnalysis: RegExp
-  datingAnalysis: RegExp
+  datingAnalysis: RegExp | string
   calibrationCurve: string
   validation: {
     duplicateSubjectSearch: string
@@ -117,7 +117,14 @@ export async function runAbsoluteDatingLifecycle(
   await expect(
     page.getByRole('checkbox', { name: /add absolute dating data/i }),
   ).toHaveCount(0)
-  await collectionPom.dataDialogCreate.form.getByLabel('analysis').click()
+  await collectionPom.dataDialogCreate.form
+    .getByLabel('analysis')
+    .fill(
+      typeof config.datingAnalysis === 'string'
+        ? config.datingAnalysis
+        : config.datingAnalysis.source,
+    )
+  await page.waitForTimeout(500)
   await page
     .getByRole('option', { name: config.datingAnalysis })
     .first()
