@@ -33,14 +33,13 @@ const { r$ } = useRegle(model, {})
         Are you sure you want to change the privilege of user<br />
         <strong class="text-primary py-2">{{
           fetchedItem?.user?.userIdentifier
-        }}</strong
-        ><br />
+        }}</strong><br />
         for the site<br />
-        <strong class="text-primary py-2">{{ fetchedItem?.site?.name }}</strong
-        ><br />
+        <strong class="text-primary py-2">{{
+          fetchedItem?.site?.name
+        }}</strong><br />
         to
-        <strong>{{ model?.privilege ? 'USER' : 'EDITOR' }}</strong
-        >?
+        <strong>{{ model?.privilege ? 'USER' : 'EDITOR' }}</strong>?
       </v-card-text>
     </template>
   </data-dialog-update>

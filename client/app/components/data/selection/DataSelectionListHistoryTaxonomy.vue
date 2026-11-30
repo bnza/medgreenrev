@@ -168,8 +168,7 @@ onUnmounted(() => {
         <template v-else>
           <span class="text-grey-darken-1">{{
             modelTaxonomy ?? 'No matching taxonomy'
-          }}</span
-          >&nbsp;<v-chip
+          }}</span>&nbsp;<v-chip
             v-if="modelTaxonomy && modelLevel && modelLevel !== 'species'"
             size="x-small"
             color="warning"
