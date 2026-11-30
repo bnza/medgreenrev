@@ -11,7 +11,7 @@ target_file: client/
 
 ## Overview
 
-The MEDGREENREV frontend is a modern Single-Page Application (SPA) built on Nuxt 4 (`ssr: false`), Vue 3, Vuetify 4, OpenLayers (`vue3-openlayers`), Pinia, and Pinia Colada. Hosted behind Nginx under the `/app/` base prefix, it connects asynchronously to the Symfony 7.x REST API (powered by API Platform 3.x) and PostGIS/GeoServer geospatial services.
+The MEDGREENREV frontend is a modern Single-Page Application (SPA) built on Nuxt 4 (`ssr: false`), Vue 3, Vuetify 4, OpenLayers (`vue3-openlayers`), Pinia, and Pinia Colada. Hosted behind Nginx under the `/app/` base prefix, it connects asynchronously to the Symfony 7.x REST API (powered by API Platform 4.x) and PostGIS/GeoServer geospatial services.
 
 The frontend is architected as an offline-first capable, client-side rendered spatial research workspace. It enables domain researchers and archaeological specialists to manage multi-period excavation sites, catalog scientific analyses across specialized subdomains (archaeobotany, zooarchaeology, ceramic analysis, microstratigraphy, paleoclimate), interact with real-time WebGIS maps, dynamically filter multi-dimensional datasets via deep Hydra query serialization, and execute role-governed data workflows.
 

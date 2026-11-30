@@ -96,6 +96,8 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-!ChangeMe!}
       - POSTGRES_JNDI_RESOURCE_NAME=jdbc/postgres
       - NGINX_HOST=${NGINX_HOST:-localhost}
+      # GeoServer CSRF filter: only accept web UI form posts whose Origin/Referer is this host
+      - GEOSERVER_CSRF_WHITELIST=${NGINX_HOST:-localhost}
       - APP_ENV=${APP_ENV:-dev}
       - GEOSERVER_ADMIN_USER=${GEOSERVER_ADMIN_USER:-admin}
       - GEOSERVER_ADMIN_PASSWORD=${GEOSERVER_ADMIN_PASSWORD:-geoserver}
@@ -143,6 +145,9 @@ services:
     environment:
       - NGINX_HOST=${NGINX_HOST:-localhost}
       - CLIENT_BODY_SIZE=${CLIENT_BODY_SIZE:-10M}
+      # Single IP/CIDR allowed to reach the GeoServer admin UI and REST API (prod template only).
+      # The default 127.0.0.1 denies everyone. Apply changes with `docker compose up -d nginx` (recreate).
+      - GEOSERVER_ADMIN_ALLOW=${GEOSERVER_ADMIN_ALLOW:-127.0.0.1}
     healthcheck:
       test: [ "CMD", "nc", "-z", "localhost", "80" ]
       interval: 30s

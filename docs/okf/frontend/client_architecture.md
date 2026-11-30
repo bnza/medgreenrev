@@ -9,7 +9,7 @@ target_file: client/nuxt.config.ts
 
 ## Architectural Role
 
-The frontend client operates as a static Single-Page Application (SPA with `ssr: false`), hosted behind Nginx under the `/app/` URL prefix. It interacts asynchronously with the Symfony 7.x REST API (powered by API Platform 3.x) for data operations and authentication, and connects to PostGIS/GeoServer for geospatial features and OGC map services.
+The frontend client operates as a static Single-Page Application (SPA with `ssr: false`), hosted behind Nginx under the `/app/` URL prefix. It interacts asynchronously with the Symfony 7.x REST API (powered by API Platform 4.x) for data operations and authentication, and connects to PostGIS/GeoServer for geospatial features and OGC map services.
 
 The architecture emphasizes strict client-side isolation, complete type safety derived from OpenAPI specifications, robust client-side route access control, and seamless state-driven URL parameter serialization.
 
@@ -55,9 +55,12 @@ Client authentication is managed by `@sidebase/nuxt-auth` using a custom local J
 
 * **Authentication Endpoints:**
   * Sign In: `POST /api/login` (exchanges username/password for access token and refresh token).
-  * Sign Out: `POST /api/token/invalidate` (invalidates active refresh token).
+  * Sign Out: `POST /api/token/invalidate` (invalidates active refresh token via JSON body payload).
   * Session Details: `GET /api/users/me` (retrieves active user identity, roles, and site permissions).
 * **Token Refresh Lifecycle:** Automatic refresh is enabled (`refresh.isEnabled: true`) targeting `POST /api/token/refresh`. Refresh tokens are extracted from and supplied to `/refresh_token` JSON pointers. Periodic background session validation occurs every 30 minutes (`sessionRefresh.enablePeriodically: 1800000`) and upon browser window refocus (`enableOnWindowFocus: true`).
+* **Cookie Flags & Header Bridging:**
+  * Cookies `auth.token` and `auth.refresh-token` are configured with `sameSiteAttribute: 'strict'` and `secureCookieAttribute: (process.env.NUXT_PUBLIC_API_BASE_URL ?? '').startsWith('https')`.
+  * The frontend reads tokens via JavaScript and explicitly bridges the JWT into the `Authorization: Bearer <jwt>` request header via `client/app/composables/useApiRequestOption.ts`. The API never reads tokens from browser cookies. See [CSRF Security Model & Token Invariants](../backend/csrf_security_model.md).
 * **Session Data Shape:**
   * `id: string` – Unique user IRI / identifier.
   * `email: string` – User login email address.
@@ -146,6 +149,7 @@ The frontend maintains a dual relationship with the backend OpenAPI schema to ba
 * **Router Options:** [client/app/router.options.ts](../../../client/app/router.options.ts)
 * **Route Firewall:** [client/app/middleware/auth.1.firewall.global.ts](../../../client/app/middleware/auth.1.firewall.global.ts)
 * **Auth Composable:** [client/app/composables/useAppAuth.ts](../../../client/app/composables/useAppAuth.ts)
+* **CSRF Security Specification:** [CSRF Security Model & Token Invariants](../backend/csrf_security_model.md)
 * **OpenAPI Runtime Store:** [client/app/stores/useOpenapiStore.ts](../../../client/app/stores/useOpenapiStore.ts)
 * **State Data Layer Specification:** [State Management & Data Layer Architecture](./state_data_layer.md)
 * **WebGIS Mapping Specification:** [WebGIS Mapping & Spatial Data Layer](./webgis_mapping.md)

@@ -17,7 +17,7 @@ The MEDGREENREV testing strategy enforces automated verification across both bac
 ## 4-Tier Testing Pyramid
 
 1. **Backend Unit Tests:** Isolated PHPUnit tests for services, DQL functions, and utility classes.
-2. **Backend Functional / API Tests:** Symfony `WebTestCase` suites validating API Platform endpoints, security extensions, site privilege policies, and database transactions wrapped via `DAMA\DoctrineTestBundle`.
+2. **Backend Functional / API Tests:** Symfony `WebTestCase` suites validating API Platform endpoints, security extensions, site privilege policies, CSRF immunity regressions, and database transactions wrapped via `DAMA\DoctrineTestBundle`.
 3. **Frontend Component & Unit Tests:** Vitest test suites running in Nuxt jsdom environments verifying Vue components, Pinia stores, and composables.
 4. **End-to-End (E2E) Browser Tests:** Playwright suites automating user journeys, authentication flows, and WebGIS map interactions across browser engines.
 

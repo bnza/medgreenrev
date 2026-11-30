@@ -38,6 +38,7 @@ The application is orchestrated via Docker Compose. The main configuration is in
 - **Environment:**
   - `NGINX_HOST` — server name
   - `CLIENT_BODY_SIZE` — `client_max_body_size` directive (via nginx template substitution)
+  - `GEOSERVER_ADMIN_ALLOW` — single IP/CIDR allowed to reach the GeoServer admin UI and REST API in prod (default `127.0.0.1`, i.e. nobody); see [CSRF Security Model](security-csrf.md#geoserver-admin-access-prod)
 
 ### redis
 
@@ -55,7 +56,8 @@ The application is orchestrated via Docker Compose. The main configuration is in
 - **Image:** Custom build from `docker/geoserver/Dockerfile` (GeoServer 3.0.x series on Tomcat 11 / Java 17)
 - **Purpose:** Geospatial data server with PostGIS integration.
 - **Volumes:** `./docker/geoserver/data:/opt/geoserver_data`
-- **Environment:** PostgreSQL JNDI connection, admin credentials, GeoServer extensions (`wps,kml`).
+- **Environment:** PostgreSQL JNDI connection, admin credentials, GeoServer extensions (`wps,kml`), `GEOSERVER_CSRF_WHITELIST` (set to `NGINX_HOST`).
+- **Security:** Tomcat cookies (`JSESSIONID`, `remember-me`) are `SameSite=Strict`; see [CSRF Security Model](security-csrf.md#geoserver).
 - **Health check:** Script (`/opt/healthcheck.sh`) querying base endpoint and WPS `GetCapabilities`.
 
 ### node
@@ -103,6 +105,7 @@ All environment variables are defined in `.env.dist` (copy to `.env` and customi
 | `WWW_STATIC_DIR` | — | php, nginx |
 | `POSTGRES_DATA_DIR` | — | database |
 | `APP_ENV` | `prod` | geoserver |
+| `GEOSERVER_ADMIN_ALLOW` | `127.0.0.1` | nginx (prod) |
 
 ## Startup
 

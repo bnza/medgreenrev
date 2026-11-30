@@ -10,7 +10,7 @@ status: active
 
 ## Overview
 
-The MEDGREENREV backend is a Symfony 7.x REST API powered by API Platform 3.x and Doctrine ORM, backed by a PostgreSQL database with PostGIS extensions. It models archaeological excavations, scientific specialist analyses (archaeobotany, zooarchaeology, ceramic analysis, microstratigraphy, paleoclimate), historical written sources, and shared controlled vocabularies.
+The MEDGREENREV backend is a Symfony 7.x REST API powered by API Platform 4.x and Doctrine ORM, backed by a PostgreSQL database with PostGIS extensions. It models archaeological excavations, scientific specialist analyses (archaeobotany, zooarchaeology, ceramic analysis, microstratigraphy, paleoclimate), historical written sources, and shared controlled vocabularies.
 
 The architecture enforces strict separation of concerns across multiple PostgreSQL schemas, transparent query-level authorization via Doctrine extensions, custom geospatial API operations integrated with GeoServer, and rigorous referential integrity policies.
 
@@ -25,6 +25,7 @@ The architecture enforces strict separation of concerns across multiple PostgreS
 * **ORM Query Extensions & Security Filtering:** ApiPlatform query extensions transparently filter site-level permissions, private media objects, and subresource routes at the ORM query level before database execution.
 * **Database View Isolation:** API-consumed taxonomy read models and GeoServer-published analytical aggregates are structured as database views prefixed with `vw_`, segregated from standard Doctrine DDL diffs via DBAL `schema_filter`.
 * **Granular Site-Level Authorization:** Access control combines standard Symfony security roles with site-specific user and editor privileges (`SiteUserPrivilege`).
+* **Stateless CSRF-Immune Security:** Authentication relies strictly on stateless `Authorization: Bearer` JWT headers; refresh tokens are restricted to JSON bodies via compiler pass; session cookies and credentials in CORS are disabled.
 
 ---
 
@@ -48,6 +49,7 @@ The architecture enforces strict separation of concerns across multiple PostgreS
 * [Doctrine ORM Query Extensions & Security Filtering](./query_extensions_filtering.md) – ApiPlatform collection/item query extensions for site privileges, public media isolation, and nested subresources.
 * [GeoServer Integration & Spatial Architecture](./geoserver.md) – Purpose-specific PostGIS views (`geoserver.vw_*`), custom API Platform spatial operations, state providers, and GeoServer OGC WMS/WFS publishing.
 * [Authorization & Security Model](./authorization.md) – Role hierarchy, site-specific permissions (`SiteUserPrivilege`), and security voters.
+* [CSRF Security Model & Token Invariants](./csrf_security_model.md) – Stateless JWT bearer authentication, JSON-only refresh token compiler pass, multi-tier GeoServer defense, and client cookie flags.
 
 ---
 

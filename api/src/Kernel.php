@@ -4,6 +4,7 @@ namespace App;
 
 use App\DependencyInjection\Compiler\AnalysisFiltersCompilerPass;
 use App\DependencyInjection\Compiler\MediaObjectFiltersCompilerPass;
+use App\DependencyInjection\Compiler\RestrictRefreshTokenExtractorsCompilerPass;
 use App\DependencyInjection\Compiler\StratigraphicUnitFiltersCompilerPass;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
@@ -27,5 +28,9 @@ class Kernel extends BaseKernel
                 50 // any priority > 0 works; higher means earlier
             );
         }
+        $container->addCompilerPass(new RestrictRefreshTokenExtractorsCompilerPass(),
+            PassConfig::TYPE_BEFORE_OPTIMIZATION,
+            -50 // must run after the gesdinet AddExtractorsToChainCompilerPass (priority 0)
+        );
     }
 }

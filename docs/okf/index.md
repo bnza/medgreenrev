@@ -58,6 +58,7 @@ The knowledge graph is organized across three tiers:
 * [Doctrine ORM Query Extensions & Security Filtering](./backend/query_extensions_filtering.md) – ApiPlatform collection/item query extensions for site privileges, public media isolation, and nested subresources.
 * [GeoServer Integration & Spatial Architecture](./backend/geoserver.md) – PostGIS spatial views (`geoserver.vw_*`), custom API Platform spatial operations, state providers, and GeoServer OGC WMS/WFS publishing.
 * [Authorization & Security Model](./backend/authorization.md) – Role-based access control, site-specific permissions (`SiteUserPrivilege`), and security voters.
+* [CSRF Security Model & Token Invariants](./backend/csrf_security_model.md) – Stateless bearer token authentication, JSON-only refresh token compiler pass, Nginx/GeoServer multi-tier CSRF defenses, and client cookie attributes.
 
 ### 4. [Frontend Client Architecture](./frontend/index.md)
 * [Client Application Architecture & SPA Hosting](./frontend/client_architecture.md) – Nuxt 4 SPA configuration (`ssr: false`, `/app/` base URL), hash routing with `qs` serialization, `@sidebase/nuxt-auth` lifecycle, route firewall, and Vuetify 4 integration.

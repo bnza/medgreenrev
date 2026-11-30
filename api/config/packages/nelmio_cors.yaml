@@ -2,7 +2,10 @@ nelmio_cors:
     defaults:
         origin_regex: true
         allow_origin: [ '%env(CORS_ALLOW_ORIGIN)%' ]
-        allow_credentials: true
+        # Authentication uses the Authorization header only (no cookies), so
+        # credentialed CORS requests are never needed. CORS_ALLOW_ORIGIN must be
+        # an anchored regex (^...$), see .env.dist.
+        allow_credentials: false
         allow_methods: [ 'GET', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE' ]
         allow_headers: [ 'Content-Type', 'Authorization', 'Preload', 'Fields' ]
         expose_headers: [ 'Link' ]

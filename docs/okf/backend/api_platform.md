@@ -9,7 +9,7 @@ target_file: api/config/packages/api_platform.yaml
 
 ## Architectural Role
 
-The API layer in MEDGREENREV is built upon Symfony 7.x and API Platform 3.x, configured in [api/config/packages/api_platform.yaml](../../../api/config/packages/api_platform.yaml). Rather than standard auto-generated CRUD, the platform implements an extensible architecture combining custom geospatial operation attributes, dedicated state provider/processor pipelines, Data Transfer Objects (DTOs), and dynamic OpenAPI schema decorators.
+The API layer in MEDGREENREV is built upon Symfony 7.x and API Platform 4.x, configured in [api/config/packages/api_platform.yaml](../../../api/config/packages/api_platform.yaml). Rather than standard auto-generated CRUD, the platform implements an extensible architecture combining custom geospatial operation attributes, dedicated state provider/processor pipelines, Data Transfer Objects (DTOs), and dynamic OpenAPI schema decorators.
 
 ---
 

@@ -80,12 +80,14 @@ Procedure to run on an **already running** production server after new commits a
 
    Client-side validation (e.g. the archaeological site code regex) only changes after this step plus a browser hard refresh. Rebuilding the client requires a full Nginx restart (`docker compose -f docker-compose.yml -f docker-compose.prod.yml restart nginx`) so Nginx reattaches to the recreated `/srv/client_output` directory and serves static assets without 403 Forbidden errors. Do not run `pnpm generate:all` on the server; generated `resources.ts` / `openapi.d.ts` must be committed from development.
 
-7. **Reload nginx (only if nginx config/template changed and client was not rebuilt):**
+7. **Recreate / reload nginx (only if nginx config/template or `GEOSERVER_ADMIN_ALLOW` changed):**
 
    ```bash
    docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d nginx
    docker compose -f docker-compose.yml -f docker-compose.prod.yml exec nginx nginx -s reload
    ```
+
+   * *Note on env variables:* Variable substitutions in templates (such as `GEOSERVER_ADMIN_ALLOW`) are evaluated during container creation by `envsubst`. Modifying environment variables requires container recreation via `$DC up -d nginx`.
 
 8. **Verify:**
 

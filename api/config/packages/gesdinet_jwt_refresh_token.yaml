@@ -1,6 +1,10 @@
+# CSRF invariant: refresh tokens are accepted from a JSON body only
+# ({"refresh_token": "..."}). The cookie and query/form extractors are removed
+# from the extractor chain by App\DependencyInjection\Compiler\RestrictRefreshTokenExtractorsCompilerPass.
+# Keep the `cookie:` option disabled: it would make the server set a
+# `refresh_token` cookie that browsers attach automatically.
 gesdinet_jwt_refresh_token:
     refresh_token_class: App\Entity\Auth\RefreshToken
     ttl_update: true
     single_use: true
     logout_firewall: main
-

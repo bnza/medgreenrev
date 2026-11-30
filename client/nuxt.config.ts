@@ -1,3 +1,13 @@
+// The nuxt-auth cookies are JS-readable (header-based auth, see docs/dev/security-csrf.md):
+// never send them cross-site, and only over https when the API is served over https.
+// `Secure` stays off for dev over http://localhost, otherwise the browser drops the cookies.
+const authCookieAttributes = {
+  sameSiteAttribute: 'strict',
+  secureCookieAttribute: (
+    process.env.NUXT_PUBLIC_API_BASE_URL ?? ''
+  ).startsWith('https'),
+} as const
+
 export default defineNuxtConfig({
   devServer: {
     host: '0.0.0.0',
@@ -20,6 +30,9 @@ export default defineNuxtConfig({
   auth: {
     provider: {
       type: 'local',
+      token: {
+        ...authCookieAttributes,
+      },
       endpoints: {
         signIn: { path: '/login', method: 'post' },
         signOut: { path: '/token/invalidate' },
@@ -34,6 +47,7 @@ export default defineNuxtConfig({
         token: {
           signInResponseRefreshTokenPointer: '/refresh_token',
           refreshRequestTokenPointer: '/refresh_token',
+          ...authCookieAttributes,
         },
       },
       pages: {

@@ -34,6 +34,7 @@ The `App\Entity\Auth` namespace in [api/src/Entity/Auth/](../../../../api/src/En
   * Extends Gesdinet's `RefreshToken` contract (`Gesdinet\JWTRefreshTokenBundle\Entity\RefreshToken`).
   * Stores cryptographic refresh tokens mapped to usernames with an explicit expiration timestamp (`$valid`).
   * Enables long-lived client sessions without exposing persistent long-lived access JWTs.
+  * **Extraction Constraint:** Refresh tokens are extracted strictly from JSON request bodies (`{"refresh_token": "..."}`) via `RestrictRefreshTokenExtractorsCompilerPass`, eliminating cookie and query-string extraction vectors. See [CSRF Security Model & Token Invariants](../csrf_security_model.md).
 
 ### 3. `SiteUserPrivilege`
 * **Path:** [api/src/Entity/Auth/SiteUserPrivilege.php](../../../../api/src/Entity/Auth/SiteUserPrivilege.php)

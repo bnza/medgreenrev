@@ -32,6 +32,10 @@ server {
     ssl_certificate /etc/nginx/ssl/live/${NGINX_HOST}/fullchain.pem;
     ssl_certificate_key /etc/nginx/ssl/live/${NGINX_HOST}/privkey.pem;
 
+    # HSTS: browsers use https only for this host (no TLS stripping or cookie injection over http).
+    # Repeat it in every location with its own add_header: nginx doesn't inherit add_header there.
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
     # Anti-clickjacking: forbid framing by other origins
     add_header X-Frame-Options "SAMEORIGIN" always;
     add_header Content-Security-Policy "frame-ancestors 'self'" always;
@@ -48,11 +52,70 @@ server {
         alias /srv/static/import/;
     }
 
+    # GeoServer admin UI, its form login/logout and the REST APIs use cookie or Basic-auth sessions
+    # that browsers send automatically (CSRF surface). Only GEOSERVER_ADMIN_ALLOW may reach them;
+    # the API talks to GeoServer internally (http://geoserver:8080), not through nginx.
+    # `^~` keeps regex locations (e.g. `\.php$`) from bypassing the restriction.
+    location ^~ /geoserver/web {
+        allow ${GEOSERVER_ADMIN_ALLOW};
+        deny all;
+        proxy_pass http://geoserver:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        proxy_hide_header X-Frame-Options;
+    }
+
+    location ^~ /geoserver/rest {
+        allow ${GEOSERVER_ADMIN_ALLOW};
+        deny all;
+        proxy_pass http://geoserver:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        proxy_hide_header X-Frame-Options;
+    }
+
+    location ^~ /geoserver/gwc/rest {
+        allow ${GEOSERVER_ADMIN_ALLOW};
+        deny all;
+        proxy_pass http://geoserver:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        proxy_hide_header X-Frame-Options;
+    }
+
+    location ^~ /geoserver/j_spring_security_ {
+        allow ${GEOSERVER_ADMIN_ALLOW};
+        deny all;
+        proxy_pass http://geoserver:8080;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        add_header Strict-Transport-Security "max-age=31536000" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        proxy_hide_header X-Frame-Options;
+    }
+
+    # Public OWS endpoints (WMS, WFS, WMTS, ...)
     location /geoserver/ {
         proxy_pass http://geoserver:8080;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        add_header Strict-Transport-Security "max-age=31536000" always;
         # GeoServer already sends its own CSP (frame-ancestors 'self') and X-Frame-Options
         add_header X-Frame-Options "SAMEORIGIN" always;
         proxy_hide_header X-Frame-Options;
@@ -62,6 +125,7 @@ server {
     # The client uses this to build its resources map.
     location = /docs.jsonopenapi.json {
         add_header Cache-Control "no-cache";
+        add_header Strict-Transport-Security "max-age=31536000" always;
         add_header X-Frame-Options "SAMEORIGIN" always;
         add_header Content-Security-Policy "frame-ancestors 'self'" always;
         add_header Access-Control-Allow-Origin *;

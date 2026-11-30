@@ -4,6 +4,19 @@ lexik_jwt_authentication:
     pass_phrase: '%env(JWT_PASSPHRASE)%'
     user_id_claim: 'email'
     token_ttl: 3600
+    # CSRF invariant: the JWT is accepted from the Authorization header ONLY.
+    # Browsers never attach this header to cross-site requests on their own, which
+    # makes the API immune to CSRF. Never enable the cookie or query_parameter
+    # extractors (see docs/dev/security-csrf.md and CsrfProtectionTest).
+    token_extractors:
+        authorization_header:
+            enabled: true
+            prefix: Bearer
+            name: Authorization
+        cookie:
+            enabled: false
+        query_parameter:
+            enabled: false
     api_platform:
         check_path: /api/login
         username_path: email

@@ -29,6 +29,7 @@ server {
             proxy_set_header Host $host;
             proxy_set_header X-Real-IP $remote_addr;
             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_set_header X-Forwarded-Proto $scheme;
             # GeoServer already sends its own CSP (frame-ancestors 'self') and X-Frame-Options
             add_header X-Frame-Options "SAMEORIGIN" always;
             proxy_hide_header X-Frame-Options;

@@ -36,6 +36,8 @@ Production execution requires environment variables defined in root `.env` and `
 * `NGINX_HOST`: Fully qualified domain name (FQDN) for Nginx server block and SSL certificate subject.
 * `CERTBOT_EMAIL`: Admin email for Let's Encrypt expiration and security notices.
 * `CLIENT_BODY_SIZE`: Max HTTP request body size (e.g. `10M`).
+* `GEOSERVER_ADMIN_ALLOW`: Single IP/CIDR allowed to reach GeoServer administration and REST APIs in production (default `127.0.0.1`, which denies external traffic).
+* `GEOSERVER_CSRF_WHITELIST`: Hostname whitelist for GeoServer CSRF origin validation (defaults to `NGINX_HOST`).
 
 ### 2. `api/.env.prod.local` (Symfony Application Secrets)
 
@@ -113,6 +115,7 @@ To enable automated restart on system boot:
 
 ## Related Nodes
 
+* [CSRF Security Model & Token Invariants](../backend/csrf_security_model.md)
 * [Production Update Workflow (Running Server)](./production_update.md) – Updating an already running server after `git pull`.
 * Back to [Workflows Hub](./index.md)
 * Back to [Main Knowledge Graph Index](../index.md)
