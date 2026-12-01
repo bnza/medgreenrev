@@ -28,7 +28,7 @@ The client data architecture coordinates reactive UI state, asynchronous API int
            └─────────────────────────┼─────────────────────────┘
                                      ▼
                         [ Pinia Colada Query Cache ]
-                         `useAppQueryCache.ts`
+                         `queryKeys.ts` / Composables
                     (Hierarchical Keys, Invalidation)
                                      │
                                      ▼
@@ -102,7 +102,9 @@ This is achieved via the `filterPath` parameter pattern in [client/app/composabl
 ```typescript
 export function useGetCollectionQuery(
   path: GetCollectionPath,
-  params?: Ref<OperationPathParams<typeof path, 'get'> | undefined>,
+  params?: MaybeRefOrGetter<
+    OperationPathParams<typeof path, 'get'> | undefined
+  >,
   filterPath?: GetCollectionPath,
 ) {
   // Bind store totalItems to the actual sub-resource path
@@ -116,9 +118,9 @@ export function useGetCollectionQuery(
   )
 
   const key = computed(() =>
-    RESOURCE_QUERY_KEY.byFilter({
+    queryKeys.collection(apiResourcePath, path, {
       ...queryObject.value,
-      ...(params?.value || {}),
+      ...(toValue(params) || {}),
     }),
   )
   ...
@@ -132,42 +134,49 @@ export function useGetCollectionQuery(
 
 ---
 
-## Query Cache Architecture (`useAppQueryCache.ts`)
+## Query Cache Architecture (`queryKeys.ts` & Pinia Colada)
 
-Query caching is managed by Pinia Colada (`@pinia/colada`) and wrapped by [client/app/composables/queries/useAppQueryCache.ts](../../../client/app/composables/queries/useAppQueryCache.ts):
+Query caching and invalidation are managed by Pinia Colada (`@pinia/colada`) utilizing a centralized, type-safe query key factory located in [client/app/utils/queryKeys.ts](../../../client/app/utils/queryKeys.ts):
 
-### Cache Key Hierarchy
-Query keys are structured hierarchically to enable targeted invalidation:
+### Centralized Query Key Factory
+Query keys are structured hierarchically using strict tuple signatures to ensure predictable targeted invalidation:
 
-* **Root Resource Key (`QUERY_KEYS.root`):** `[rootKey]` (where `rootKey` is the canonical `ApiResourcePath`, e.g. `['/api/data/archaeological_sites']`).
-* **Search Query Key (`QUERY_KEYS.bySearch`):** `[...root, value, grantedOnly, queryParams]`.
-* **Resource Path Key (`RESOURCE_QUERY_KEY.root`):** `[rootKey, resourcePath]`.
-* **Filter Query Key (`RESOURCE_QUERY_KEY.byFilter`):** `[...root, query || {}]`.
-* **Item Query Key (`RESOURCE_QUERY_KEY.byId`):** `[...root, params]`.
+* **Global Root Key (`queryKeys.all`):** `['resource'] as const` — matches all resource queries across the entire client.
+* **Resource Prefix Key (`queryKeys.resource(resource)`):** `['resource', resource] as const` — matches all queries under a canonical API resource path (e.g. `['resource', '/api/data/archaeological_sites']`).
+* **Collection Query Key (`queryKeys.collection(resource, subPath?, queryParams?)`):** `['resource', resource, 'collection', subPath ?? resource, queryParams ?? {}] as const`.
+* **Total Items Query Key (`queryKeys.total(resource, subPath?, params?)`):** `['resource', resource, 'total', subPath ?? resource, params ?? {}] as const`.
+* **Item Query Key (`queryKeys.item(resource, subPath?, params?)`):** `['resource', resource, 'item', subPath ?? resource, params ?? {}] as const`.
+* **Search Query Key (`queryKeys.search(resource, search, grantedOnly, queryParams?)`):** `['resource', resource, 'search', { search, grantedOnly, ...queryParams }] as const`.
+* **Vocabulary Query Key (`queryKeys.vocabulary(resource, params?)`):** `['resource', resource, 'vocabulary', params ?? {}] as const`.
+* **List Query Key (`queryKeys.list(resource, params?)`):** `['resource', resource, 'list', params ?? {}] as const`.
+* **Geospatial Feature/Extent Key (`queryKeys.geo(resource, geoPath, params?)`):** `['resource', resource, 'geo', geoPath, params ?? {}] as const`.
 
-### Automated Auth-State Invalidation
-`useAppQueryCache` watches `statusChanged` from `useAppAuth()`. Whenever a user logs in, logs out, or transitions authentication state, the cache automatically invalidates all queries under `QUERY_KEYS.root`:
+### Targeted Invalidation Hierarchies
+Because Pinia Colada matches query keys hierarchically from left to right:
+- Calling `invalidateQueries({ key: queryKeys.resource(path) })` automatically marks stale and refetches all active collection tables, total counters, search autocomplete lookups, vocabularies, and WebGIS map layers for that resource in a single call.
+- Calling `invalidateQueries({ key: queryKeys.all })` refreshes all resources across the application.
 
-```typescript
-watch(
-  () => statusChanged.value,
-  async () => {
-    await invalidateQueries({ key: QUERY_KEYS.root })
-  },
-)
-```
+### Root-Level Auth Cache Lifecycle (`app.vue`)
+Authentication-driven cache invalidation is decoupled from individual query composables and centralized at the root application layer in [client/app/app.vue](../../../client/app/app.vue):
+
+* **No Per-Composable Watcher Leaks:** Individual composables do not attach watchers to auth status.
+* **Root Watchers:** `app.vue` monitors `statusChanged` and `isAuthenticated` from `useAppAuth()`. Upon login, logout, or session transitions:
+  * `removeCachedAuthQueries()` invalidates `/api/admin/users` and `/api/admin/site_user_privileges` queries.
+  * `invalidateQueries({ key: queryKeys.all })` safely marks all cached resource queries stale.
 
 ---
 
 ## Mutation Invalidation Lifecycle
 
-Mutations are orchestrated via dedicated composables that trigger cache invalidation upon settlement:
+Mutations are orchestrated via dedicated composables that interact cleanly with Pinia Colada's `useQueryCache()` without mutating internal cache maps directly:
 
-* **Creation (`usePostCollectionMutation.ts`):** On `onSettled`, calls `invalidateQueries({ key: QUERY_KEYS.root })`, clearing all cached collection pages and filter queries for the modified resource.
-* **Update (`usePatchItemMutation.ts`):** Updates the target item and executes dual invalidation:
-  * Invalidates primary resource collection queries: `invalidateQueries({ key: QUERY_KEYS.root })`.
-  * Invalidates linked sub-resources using `patchedSubresourceMap` (e.g. patching an analysis automatically invalidates its counterpart in `/api/data/analyses/absolute_dating/*`).
-* **Deletion (`useDeleteItemMutation.ts`):** Removes the entity and invalidates collection caches under `QUERY_KEYS.root`.
+* **Creation (`usePostCollectionMutation.ts`):** Upon `onSettled`, invalidates the primary resource prefix via `invalidateQueries({ key: queryKeys.resource(apiResourcePath) })`, refreshing all active collection views, totals, and search caches.
+* **Update (`usePatchItemMutation.ts`):** Updates the target item and performs dual cache invalidation:
+  * Primary resource invalidation: `invalidateQueries({ key: queryKeys.resource(apiResourcePath) })`.
+  * Dependent sub-resource invalidation: uses `patchedSubresourceMap` ([client/app/utils/consts/subresources.ts](../../../client/app/utils/consts/subresources.ts)) to invalidate linked child endpoints (e.g. patching an excavation site or analysis automatically invalidates linked records under `/api/data/analyses/absolute_dating/*`).
+* **Deletion (`useDeleteItemMutation.ts`):**
+  * **Direct Item Cache Removal:** Calls `remove(entry)` for the specific item query `queryKeys.item(apiResourcePath, path, variables)` to immediately evict the deleted record from cache.
+  * **Predicate-Filtered Resource Invalidation:** Calls `invalidateQueries({ key: queryKeys.resource(apiResourcePath), predicate: (entry) => entry.key[2] !== 'item' })`. Excluding `'item'` queries during post-deletion invalidation prevents still-mounted delete dialogs from issuing immediate background `GET` requests for the deleted resource (which would trigger 404 Not Found rejections and block dialog closure).
 
 ---
 
@@ -238,8 +247,10 @@ All asynchronous network communication is encapsulated in typed operation classe
 
 ## Key Relationships
 
+* **Query Key Factory:** [client/app/utils/queryKeys.ts](../../../client/app/utils/queryKeys.ts)
+* **Subresource Relationships:** [client/app/utils/consts/subresources.ts](../../../client/app/utils/consts/subresources.ts)
+* **Query & Mutation Composables:** [client/app/composables/queries/index.ts](../../../client/app/composables/queries/index.ts)
 * **Collection Query Store:** [client/app/stores/useCollectionQueryStore.ts](../../../client/app/stores/useCollectionQueryStore.ts)
-* **Query Cache Composable:** [client/app/composables/queries/useAppQueryCache.ts](../../../client/app/composables/queries/useAppQueryCache.ts)
 * **Get Collection Query:** [client/app/composables/queries/useGetCollectionQuery.ts](../../../client/app/composables/queries/useGetCollectionQuery.ts)
 * **Dynamic Vocabulary Store:** [client/app/stores/useDynamicVocabularyStore.ts](../../../client/app/stores/useDynamicVocabularyStore.ts)
 * **OpenAPI Runtime Store:** [client/app/stores/useOpenapiStore.ts](../../../client/app/stores/useOpenapiStore.ts)

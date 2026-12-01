@@ -1,5 +1,6 @@
 import { GetCollectionOperation } from '~/api/operations/GetCollectionOperation'
 import type { GetCollectionResponseMap } from '~~/types'
+import { queryKeys } from '~/utils/queryKeys'
 
 type OptionalMediaObject =
   GetCollectionResponseMap['/api/data/media_objects']['member'][0] | undefined
@@ -10,7 +11,12 @@ export const useGetMediaObjectBySha256ItemQuery = () => {
   )
 
   const { data: _data, ...query } = useQuery({
-    key: () => ['sha256', sha256.value],
+    key: () =>
+      queryKeys.collection(
+        '/api/data/media_objects',
+        '/api/data/media_objects',
+        { sha256: sha256.value },
+      ),
     query: () =>
       getCollectionOperation.request({ query: { sha256: sha256.value } }),
     enabled: () => Boolean(sha256.value),

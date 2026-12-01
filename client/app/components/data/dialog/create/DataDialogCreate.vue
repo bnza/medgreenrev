@@ -71,7 +71,7 @@ const {
   redirectOnSuccess,
 } = useCreateDialog(props.path)
 
-const { postCollection, invalidatedCacheEntries } = usePostCollectionMutation(
+const { postCollection } = usePostCollectionMutation(
   props.path,
   props.postRequestOptions,
 )
@@ -141,12 +141,6 @@ const submit = async () => {
           : structuredClone(toRaw(model)),
       response: data,
     })
-
-    // If no cache hits, probably query cache has been deleted
-    // so we need to force a refresh of the collection
-    if (!invalidatedCacheEntries.value.length) {
-      emit('refresh')
-    }
 
     //The app will redirect to the new item page since the user decided so
     const shouldRedirect = redirectOnSuccess.value || redirectToItem.value

@@ -1,34 +1,38 @@
-import useAppQueryCache from '~/composables/queries/useAppQueryCache'
 import type { ApiResourcePath } from '~/utils/consts/resources'
 import { GetCollectionOperation } from '~/api/operations/GetCollectionOperation'
+import { queryKeys } from '~/utils/queryKeys'
 
 export function useAutocompleteQuery(
   path: ApiResourcePath,
-  search: Ref<string>,
-  grantedOnly: boolean,
-  queryParams?: Ref<Record<string, any>>,
+  search: MaybeRefOrGetter<string>,
+  grantedOnly: MaybeRefOrGetter<boolean> = false,
+  queryParams?: MaybeRefOrGetter<Record<string, any> | undefined>,
 ) {
-  const { QUERY_KEYS } = useAppQueryCache(path)
   const getCollectionOperation = new GetCollectionOperation(path)
 
-  const requestOptions = computed(() => ({
-    query: {
-      ...(queryParams?.value ?? {}),
-      ...(search.value && { search: search.value }),
-      ...(grantedOnly && { granted: grantedOnly }),
-    },
-  }))
+  const requestOptions = computed(() => {
+    const rawSearch = toValue(search)
+    const rawGranted = toValue(grantedOnly)
+    const rawParams = toValue(queryParams)
+    return {
+      query: {
+        ...(rawParams ?? {}),
+        ...(rawSearch && { search: rawSearch }),
+        ...(rawGranted && { granted: rawGranted }),
+      },
+    }
+  })
 
-  const queryOptions = defineQueryOptions((_search: Ref<string>) => ({
-    key: QUERY_KEYS.bySearch(
-      _search.value ?? '',
-      grantedOnly,
-      queryParams?.value,
-    ),
+  const query = useQuery({
+    key: () =>
+      queryKeys.search(
+        path,
+        toValue(search) ?? '',
+        Boolean(toValue(grantedOnly)),
+        toValue(queryParams) ?? {},
+      ),
     query: () => getCollectionOperation.request(requestOptions.value),
-  }))
-
-  const query = useQuery(() => queryOptions(search))
+  })
   const items = computed(() => query.data.value?.member ?? [])
   return {
     items,

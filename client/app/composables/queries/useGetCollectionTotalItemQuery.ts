@@ -4,12 +4,14 @@ import type {
   OperationPathParams,
 } from '~~/types'
 import { GetCollectionOperation } from '~/api/operations/GetCollectionOperation'
-import useAppQueryCache from '~/composables/queries/useAppQueryCache'
 import useCollectionQueryStore from '~/stores/useCollectionQueryStore'
+import { queryKeys } from '~/utils/queryKeys'
 
 export function useGetCollectionTotalItemQuery(
   path: GetCollectionPath,
-  params?: Ref<OperationPathParams<typeof path, 'get'> | undefined>,
+  params?: MaybeRefOrGetter<
+    OperationPathParams<typeof path, 'get'> | undefined
+  >,
 ) {
   const getCollectionOperation = new GetCollectionOperation(path)
 
@@ -23,15 +25,16 @@ export function useGetCollectionTotalItemQuery(
     useCollectionQueryStore(path),
   )
 
-  const { RESOURCE_QUERY_KEY } = useAppQueryCache(apiResourcePath, path)
-
   const query = useQuery({
     key: () =>
-      RESOURCE_QUERY_KEY.byFilter({ ...params?.value, itemsPerPage: 0 }),
+      queryKeys.total(apiResourcePath, path, {
+        ...(toValue(params) || {}),
+        itemsPerPage: 0,
+      }),
     query: () =>
       getCollectionOperation.request({
         query: { itemsPerPage: 0 },
-        params: params?.value,
+        params: toValue(params),
       }),
   })
   const totalItems = computed(() => query.data.value?.totalItems ?? 0)

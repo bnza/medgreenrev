@@ -1,11 +1,13 @@
 import type { GetCollectionPath, OperationPathParams } from '~~/types'
 import { GetCollectionOperation } from '~/api/operations/GetCollectionOperation'
-import useAppQueryCache from './useAppQueryCache'
 import useCollectionQueryStore from '~/stores/useCollectionQueryStore'
+import { queryKeys } from '~/utils/queryKeys'
 
 export function useGetCollectionQuery(
   path: GetCollectionPath,
-  params?: Ref<OperationPathParams<typeof path, 'get'> | undefined>,
+  params?: MaybeRefOrGetter<
+    OperationPathParams<typeof path, 'get'> | undefined
+  >,
   filterPath?: GetCollectionPath,
 ) {
   const getCollectionOperation = new GetCollectionOperation(path)
@@ -16,8 +18,6 @@ export function useGetCollectionQuery(
     throw new Error(`Resource key not found for path ${path}`)
   }
 
-  const { RESOURCE_QUERY_KEY } = useAppQueryCache(apiResourcePath, path)
-
   const { totalItems: storeTotalItems } = storeToRefs(
     useCollectionQueryStore(path),
   )
@@ -27,9 +27,9 @@ export function useGetCollectionQuery(
   )
 
   const key = computed(() =>
-    RESOURCE_QUERY_KEY.byFilter({
+    queryKeys.collection(apiResourcePath, path, {
       ...queryObject.value,
-      ...(params?.value || {}),
+      ...(toValue(params) || {}),
     }),
   )
 
@@ -38,10 +38,10 @@ export function useGetCollectionQuery(
     query: () =>
       getCollectionOperation.request({
         query: { ...queryObject.value },
-        params: params?.value,
+        params: toValue(params),
       }),
     enabled: () =>
-      /\{[^}]*}/.test(path) === (typeof params?.value !== 'undefined'),
+      /\{[^}]*}/.test(path) === (typeof toValue(params) !== 'undefined'),
   })
   const items = computed(() => query.data.value?.member ?? [])
   const totalItems = computed(() => query.data.value?.totalItems ?? 0)

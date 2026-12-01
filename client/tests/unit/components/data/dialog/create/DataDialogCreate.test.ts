@@ -13,7 +13,6 @@ let mockRedirectToItem = ref(false)
 let mockRedirectOnSuccess = ref<boolean | undefined>(undefined)
 
 // State refs for usePostCollectionMutation mock
-let mockInvalidatedCacheEntries = ref<any[]>([])
 const mockMutateAsync = vi.fn()
 
 // Messages store mocks
@@ -92,13 +91,11 @@ vi.mock('~/composables/useCreateDialog', () => ({
 
 vi.mock('~/composables/queries/usePostCollectionMutation', () => ({
   default: vi.fn(() => ({
-    invalidatedCacheEntries: mockInvalidatedCacheEntries,
     postCollection: {
       mutateAsync: mockMutateAsync,
     },
   })),
   usePostCollectionMutation: vi.fn(() => ({
-    invalidatedCacheEntries: mockInvalidatedCacheEntries,
     postCollection: {
       mutateAsync: mockMutateAsync,
     },
@@ -170,7 +167,6 @@ describe('DataDialogCreate.vue', () => {
     mockClonedItem = ref(null)
     mockRedirectToItem = ref(false)
     mockRedirectOnSuccess = ref(undefined)
-    mockInvalidatedCacheEntries = ref([])
     mockMutateAsync.mockResolvedValue({ id: 123, name: 'New Site' })
     mockFindApiResourceKeyFromPath.mockReturnValue('archaeologicalSite')
     mockOnPreSubmit.mockImplementation((item: any) => item)
@@ -438,8 +434,7 @@ describe('DataDialogCreate.vue', () => {
       expect(mockAddSuccess).not.toHaveBeenCalled()
     })
 
-    it('handles successful submission, emits success and refresh when cache is empty, and shows success message', async () => {
-      mockInvalidatedCacheEntries.value = []
+    it('handles successful submission, emits success, and shows success message', async () => {
       const responseData = { id: 200, name: 'Created Site' }
       mockMutateAsync.mockResolvedValueOnce(responseData)
 
@@ -467,32 +462,11 @@ describe('DataDialogCreate.vue', () => {
         },
       ])
 
-      // Check refresh emit (since cache entries was empty)
-      expect(wrapper.emitted('refresh')).toBeTruthy()
-
       // Check toast success message and dialog closing
       expect(mockAddSuccess).toHaveBeenCalledWith(
         'Resource successfully created',
       )
       expect(mockVisible.value).toBe(false)
-    })
-
-    it('does not emit refresh if cache invalidation was successful (has invalidated cache entries)', async () => {
-      mockInvalidatedCacheEntries.value = ['archaeological_sites_query_key']
-
-      const wrapper = mount(DataDialogCreate, {
-        props: { path: defaultPath },
-        global: { stubs: defaultStubs },
-      })
-
-      const submitButton = wrapper.find(
-        '[data-testid="data-dialog-form-submit-button"]',
-      )
-      await submitButton.trigger('click')
-      await flushPromises()
-
-      expect(wrapper.emitted('success')).toBeTruthy()
-      expect(wrapper.emitted('refresh')).toBeFalsy()
     })
 
     it('properly converts TypedFormData model for success emit request payload', async () => {

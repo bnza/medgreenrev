@@ -9,11 +9,7 @@ const {
   deletingRelationshipIri,
 } = injectStratigraphicUnitsRelationship()
 
-const emit = defineEmits<{
-  refresh: []
-}>()
-
-const { deleteItem, invalidatedCacheEntries } = useDeleteItemMutation(
+const { deleteItem } = useDeleteItemMutation(
   '/api/data/stratigraphic_unit_relationships/{id}',
 )
 
@@ -24,11 +20,6 @@ const submit = async () => {
     try {
       submitStatus.value = 'pending'
       await deleteItem.mutateAsync(deletingParams.value)
-      // If no cache hits, probably query cache has been deleted
-      // so we need to force a refresh of the collection
-      if (!invalidatedCacheEntries.value.length) {
-        emit('refresh')
-      }
       addSuccess('Successfully deleted item')
       deletingRelationshipIri.value = undefined
       submitStatus.value = 'success'

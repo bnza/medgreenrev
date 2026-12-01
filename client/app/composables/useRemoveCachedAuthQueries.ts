@@ -1,18 +1,19 @@
-export function useRemoveCachedAuthQueriesWatcher() {
-  const userCachedQueries = useAppQueryCache('/api/admin/users')
-  const siteUserPrivilegeCacheQueries = useAppQueryCache(
-    '/api/admin/site_user_privileges',
-  )
+import { queryKeys } from '~/utils/queryKeys'
 
-  const removeCachedAuthQueries = () => {
-    userCachedQueries.removeQueries()
-    siteUserPrivilegeCacheQueries.removeQueries()
+export function useRemoveCachedAuthQueriesWatcher() {
+  const { invalidateQueries } = useQueryCache()
+
+  const removeCachedAuthQueries = async () => {
+    await Promise.all([
+      invalidateQueries({ key: queryKeys.resource('/api/admin/users') }),
+      invalidateQueries({
+        key: queryKeys.resource('/api/admin/site_user_privileges'),
+      }),
+    ])
   }
 
   return {
     removeCachedAuthQueries,
-    userCachedQueries,
-    siteUserPrivilegeCacheQueries,
   }
 }
 

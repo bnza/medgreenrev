@@ -59,15 +59,12 @@ const { r$ } = useRegle(model, {
   },
 })
 
-const { postCollection, invalidatedCacheEntries } = usePostCollectionMutation(
+const { postCollection } = usePostCollectionMutation(
   '/api/data/stratigraphic_unit_relationships',
 )
 
 const { addError, addSuccess } = useMessagesStore()
 
-const emit = defineEmits<{
-  refresh: []
-}>()
 const submit = async () => {
   r$.$value.relationship = creatingRelationshipIri.value
 
@@ -82,12 +79,6 @@ const submit = async () => {
 
   try {
     await postCollection.mutateAsync({ model })
-
-    // If no cache hits, probably query cache has been deleted
-    // so we need to force a refresh of the collection
-    if (!invalidatedCacheEntries.value.length) {
-      emit('refresh')
-    }
 
     submitStatus.value = 'success'
     addSuccess('New relationship successfully created')

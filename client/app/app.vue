@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { PiniaColadaDevtools } from '@pinia/colada-devtools'
+import { queryKeys } from '~/utils/queryKeys'
 
 const apiStore = useOpenApiStore()
 const { ready, status } = storeToRefs(apiStore)
@@ -8,16 +9,23 @@ const name = computed(() => (ready.value ? undefined : 'loading'))
 
 apiStore.fetchSpec()
 
-const { isAuthenticated } = useAppAuth()
+const { isAuthenticated, statusChanged } = useAppAuth()
 const { removeCachedAuthQueries } = useRemoveCachedAuthQueries()
 const { invalidateQueries } = useQueryCache()
 
-watch(isAuthenticated, (value) => {
+watch(isAuthenticated, async (value) => {
   if (!value) {
-    removeCachedAuthQueries()
-    invalidateQueries()
+    await removeCachedAuthQueries()
+    await invalidateQueries({ key: queryKeys.all })
   }
 })
+
+watch(
+  () => statusChanged.value,
+  async () => {
+    await invalidateQueries({ key: queryKeys.all })
+  },
+)
 </script>
 
 <template>

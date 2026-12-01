@@ -1,18 +1,18 @@
 import type { GetFeatureCollectionPath } from '~~/types'
-import useAppQueryCache from './useAppQueryCache'
 import useCollectionQueryStore from '~/stores/useCollectionQueryStore'
 import { GetFeatureCollectionOperation } from '~/api/operations/GetFeatureCollectionOperation'
 import type { Extent } from 'ol/extent'
 import type { ProjectionLike } from 'ol/proj'
 import { useMapVectorApiStore } from '~/stores/useMapVectorApiStore'
+import { queryKeys } from '~/utils/queryKeys'
 
 import type { FeatureAggregationResourceKey } from '~/stores/useMapLayerExclusiveVisibilityStore'
 
 export function useGetFeatureCollectionQuery(
   path: GetFeatureCollectionPath,
   groupKey: FeatureAggregationResourceKey,
-  bbox: Ref<Extent | undefined>,
-  projection: Ref<ProjectionLike>,
+  bbox: MaybeRefOrGetter<Extent | undefined>,
+  projection: MaybeRefOrGetter<ProjectionLike>,
 ) {
   const getFeatureCollectionOperation = new GetFeatureCollectionOperation(path)
   const mapVectorApiStore = useMapVectorApiStore(path, groupKey)
@@ -21,47 +21,36 @@ export function useGetFeatureCollectionQuery(
     throw new Error(`Resource key not found for path ${path}`)
   }
 
-  const { RESOURCE_QUERY_KEY } = useAppQueryCache(
-    mapVectorApiStore.resourcePath,
-    path,
-  )
-
   // The composable uses the resourceConfig to sync the fetch with the actual filtered endpoint
   const { filterQueryObject } = storeToRefs(
     useCollectionQueryStore(mapVectorApiStore.resourceConfig.apiPath),
   )
 
-  const _projection = computed(() =>
-    typeof projection.value === 'string'
-      ? projection.value
-      : (projection.value?.getCode() ?? undefined),
-  )
+  const _projection = computed(() => {
+    const proj = toValue(projection)
+    return typeof proj === 'string' ? proj : (proj?.getCode() ?? undefined)
+  })
 
-  const bboxQueryObject = computed(() =>
-    bbox.value
+  const bboxQueryObject = computed(() => {
+    const rawBbox = toValue(bbox)
+    return rawBbox
       ? {
-          bbox: [...bbox.value, _projection.value].filter(Boolean).join(','),
+          bbox: [...rawBbox, _projection.value].filter(Boolean).join(','),
         }
-      : {},
-  )
+      : {}
+  })
 
-  const featureQuery = defineQueryOptions(({ queryObject, bboxObject }) => ({
-    key: RESOURCE_QUERY_KEY.byFilter({
-      ...queryObject,
-      ...bboxObject,
-    }),
+  return useQuery({
+    key: () =>
+      queryKeys.geo(mapVectorApiStore.resourcePath, path, {
+        ...filterQueryObject.value,
+        ...bboxQueryObject.value,
+      }),
     query: () =>
       getFeatureCollectionOperation.request({
-        query: { ...queryObject, ...bboxObject },
+        query: { ...filterQueryObject.value, ...bboxQueryObject.value },
       }),
-  }))
-
-  return useQuery(() =>
-    featureQuery({
-      queryObject: filterQueryObject.value,
-      bboxObject: bboxQueryObject.value,
-    }),
-  )
+  })
 }
 
 export default useGetFeatureCollectionQuery

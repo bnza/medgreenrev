@@ -4,9 +4,9 @@ import type {
   PostCollectionPath,
   PostCollectionRequestMap,
 } from '~~/types'
-import useAppQueryCache from '~/composables/queries/useAppQueryCache'
 import { PostCollectionOperation } from '~/api/operations/PostCollectionOperation'
 import type { TypedFormData } from '~/api/TypedFormData'
+import { queryKeys } from '~/utils/queryKeys'
 
 export function usePostCollectionMutation<P extends PostCollectionPath>(
   path: P,
@@ -19,16 +19,7 @@ export function usePostCollectionMutation<P extends PostCollectionPath>(
     throw new Error(`Resource key not found for path ${path}`)
   }
 
-  const { QUERY_KEYS, invalidateQueries } = useAppQueryCache(
-    apiResourcePath,
-    path,
-  )
-
-  // After re-get window focus, the query cache is cleared. So we need to manually signal that we need to refetch the data.
-  const invalidatedCacheEntriesRaw = ref<any[]>([])
-  const invalidatedCacheEntries = computed(() =>
-    invalidatedCacheEntriesRaw.value.filter((entry) => Boolean(entry)),
-  )
+  const { invalidateQueries } = useQueryCache()
 
   const postCollection = useMutation({
     mutation: ({
@@ -42,15 +33,13 @@ export function usePostCollectionMutation<P extends PostCollectionPath>(
       return postCollectionOperation.request(param, { ...options, body: model })
     },
     onSettled: async () => {
-      const cacheHits = await invalidateQueries({ key: QUERY_KEYS.root })
-      invalidatedCacheEntriesRaw.value = Array.isArray(cacheHits)
-        ? cacheHits
-        : []
+      await invalidateQueries({
+        key: queryKeys.resource(apiResourcePath),
+      })
     },
   })
 
   return {
-    invalidatedCacheEntries,
     postCollection,
   }
 }

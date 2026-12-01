@@ -1,6 +1,7 @@
 import type { ApiResourcePath } from '~/utils/consts/resources'
 import type { ApiPath } from '~~/types'
 import { toCacheKey } from '@pinia/colada'
+import { queryKeys } from '~/utils/queryKeys'
 
 type QueryRootKey = ApiResourcePath
 export default function useAppQueryCache(
@@ -8,40 +9,32 @@ export default function useAppQueryCache(
   resourcePath?: ApiPath,
 ) {
   const { invalidateQueries, remove, caches } = useQueryCache()
-  const { statusChanged } = useAppAuth()
 
   resourcePath = resourcePath || rootKey
 
   const QUERY_KEYS = {
-    root: [rootKey] as const,
+    root: queryKeys.resource(rootKey),
     bySearch: (
       value: string,
       grantedOnly: boolean,
       queryParams: Record<string, any> = {},
-    ) => [...QUERY_KEYS.root, value, grantedOnly, queryParams] as const,
+    ) => queryKeys.search(rootKey, value, grantedOnly, queryParams),
   } as const
 
   const RESOURCE_QUERY_KEY = {
-    root: [rootKey, resourcePath] as const,
+    root: [...queryKeys.resource(rootKey), resourcePath] as const,
     byFilter: (query?: Record<string, any>) =>
-      [...RESOURCE_QUERY_KEY.root, query || {}] as const,
+      queryKeys.collection(rootKey, resourcePath, query),
     byId: (params: Record<string, string>) =>
-      [...RESOURCE_QUERY_KEY.root, params] as const,
+      queryKeys.item(rootKey, resourcePath, params),
   } as const
 
-  const removeQueries = () => {
-    caches.entries().forEach(([_key, value]) => {
-      remove(value)
-    })
+  /**
+   * Invalidates all cached queries scoped to the current resource.
+   */
+  const removeQueries = async () => {
+    await invalidateQueries({ key: queryKeys.resource(rootKey) })
   }
-
-  watch(
-    () => statusChanged.value,
-    async () => {
-      console.log('statusChanged: invalidating queries')
-      await invalidateQueries({ key: QUERY_KEYS.root })
-    },
-  )
 
   return {
     caches,

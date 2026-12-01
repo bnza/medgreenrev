@@ -1,6 +1,6 @@
 import type { DeleteItemPath, OperationPathParams } from '~~/types'
 import { DeleteItemOperation } from '~/api/operations/DeleteItemOperation'
-import useAppQueryCache from '~/composables/queries/useAppQueryCache'
+import { queryKeys } from '~/utils/queryKeys'
 
 export function useDeleteItemMutation<P extends DeleteItemPath>(path: P) {
   const deleteItemOperation = new DeleteItemOperation(path)
@@ -10,47 +10,33 @@ export function useDeleteItemMutation<P extends DeleteItemPath>(path: P) {
     throw new Error(`Resource key not found for path ${path}`)
   }
 
-  const {
-    RESOURCE_QUERY_KEY,
-    invalidateQueries,
-    QUERY_KEYS,
-    toCacheKey,
-    remove,
-    caches,
-  } = useAppQueryCache(apiResourcePath, path)
-
-  // After re-get window focus, the query cache is cleared. So we need to manually signal that we need to refetch the data.
-  const invalidatedCacheEntriesRaw = ref<any[]>([])
-  const invalidatedCacheEntries = computed(() =>
-    invalidatedCacheEntriesRaw.value.filter((entry) => Boolean(entry)),
-  )
+  const { invalidateQueries, get, remove } = useQueryCache()
 
   const deleteItem = useMutation({
     mutation: (params: OperationPathParams<P, 'delete'>) =>
       deleteItemOperation.request(params),
-    // onMutate: (params: OperationPathParams<P, 'delete'>) => ({params}),
-    onSettled: async (data, error, context) => {
-      const key = RESOURCE_QUERY_KEY.byId({ id: context.id })
-
-      const keyHash = toCacheKey(key)
-
-      if (keyHash && caches.has(keyHash)) {
-        remove(caches.get(keyHash)!)
+    onSettled: async (_data, _error, variables) => {
+      if (variables) {
+        const itemKey = queryKeys.item(apiResourcePath, path, variables)
+        const entry = get(itemKey)
+        if (entry) {
+          remove(entry)
+        }
       }
-
-      await nextTick()
-
-      invalidateQueries({ key: QUERY_KEYS.root }, false).then((cacheHits) => {
-        invalidatedCacheEntriesRaw.value = Array.isArray(cacheHits)
-          ? cacheHits
-          : []
+      await invalidateQueries({
+        key: queryKeys.resource(apiResourcePath),
+        predicate: (entry) => {
+          if (Array.isArray(entry.key) && entry.key[2] === 'item') {
+            return false
+          }
+          return true
+        },
       })
     },
   })
 
   return {
     deleteItem,
-    invalidatedCacheEntries,
   }
 }
 

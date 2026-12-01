@@ -37,9 +37,7 @@ const isValidItem = (value: unknown): value is GetItemResponseMap[Path] => {
   return isPlainObject(value) && 'id' in value
 }
 
-const { deleteItem, invalidatedCacheEntries } = useDeleteItemMutation(
-  props.path,
-)
+const { deleteItem } = useDeleteItemMutation(props.path)
 
 const disabled = computed(() => false)
 
@@ -70,12 +68,6 @@ const submit = async () => {
     addSuccess('Resource successfully deleted')
     visible.value = false
     emit('deleted')
-
-    // If no cache hits, probably query cache has been deleted
-    // so we need to force a refresh of the collection
-    if (!invalidatedCacheEntries.value.length) {
-      emit('refresh')
-    }
   } catch (e) {
     addError(e)
   }

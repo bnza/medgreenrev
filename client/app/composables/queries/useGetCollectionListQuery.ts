@@ -1,17 +1,20 @@
 import type { ListGetCollectionPath } from '~~/types'
 import { GetCollectionOperation } from '~/api/operations/GetCollectionOperation'
+import { queryKeys } from '~/utils/queryKeys'
 
 export function useGetCollectionListQuery(
   path: ListGetCollectionPath,
-  value: Ref<string | undefined>,
-  queryParams?: Ref<Record<string, any>>,
+  value: MaybeRefOrGetter<string | undefined>,
+  queryParams?: MaybeRefOrGetter<Record<string, any> | undefined>,
 ) {
   const getCollectionOperation = new GetCollectionOperation(path)
-  const baseQuery = computed(() =>
-    queryParams && queryParams.value ? { query: { ...queryParams.value } } : {},
-  )
+  const baseQuery = computed(() => {
+    const rawParams = toValue(queryParams)
+    return rawParams ? { query: { ...rawParams } } : {}
+  })
   const optionsQuery = computed(() => {
-    const trimmed = value.value?.trim()
+    const val = toValue(value)
+    const trimmed = val?.trim()
     return trimmed
       ? 'query' in baseQuery.value
         ? {
@@ -22,7 +25,7 @@ export function useGetCollectionListQuery(
       : baseQuery.value
   })
   const query = useQuery({
-    key: () => [path, optionsQuery.value],
+    key: () => queryKeys.list(path, optionsQuery.value.query),
     query: () =>
       getCollectionOperation.request({
         ...optionsQuery.value,
@@ -34,3 +37,5 @@ export function useGetCollectionListQuery(
     ...query,
   }
 }
+
+export default useGetCollectionListQuery

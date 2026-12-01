@@ -1,6 +1,6 @@
 import { mount, flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ref, computed, nextTick } from 'vue'
+import { ref, nextTick } from 'vue'
 import DataDialogUpdate from '~/components/data/dialog/update/DataDialogUpdate.vue'
 
 // State refs for useResourceUpdateDialogStore and useUpdateDialog mocks
@@ -209,7 +209,7 @@ describe('DataDialogUpdate.vue', () => {
     })
 
     it('resets regle when visible changes to false', async () => {
-      const wrapper = mount(DataDialogUpdate, {
+      mount(DataDialogUpdate, {
         props: { path: defaultPath },
         global: { stubs: defaultStubs },
       })
