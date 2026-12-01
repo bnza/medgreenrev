@@ -82,14 +82,7 @@ export default defineNuxtConfig({
   },
   modules: [
     '@nuxt/eslint',
-    [
-      '@nuxtjs/google-fonts',
-      {
-        families: {
-          Montserrat: true,
-        },
-      },
-    ],
+    '@nuxt/fonts',
     '@regle/nuxt',
     '@sidebase/nuxt-auth',
     'vuetify-nuxt-module',

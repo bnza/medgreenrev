@@ -30,7 +30,6 @@
     "typecheck:all": "pnpm typecheck && pnpm typecheck:tests"
   },
   "dependencies": {
-    "@nuxtjs/google-fonts": "^3.2.0",
     "@pinia/colada": "^1.4.9",
     "@pinia/colada-nuxt": "^1.2.1",
     "@pinia/colada-plugin-retry": "^1.0.3",
@@ -57,6 +56,7 @@
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
+    "@nuxt/fonts": "^1.2.2",
     "@nuxt/test-utils": "^4.2.0",
     "@pinia/colada-devtools": "^1.1.2",
     "@pinia/testing": "^2.0.2",
