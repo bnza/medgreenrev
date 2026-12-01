@@ -7,19 +7,13 @@ import type {
 } from '~~/types'
 import { required, withMessage } from '@regle/rules'
 import type { DataMediaObjectFormEdit } from '#components'
-import { injectMediaObjectJoin } from '~/composables/injection/useMediaObjectJoin'
 
 const props = defineProps<{
   path: P
   parentIri: Iri
 }>()
 
-const {
-  isCreateDialogOpen: visible,
-  creatingMediaObjectJoin: model,
-  creatingMediaObject,
-  uploadingFile,
-} = injectMediaObjectJoin()
+const visible = defineModel<boolean>('visible', { default: false })
 
 const { addSuccess, addError } = useMessagesStore()
 
@@ -30,6 +24,17 @@ const disabled = ref(false)
 const emit = defineEmits<{
   refresh: []
 }>()
+
+const model = ref<{ mediaObject?: Iri; item?: Iri }>({
+  item: props.parentIri,
+})
+
+watch(
+  () => props.parentIri,
+  (val) => {
+    model.value.item = val
+  },
+)
 
 const uniqueMediaObject = useApiUniqueValidator(
   '/api/validator/unique/media_objects/stratigraphic_units',
@@ -50,8 +55,17 @@ const mediaObjectForm =
 const submit = async () => {
   try {
     disabled.value = true
-    await mediaObjectForm.value?.sync()
+    const mediaObject = await mediaObjectForm.value?.submit()
 
+    if (!mediaObject) {
+      model.value.mediaObject = undefined
+      r$.$reset()
+      await nextTick()
+      await r$.$validate()
+      return
+    }
+
+    model.value.mediaObject = mediaObject['@id']
     r$.$reset()
     await nextTick()
 
@@ -75,21 +89,18 @@ const submit = async () => {
   }
 }
 
-watch(
-  () => visible.value,
-  (flag) => {
-    if (!flag) {
-      creatingMediaObject.value = undefined
-      uploadingFile.value = undefined
-    }
-    r$.$reset({ toInitialState: true })
-  },
-)
+watch(visible, (flag) => {
+  if (!flag) {
+    model.value.mediaObject = undefined
+    mediaObjectForm.value?.reset()
+  }
+  r$.$reset({ toInitialState: true })
+})
 </script>
 
 <template>
   <data-dialog
-    :visible
+    v-model:visible="visible"
     title="Add media association"
     data-testid="data-dialog-media-object-join-create"
   >

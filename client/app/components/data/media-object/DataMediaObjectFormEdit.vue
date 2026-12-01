@@ -1,63 +1,95 @@
 <script setup lang="ts">
-import type { DataMediaObjectUploader } from '#components'
-import type { PostCollectionResponseMap } from '~~/types'
-import { injectMediaObjectJoin } from '~/composables/injection/useMediaObjectJoin'
+import type {
+  FormDataFields,
+  GetCollectionResponseMap,
+  PostCollectionRequestMap,
+  PostCollectionResponseMap,
+} from '~~/types'
+import type { TypedFormData } from '~/api/TypedFormData'
+import usePreCreateNormalization from '~/composables/usePreCreateNormalization'
+import usePostCollectionMutation from '~/composables/queries/usePostCollectionMutation'
+import useMediaObjectDeduplication from '~/composables/useMediaObjectDeduplication'
 
-const {
-  creatingMediaObject: model,
-  isNewMediaObject,
-  uploadingFile: file,
-} = injectMediaObjectJoin()
+type MediaObject =
+  | GetCollectionResponseMap['/api/data/media_objects']['member'][0]
+  | PostCollectionResponseMap['/api/data/media_objects']
 
-defineProps<{ errors?: string[] }>()
-
-const mediaObjectUploader = useTemplateRef<typeof DataMediaObjectUploader>(
-  'mediaObjectUploader',
-)
+const props = defineProps<{
+  errors?: string[]
+}>()
 
 const emit = defineEmits<{
   created: [model: PostCollectionResponseMap['/api/data/media_objects']]
 }>()
 
-/**
- * An asynchronous function that synchronizes and updates the `model.value` based on the
- * result of a media object submission.
- *
- * The function attempts to submit the form to create a new media object.
- *
- * If the form submission is successful, the new media object is used to
- * update the `model.value`.
- *
- * Throws:
- * - Error: If `mediaObjectForm` is undefined when a new media object is required.
- */
-const sync = async () => {
-  if (isNewMediaObject.value) {
-    if (!mediaObjectUploader.value) {
-      throw new Error(
-        'mediaObjectUploader is undefined. If the problem persist contact your server admin',
-      )
-    }
-    const newMediaObject = await mediaObjectUploader.value.submit()
-    if (!newMediaObject) {
-      return
-    }
-    model.value = newMediaObject
-    emit('created', newMediaObject)
-    file.value = undefined
+const {
+  file,
+  existingMediaObject,
+  isNewMedia,
+  isChecking,
+  reset: resetDeduplication,
+} = useMediaObjectDeduplication()
+
+const { r$ } = useCollectScope<[FormDataFields<'/api/data/media_objects'>]>()
+
+const { postCollection: mediaObjectPostCollection } = usePostCollectionMutation(
+  '/api/data/media_objects',
+  { headers: { 'Content-Type': 'multipart/form-data' } },
+)
+
+const onPreSubmit = usePreCreateNormalization('mediaObject')
+
+const submit = async (): Promise<MediaObject | undefined> => {
+  if (!file.value) {
+    return undefined
   }
-  return model.value
+
+  if (existingMediaObject.value) {
+    return existingMediaObject.value
+  }
+
+  if (isNewMedia.value) {
+    r$.$reset()
+    await nextTick()
+    const { data, valid } = await r$.$validate()
+
+    if (!valid) {
+      return undefined
+    }
+
+    const typedFormData = onPreSubmit(data[0]) as TypedFormData<
+      PostCollectionRequestMap['/api/data/media_objects']
+    >
+
+    const newMediaObject = await mediaObjectPostCollection.mutateAsync({
+      model: typedFormData,
+    })
+
+    if (newMediaObject) {
+      emit('created', newMediaObject)
+      return newMediaObject
+    }
+  }
+
+  return undefined
+}
+
+const reset = () => {
+  resetDeduplication()
+  r$.$reset()
 }
 
 defineExpose({
-  sync,
+  submit,
+  reset,
+  sync: submit,
 })
 </script>
 
 <template>
   <v-form data-testid="data-dialog-form" class="ma-4">
     <v-container fluid>
-      <data-media-object-file-errors-banner-row :errors />
+      <data-media-object-file-errors-banner-row :errors="props.errors" />
       <v-row density="compact">
         <v-col cols="12">
           <v-file-upload
@@ -67,11 +99,12 @@ defineExpose({
           >
             <template #item="{ props: itemProps, file: itemFile }">
               <data-media-object-uploading-file
-                v-bind="{
-                  file: itemFile,
-                  ...itemProps,
-                }"
-                :errors
+                v-bind="itemProps"
+                :file="itemFile"
+                :media-object="existingMediaObject"
+                :is-checking="isChecking"
+                :errors="props.errors"
+                @clear="reset"
               />
             </template>
           </v-file-upload>
@@ -79,12 +112,16 @@ defineExpose({
       </v-row>
       <v-row density="compact">
         <v-col cols="12">
-          <data-media-object-uploader
-            v-if="isNewMediaObject"
-            ref="mediaObjectUploader"
-            v-model:file="file"
+          <v-container
+            v-if="isNewMedia"
+            fluid
             data-testid="data-dialog-form-media-object-uploader"
-          />
+          >
+            <data-item-form-create-media-object
+              :show-file-upload="false"
+              :file="file"
+            />
+          </v-container>
         </v-col>
       </v-row>
     </v-container>

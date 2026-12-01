@@ -6,10 +6,6 @@ import type {
   MediaObjectGetCollectionPath,
   PostCollectionPath,
 } from '~~/types'
-import {
-  mediaObjectJoinInjectionKey,
-  useMediaObjectJoin,
-} from '~/composables/injection/useMediaObjectJoin'
 
 const props = defineProps<{
   path: P
@@ -41,16 +37,14 @@ const isValidItem = (
   )
 }
 
-const mediaObjectJoin = useMediaObjectJoin(toRef(props.parentIri))
-
-provide(mediaObjectJoinInjectionKey, mediaObjectJoin)
-
-const { deletingMediaObjectJoinItem, isCreateDialogOpen } = mediaObjectJoin
+const isCreateDialogOpen = ref(false)
+const deletingMediaObjectJoinItem = ref<Iri | undefined>()
 </script>
 
 <template>
   <v-container fluid data-testid="media-object-join-container">
     <data-media-object-join-dialog-create
+      v-model:visible="isCreateDialogOpen"
       :path="postPath"
       :parent-iri
       @refresh="refetch()"

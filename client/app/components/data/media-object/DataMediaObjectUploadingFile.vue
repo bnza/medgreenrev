@@ -1,40 +1,23 @@
 <script setup lang="ts">
-import type { GetItemResponseMap } from '~~/types'
-import useGetMediaObjectBySha256ItemQuery from '~/composables/queries/useGetMediaObjectBySha256ItemQuery'
-import { injectMediaObjectJoin } from '~/composables/injection/useMediaObjectJoin'
+import type { GetCollectionResponseMap } from '~~/types'
 
-const { creatingMediaObject, uploadingFile: file } = injectMediaObjectJoin()
+type OptionalMediaObject =
+  GetCollectionResponseMap['/api/data/media_objects']['member'][0] | undefined
 
 const props = defineProps<{
-  // onClickRemove: () => void
+  mediaObject?: OptionalMediaObject
+  file?: File
   errors?: string[]
+  isChecking?: boolean
 }>()
 
-const {
-  data: mediaObject,
-  sha256,
-  asyncStatus,
-} = useGetMediaObjectBySha256ItemQuery()
-
-watch(
-  () => file.value,
-  async (file) => {
-    sha256.value = file ? await calculateSHA256FileHash(file) : ''
-  },
-  { immediate: true },
-)
-
-watch(
-  () => mediaObject.value,
-  (value) => {
-    creatingMediaObject.value = value
-  },
-)
+const emit = defineEmits<{
+  clear: []
+}>()
 
 const isValidItem = (
   value: unknown,
-): value is GetItemResponseMap['/api/data/media_objects/{id}'] =>
-  isPlainObject(value)
+): value is NonNullable<OptionalMediaObject> => isPlainObject(value)
 
 const duplicateMediaError = computed(
   () => props.errors?.filter((e) => e.includes('Duplicate')) || [],
@@ -42,24 +25,20 @@ const duplicateMediaError = computed(
 const hasDuplicateMediaError = computed(
   () => duplicateMediaError.value?.length > 0,
 )
-
-const clear = () => {
-  file.value = undefined
-  creatingMediaObject.value = undefined
-}
 </script>
 
 <template>
   <v-file-upload-item
     variant="outlined"
     rounded
-    v-bind="props"
+    v-bind="$attrs"
+    :file="file"
     class="pa-2"
     data-testid="data-dialog-form-file-uploading"
   >
     <template #default>
-      <v-form v-if="isValidItem(creatingMediaObject)" class="d-flex">
-        <v-container v-if="asyncStatus !== 'loading'" fluid>
+      <v-form v-if="isValidItem(mediaObject)" class="d-flex">
+        <v-container v-if="!isChecking" fluid>
           <v-row density="compact" class="mb-4">
             <v-col cols="12" sm="6">
               <v-sheet
@@ -102,7 +81,7 @@ const clear = () => {
         rounded="circle"
         size="x-small"
         icon="fas fa-close"
-        @click="clear"
+        @click="emit('clear')"
       />
     </template>
   </v-file-upload-item>
