@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { PostCollectionPath } from '~~/types'
-import { createRule, type Maybe, useScopedRegle } from '@regle/core'
+import { useScopedRegle } from '@regle/core'
 import { required } from '@regle/rules'
-import { GetValidationOperation } from '~/api/operations/GetValidationOperation'
 import { capitalize } from 'vue'
 
 const path: PostCollectionPath = '/api/vocabulary/zoo/taxonomies'
@@ -37,45 +36,31 @@ watch(
   },
 )
 
-const apiCodeValidator = new GetValidationOperation(
+const uniqueCode = useApiUniqueValidator(
   '/api/validator/unique/vocabulary/zoo/taxonomies/code',
+  ['code'],
+  'Code must be unique',
 )
 
-const apiValueValidator = new GetValidationOperation(
+const uniqueValue = useApiUniqueValidator(
   '/api/validator/unique/vocabulary/zoo/taxonomies/value',
+  ['value'],
+  'Value must be unique',
 )
 
-const uniqueCode = createRule({
-  validator: async (value: Maybe<string>) =>
-    value ? await apiCodeValidator.isValid({ code: value }) : true,
-  message: 'Code must be unique',
-})
-
-const uniqueValue = createRule({
-  validator: async (value: Maybe<string>) =>
-    value ? await apiValueValidator.isValid({ value: value }) : true,
-  message: 'Value must be unique',
-})
-
-const apiEnglishNameValidator = new GetValidationOperation(
+const uniqueEnglishName = useApiUniqueValidator(
   '/api/validator/unique/vocabulary/zoo/taxonomies/english_name',
+  ['englishName'],
+  'English name must be unique',
 )
-
-const uniqueEnglishName = createRule({
-  validator: async (value: Maybe<string>) =>
-    value
-      ? await apiEnglishNameValidator.isValid({ englishName: value })
-      : true,
-  message: 'English name must be unique',
-})
 
 const { r$ } = useScopedRegle(model, {
   code: {
     required,
-    unique: uniqueCode,
+    unique: uniqueCode(),
   },
-  value: { required, unique: uniqueValue },
-  englishName: { required, unique: uniqueEnglishName },
+  value: { required, unique: uniqueValue() },
+  englishName: { required, unique: uniqueEnglishName() },
   spanishName: { required },
   class: { required },
 })

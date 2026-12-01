@@ -1,4 +1,5 @@
 import type { HTTPMethod } from 'h3'
+import type { FetchOptions } from 'ofetch'
 
 export type ApiHttpMethod = Exclude<
   Lowercase<HTTPMethod>,
@@ -8,7 +9,13 @@ export type ApiHttpMethod = Exclude<
   'options'
 >
 
-export type ApiRequestOptions = Parameters<typeof $fetch>[1]
+/**
+ * Request options passed to API operations.
+ * `onResponseError` is explicitly omitted to prevent per-request options from
+ * shadowing the transport-level `onResponseError` interceptor in `apiFetch`
+ * (which handles automatic 401 JWT refresh and replay).
+ */
+export type ApiRequestOptions = Omit<FetchOptions, 'onResponseError'>
 
 export type BaseAcl = {
   canRead: boolean

@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { PostCollectionPath, JsonLdItem } from '~~/types'
-import { createRule, type Maybe, useScopedRegle } from '@regle/core'
+import { useScopedRegle } from '@regle/core'
 import { required } from '@regle/rules'
-import { GetValidationOperation } from '~/api/operations/GetValidationOperation'
 import { capitalize } from 'vue'
 
 type TaxonomyLevel = 'class' | 'family' | 'genus' | 'species'
@@ -46,35 +45,21 @@ watch(
   },
 )
 
-const apiValueValidator = new GetValidationOperation(
+const uniqueValue = useApiUniqueValidator(
   '/api/validator/unique/vocabulary/botany/taxonomies/value',
+  ['value', 'parent'],
+  'Value must be unique for this parent',
 )
 
-const uniqueValue = createRule({
-  validator: async (value: Maybe<string>) => {
-    if (!value) return true
-    const iri = parentIri.value
-    const parentId = iri ? (iri.split('/').pop() ?? '') : ''
-    return await apiValueValidator.isValid({ value, parent: parentId })
-  },
-  message: 'Value must be unique for this parent',
-})
-
-const apiEnglishNameValidator = new GetValidationOperation(
+const uniqueEnglishName = useApiUniqueValidator(
   '/api/validator/unique/vocabulary/botany/taxonomies/english_name',
+  ['englishName'],
+  'English name must be unique',
 )
-
-const uniqueEnglishName = createRule({
-  validator: async (value: Maybe<string>) => {
-    if (!value) return true
-    return await apiEnglishNameValidator.isValid({ englishName: value })
-  },
-  message: 'English name must be unique',
-})
 
 const { r$ } = useScopedRegle(model, {
-  value: { required, unique: uniqueValue },
-  englishName: { unique: uniqueEnglishName },
+  value: { required, unique: uniqueValue(() => parentIri.value) },
+  englishName: { unique: uniqueEnglishName() },
 })
 
 const englishNameModel = useLowercaseModel(toRef(r$.$value, 'englishName'))

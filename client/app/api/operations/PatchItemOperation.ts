@@ -13,10 +13,12 @@ export class PatchItemOperation<
   request(
     pathParams: OperationPathParams<P, 'patch'>,
     options?: ApiRequestOptions,
-  ) {
-    return this._request<PatchItemResponseMap[PatchItemPath] | never>(
-      this.expandUrlTemplate('patch', pathParams),
-      { ...options, method: 'patch' },
-    )
+  ): Promise<P extends PatchItemPath ? PatchItemResponseMap[P] : never> {
+    return this._request<
+      P extends PatchItemPath ? PatchItemResponseMap[P] : never
+    >(this.expandUrlTemplate('patch', pathParams), {
+      ...options,
+      method: 'patch',
+    })
   }
 }

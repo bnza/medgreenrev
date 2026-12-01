@@ -12,8 +12,8 @@ export class DeleteItemOperation<
   request(
     pathParams: OperationPathParams<P, 'delete'>,
     options?: ApiRequestOptions,
-  ) {
-    return this._request<DeleteItemResponseMap[DeleteItemPath]>(
+  ): Promise<DeleteItemResponseMap[P]> {
+    return this._request<DeleteItemResponseMap[P]>(
       this.expandUrlTemplate('delete', pathParams),
       { ...options, method: 'delete' },
     )

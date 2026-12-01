@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { loadFixtures } from '~~/tests/e2e/utils/api'
+import { loadFixtures, credentials } from '~~/tests/e2e/utils/api'
 import { LoginPage } from '~~/tests/e2e/pages/login.page'
 import { HomePage } from '~~/tests/e2e/pages/home.page'
 import { SiteCollectionPage } from '~~/tests/e2e/pages/site-collection.page'
@@ -25,12 +25,18 @@ test.describe('Login page', () => {
 })
 
 test.describe('Auth handling', () => {
-  test.use({ storageState: 'playwright/.auth/base.json' })
-  test.skip('JWT expired token redirect to login', async ({ page }) => {
+  test('Expired JWT token triggers automatic token refresh and transparent request retry', async ({
+    page,
+  }) => {
+    // Perform a fresh login so a valid refresh token exists in the database
+    const loginPom = new LoginPage(page)
+    await loginPom.open()
+    await loginPom.login(credentials.BASE)
+
+    // Intercept the first archaeological sites API call to simulate an expired JWT token
     await page.route(
       '**/api/data/archaeological_sites**',
       async (route) => {
-        // Mock JSON response
         await route.fulfill({
           status: 401,
           contentType: 'application/json',
@@ -39,19 +45,31 @@ test.describe('Auth handling', () => {
       },
       { times: 1 },
     )
-    const pom = new LoginPage(page)
-    const homePom = new HomePage(page)
-    const siteCollectionPon = new SiteCollectionPage(page)
-    await homePom.open()
-    await homePom.clickAppDataNavigationDrawerItem(['Data', 'Sites'])
-    const response = await page.waitForResponse('**/api/token/invalidate')
-    //await pom.expectAppMessageToHaveText('Session expired. Please login again.')
+
+    const siteCollectionPom = new SiteCollectionPage(page)
+
+    // Set up response listener for token refresh
+    const refreshResponsePromise = page.waitForResponse(
+      (response) =>
+        response.url().includes('/api/token/refresh') &&
+        response.request().method() === 'POST',
+    )
+
+    await siteCollectionPom.open()
+
+    // Verify token refresh was triggered and succeeded
+    const refreshResponse = await refreshResponsePromise
+    expect(refreshResponse.status()).toBe(200)
+
+    // Verify request was retried transparently and data table loaded successfully
+    await siteCollectionPom.table.expectData()
+    await siteCollectionPom.dataCard.expectToHaveTitle(
+      /archaeological\s+sites/i,
+    )
+
+    // Verify no error message or session expired flash banner appeared
     await expect(
       page.getByText('Session expired. Please login again.'),
-    ).toBeVisible()
-    expect(response.status()).toBe(200)
-    //await expect(pom.appBar.loginButton).toBeVisible()
-    await pom.login()
-    await siteCollectionPon.dataCard.expectToHaveTitle(/archaeological_sites/i)
+    ).toHaveCount(0)
   })
 })

@@ -1,17 +1,9 @@
 import type { ApiRequestOptions, OperationPathParams, paths } from '~~/types'
 import qs from 'qs'
-
-const { status, refresh } = useAuth()
+import { apiFetch } from '~/utils/api'
 
 export abstract class BaseOperation<P extends keyof paths> {
-  public readonly baseURL: string
-  getHeaders: (options: ApiRequestOptions) => Record<string, string>
-
-  constructor(public readonly path: P) {
-    const { baseURL, getHeaders } = useApiRequestOption()
-    this.baseURL = baseURL
-    this.getHeaders = getHeaders
-  }
+  constructor(public readonly path: P) {}
 
   protected expandUrlTemplate<M extends 'get' | 'patch' | 'delete' | 'post'>(
     _method: M,
@@ -30,13 +22,7 @@ export abstract class BaseOperation<P extends keyof paths> {
     url: string,
     options: ApiRequestOptions = {},
   ): Promise<T> {
-    const {
-      query,
-      body,
-      onResponseError: onResponseErrorOption,
-      headers: _headers, // Exclude headers from restOptions
-      ...restOptions
-    } = options
+    const { query, body, ...restOptions } = options
     let finalUrl = url
     if (query) {
       const queryString = qs.stringify(query)
@@ -56,35 +42,9 @@ export abstract class BaseOperation<P extends keyof paths> {
         ? JSON.stringify(body)
         : body
 
-    const headers = this.getHeaders(options)
-    return $fetch<T>(finalUrl, {
-      baseURL: this.baseURL,
-      headers,
+    return await apiFetch<T, any>(finalUrl, {
       body: processedBody,
       ...restOptions,
-      onResponseError: async (context) => {
-        if (
-          status.value === 'authenticated' &&
-          context.response.status === 401
-        ) {
-          const responseData = context.response._data
-          if (responseData?.message === 'Expired JWT Token') {
-            console.log('Expired JWT Token. Refreshing')
-            await refresh()
-          }
-
-          // Handle the possible MaybeArray<FetchHook> case
-          if (onResponseErrorOption) {
-            if (Array.isArray(onResponseErrorOption)) {
-              // If it's an array, call all handlers
-              await Promise.all(onResponseErrorOption.map((fn) => fn(context)))
-            } else if (typeof onResponseErrorOption === 'function') {
-              // If it's a single function, call it
-              await onResponseErrorOption(context)
-            }
-          }
-        }
-      },
-    })
+    } as any)
   }
 }

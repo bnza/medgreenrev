@@ -11,17 +11,18 @@ export class GetCollectionOperation<
   P extends GetCollectionPath,
 > extends BaseOperation<P> {
   private prepareRequest(options?: ApiRequestOptions) {
-    const pathParams = ref<OperationPathParams<P, 'get'>>()
-    if (options?.params) {
-      pathParams.value = options.params as OperationPathParams<P, 'get'>
-      delete options.params
+    if (!options) {
+      return { urlPath: this.path, options: undefined }
     }
 
-    const urlPath = pathParams.value
-      ? this.expandUrlTemplate('get', pathParams.value)
+    const { params, ...cleanOptions } = options
+    const pathParams = params as OperationPathParams<P, 'get'> | undefined
+
+    const urlPath = pathParams
+      ? this.expandUrlTemplate('get', pathParams)
       : this.path
 
-    return { urlPath, options }
+    return { urlPath, options: cleanOptions }
   }
 
   request(options?: ApiRequestOptions) {

@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { PostCollectionPath } from '~~/types'
-import { createRule, type Maybe, useScopedRegle } from '@regle/core'
+import { useScopedRegle } from '@regle/core'
 import { required, minValue, maxValue, decimal } from '@regle/rules'
-import { GetValidationOperation } from '~/api/operations/GetValidationOperation'
 import { capitalize } from 'vue'
 
 const path: PostCollectionPath = '/api/vocabulary/history/locations'
@@ -16,18 +15,14 @@ watch(
   },
 )
 
-const apiValueValidator = new GetValidationOperation(
+const uniqueValue = useApiUniqueValidator(
   '/api/validator/unique/vocabulary/history/locations',
+  ['value'],
+  'Value must be unique',
 )
 
-const uniqueValue = createRule({
-  validator: async (value: Maybe<string>) =>
-    value ? await apiValueValidator.isValid({ value: value }) : true,
-  message: 'Value must be unique',
-})
-
 const { r$ } = useScopedRegle(model, {
-  value: { required, unique: uniqueValue },
+  value: { required, unique: uniqueValue() },
   region: { required },
   n: { required, decimal, minValue: minValue(-90), maxValue: maxValue(90) },
   e: { required, decimal, minValue: minValue(-180), maxValue: maxValue(180) },

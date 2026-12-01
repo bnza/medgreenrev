@@ -43,6 +43,7 @@ export default defineNuxtConfig({
         refreshOnlyToken: false,
         endpoint: {
           path: '/token/refresh',
+          method: 'post',
         },
         token: {
           signInResponseRefreshTokenPointer: '/refresh_token',

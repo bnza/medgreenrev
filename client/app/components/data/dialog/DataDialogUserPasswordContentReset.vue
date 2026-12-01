@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { UserResetPasswordPatchItemOperation } from '~/api/operations/resources/user/UserResetPasswordPatchItemOperation'
+import { PatchItemOperation } from '~/api/operations/PatchItemOperation'
 
 const props = defineProps<{
   id: string
@@ -12,7 +12,9 @@ const {
 } = storeToRefs(useUserPasswordDialog())
 const { addError } = useMessagesStore()
 
-const resetPasswordOperation = new UserResetPasswordPatchItemOperation()
+const resetPasswordOperation = new PatchItemOperation(
+  '/api/admin/users/{id}/change_password',
+)
 
 const submit = async () => {
   status.value = 'pending'

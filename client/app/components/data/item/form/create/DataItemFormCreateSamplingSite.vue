@@ -6,7 +6,6 @@ import type {
 } from '~~/types'
 import { createRule, type Maybe, useScopedRegle } from '@regle/core'
 import { decimal, maxValue, minValue, required } from '@regle/rules'
-import { GetValidationOperation } from '~/api/operations/GetValidationOperation'
 import { capitalize } from 'vue'
 
 const path: ApiResourcePath | PostCollectionPath = '/api/data/sampling_sites'
@@ -33,25 +32,17 @@ watch(
   },
 )
 
-const apiCodeValidator = new GetValidationOperation(
+const uniqueCode = useApiUniqueValidator(
   '/api/validator/unique/sampling_sites/code',
+  ['code'],
+  'Code must be unique',
 )
 
-const apiNameValidator = new GetValidationOperation(
+const uniqueName = useApiUniqueValidator(
   '/api/validator/unique/sampling_sites/name',
+  ['name'],
+  'Name must be unique',
 )
-
-const uniqueCode = createRule({
-  validator: async (value: Maybe<string>) =>
-    value ? await apiCodeValidator.isValid({ code: value }) : true,
-  message: 'Code must be unique',
-})
-
-const uniqueName = createRule({
-  validator: async (value: Maybe<string>) =>
-    value ? await apiNameValidator.isValid({ name: value }) : true,
-  message: 'Name must be unique',
-})
 
 const bothPresentOrAbsent = createRule({
   validator: (value: Maybe<number | string>, other: Maybe<number | string>) => {
@@ -67,11 +58,11 @@ const { r$ } = useScopedRegle(
   computed(() => ({
     code: {
       required,
-      unique: uniqueCode,
+      unique: uniqueCode(),
     },
     name: {
       required,
-      unique: uniqueName,
+      unique: uniqueName(),
     },
     region: { required },
     n: {

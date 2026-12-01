@@ -2,7 +2,6 @@
 import { createRule, type Maybe, useScopedRegle } from '@regle/core'
 import type { GetItemResponseMap, PatchItemRequestMap } from '~~/types'
 import { decimal, integer, maxValue, minValue, required } from '@regle/rules'
-import { GetValidationOperation } from '~/api/operations/GetValidationOperation'
 
 type Path = '/api/data/archaeological_sites/{id}'
 const props = defineProps<{
@@ -12,15 +11,11 @@ const props = defineProps<{
 
 const model = ref(structuredClone(props.initialValue))
 
-const apiNameValidator = new GetValidationOperation(
+const uniqueName = useApiUniqueValidator(
   '/api/validator/unique/archaeological_sites/name',
+  ['name'],
+  'Name must be unique',
 )
-
-const uniqueName = createRule({
-  validator: async (value: Maybe<string>) =>
-    value ? await apiNameValidator.isValid({ name: value }) : true,
-  message: 'Name must be unique',
-})
 
 const nameChanged = computed(() => props.initialValue.name !== model.value.name)
 
@@ -42,7 +37,7 @@ const { r$ } = useScopedRegle(
       ...(nameChanged.value
         ? {
             required,
-            unique: uniqueName,
+            unique: uniqueName(),
           }
         : {}),
     },

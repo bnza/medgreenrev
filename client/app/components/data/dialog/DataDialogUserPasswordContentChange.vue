@@ -6,7 +6,7 @@ import {
   maxLength,
   withMessage,
 } from '@regle/rules'
-import { UserChangePasswordPostCollectionOperation } from '~/api/operations/resources/user/UserChangePasswordPostCollectionOperation'
+import { PostCollectionOperation } from '~/api/operations/PostCollectionOperation'
 
 const {
   submitStatus: status,
@@ -70,7 +70,9 @@ const { r$ } = useRegle(model, {
   },
 })
 
-const changePasswordOperation = new UserChangePasswordPostCollectionOperation()
+const changePasswordOperation = new PostCollectionOperation(
+  '/api/admin/users/me/change_password',
+)
 const submit = async () => {
   await r$.$validate()
   if (r$.$invalid) {
@@ -78,7 +80,9 @@ const submit = async () => {
   }
   try {
     status.value = 'pending'
-    await changePasswordOperation.request({ body: toRaw(r$.$value) })
+    await changePasswordOperation.request(undefined, {
+      body: toRaw(r$.$value),
+    })
     status.value = 'success'
     addSuccess('Password successfully changed')
     userData.value = undefined

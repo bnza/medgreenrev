@@ -14,7 +14,6 @@ import {
   required,
   withMessage,
 } from '@regle/rules'
-import { GetValidationOperation } from '~/api/operations/GetValidationOperation'
 import { capitalize } from 'vue'
 
 const path: ApiResourcePath | PostCollectionPath =
@@ -42,25 +41,17 @@ watch(
   },
 )
 
-const apiCodeValidator = new GetValidationOperation(
+const uniqueCode = useApiUniqueValidator(
   '/api/validator/unique/archaeological_sites/code',
+  ['code'],
+  'Code must be unique',
 )
 
-const apiNameValidator = new GetValidationOperation(
+const uniqueName = useApiUniqueValidator(
   '/api/validator/unique/archaeological_sites/name',
+  ['name'],
+  'Name must be unique',
 )
-
-const uniqueCode = createRule({
-  validator: async (value: Maybe<string>) =>
-    value ? await apiCodeValidator.isValid({ code: value }) : true,
-  message: 'Code must be unique',
-})
-
-const uniqueName = createRule({
-  validator: async (value: Maybe<string>) =>
-    value ? await apiNameValidator.isValid({ name: value }) : true,
-  message: 'Name must be unique',
-})
 
 const bothPresentOrAbsent = createRule({
   validator: (value: Maybe<number | string>, other: Maybe<number | string>) => {
@@ -80,11 +71,11 @@ const { r$ } = useScopedRegle(
         regex(/^[A-Z]{2}[A-Z\d]{0,8}$/),
         'ArchaeologicalSite code must have up to 10 characters: 2 mandatory uppercase letters followed by up to 8 optional uppercase letters or digits.',
       ),
-      unique: uniqueCode,
+      unique: uniqueCode(),
     },
     name: {
       required,
-      unique: uniqueName,
+      unique: uniqueName(),
     },
     region: { required },
     chronologyLower: {

@@ -330,25 +330,28 @@ const CREATION_RULES: {
         >,
     )
   },
-  '/api/data/individuals': (_model) => {
-    const validator = new GetValidationOperation(
+  '/api/data/individuals': (model) => {
+    const uniqueStratigraphicUnit = useApiUniqueValidator(
       '/api/validator/unique/individuals',
+      ['stratigraphicUnit', 'identifier'],
+      'Duplicate [stratigraphic unit, identifier] combination',
     )
-    const uniqueIdentifier = createRule({
-      validator: async (value: Maybe<string>) =>
-        value ? await validator.isValid({ identifier: value }) : true,
-      message: 'Identifier must be unique',
-    })
+    const uniqueIdentifier = useApiUniqueValidator(
+      '/api/validator/unique/individuals',
+      ['identifier', 'stratigraphicUnit'],
+      'Duplicate [stratigraphic unit, identifier] combination',
+    )
 
     return computed(
       () =>
         ({
           stratigraphicUnit: {
             required,
+            unique: uniqueStratigraphicUnit(() => model.value.identifier),
           },
           identifier: {
             required,
-            unique: uniqueIdentifier,
+            unique: uniqueIdentifier(() => model.value.stratigraphicUnit),
           },
         }) satisfies RegleComputedRules<
           Partial<PostCollectionRequestMap['/api/data/individuals']>
@@ -417,24 +420,27 @@ const CREATION_RULES: {
     )
   },
   '/api/data/potteries': (model) => {
-    const validator = new GetValidationOperation(
-      '/api/validator/unique/individuals',
+    const uniqueStratigraphicUnit = useApiUniqueValidator(
+      '/api/validator/unique/potteries',
+      ['stratigraphicUnit', 'inventory'],
+      'Duplicate [stratigraphic unit, inventory] combination',
     )
-    const uniqueInventory = createRule({
-      validator: async (value: Maybe<string>) =>
-        value ? await validator.isValid({ identifier: value }) : true,
-      message: 'Inventory must be unique',
-    })
+    const uniqueInventory = useApiUniqueValidator(
+      '/api/validator/unique/potteries',
+      ['inventory', 'stratigraphicUnit'],
+      'Duplicate [stratigraphic unit, inventory] combination',
+    )
 
     return computed(
       () =>
         ({
           stratigraphicUnit: {
             required,
+            unique: uniqueStratigraphicUnit(() => model.value.inventory),
           },
           inventory: {
             required,
-            unique: uniqueInventory,
+            unique: uniqueInventory(() => model.value.stratigraphicUnit),
           },
           functionalForm: {
             required,
@@ -647,36 +653,28 @@ const CREATION_RULES: {
     )
   },
   '/api/data/archaeological_sites': (model) => {
-    const apiCodeValidator = new GetValidationOperation(
+    const uniqueCode = useApiUniqueValidator(
       '/api/validator/unique/archaeological_sites/code',
+      ['code'],
+      'Code must be unique',
     )
 
-    const apiNameValidator = new GetValidationOperation(
+    const uniqueName = useApiUniqueValidator(
       '/api/validator/unique/archaeological_sites/name',
+      ['name'],
+      'Name must be unique',
     )
-
-    const uniqueCode = createRule({
-      validator: async (value: Maybe<string>) =>
-        value ? await apiCodeValidator.isValid({ code: value }) : true,
-      message: 'Code must be unique',
-    })
-
-    const uniqueName = createRule({
-      validator: async (value: Maybe<string>) =>
-        value ? await apiNameValidator.isValid({ name: value }) : true,
-      message: 'Name must be unique',
-    })
 
     return computed(
       () =>
         ({
           code: {
             required,
-            unique: uniqueCode,
+            unique: uniqueCode(),
           },
           name: {
             required,
-            unique: uniqueName,
+            unique: uniqueName(),
           },
           chronologyLower: {
             integer,
