@@ -1,31 +1,19 @@
 <script setup lang="ts">
-import type {
-  PostCollectionPath,
-  PostCollectionRequestMap,
-  ResourceParent,
-} from '~~/types'
-
-const path: PostCollectionPath = '/api/data/botany/charcoals' as const
+import type { ResourceParent } from '~~/types'
 
 defineProps<{
   parent?: ResourceParent<'stratigraphicUnit'>
 }>()
 
-const { r$ } = useCollectScope<[PostCollectionRequestMap[typeof path]]>()
-
 const emit = defineEmits<{
   refresh: []
 }>()
-
-const { item } = useCreateBaseItem(r$)
 </script>
 
 <template>
   <data-dialog-create
-    :item
     :parent
-    :path
-    :regle="r$"
+    path="/api/data/botany/charcoals"
     @refresh="emit('refresh')"
   >
     <template #default="{ duplicateItem }">

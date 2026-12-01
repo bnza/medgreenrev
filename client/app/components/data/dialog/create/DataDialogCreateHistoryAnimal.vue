@@ -1,28 +1,21 @@
 <script setup lang="ts">
-import type {
-  PostCollectionPath,
-  PostCollectionRequestMap,
-  ResourceParent,
-} from '~~/types'
-import DataItemFormCreateHistoryAnimal from '~/components/data/item/form/create/DataItemFormCreateHistoryAnimal.vue'
-
-const path: PostCollectionPath = '/api/data/history/animals' as const
+import type { ResourceParent } from '~~/types'
 
 defineProps<{
   parent?: ResourceParent<'vocHistoryLocation'>
 }>()
 
-const { r$ } = useCollectScope<[PostCollectionRequestMap[typeof path]]>()
-
 const emit = defineEmits<{
   refresh: []
 }>()
-
-const { item } = useCreateBaseItem(r$)
 </script>
 
 <template>
-  <data-dialog-create :item :path :regle="r$" @refresh="emit('refresh')">
+  <data-dialog-create
+    :parent
+    path="/api/data/history/animals"
+    @refresh="emit('refresh')"
+  >
     <template #default="{ duplicateItem }">
       <data-item-form-create-history-animal :parent :duplicate-item />
     </template>

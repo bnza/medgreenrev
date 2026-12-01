@@ -1,32 +1,19 @@
 <script setup lang="ts">
-import type {
-  PostCollectionPath,
-  PostCollectionRequestMap,
-  ResourceParent,
-} from '~~/types'
+import type { ResourceParent } from '~~/types'
 
 defineProps<{
   parent?: ResourceParent<'archaeologicalSite'> | ResourceParent<'analysis'>
 }>()
 
-const path: PostCollectionPath =
-  '/api/data/analyses/archaeological_sites/anthropology' as const
-
-const { r$ } = useCollectScope<[PostCollectionRequestMap[typeof path]]>()
-
 const emit = defineEmits<{
   refresh: []
 }>()
-
-const { item } = useCreateBaseItem(r$)
 </script>
 
 <template>
   <data-dialog-create
-    :item
     :parent
-    :path
-    :regle="r$"
+    path="/api/data/analyses/archaeological_sites/anthropology"
     @refresh="emit('refresh')"
   >
     <template #default>

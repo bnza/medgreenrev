@@ -5,8 +5,7 @@ import type {
   PostCollectionRequestMap,
   ResourceParent,
 } from '~~/types'
-
-import { useCollectScopeRecord } from '~/composables/validation/useCollectScopeRecord'
+import { useCollectScopeRecord } from '~/composables'
 
 defineProps<{
   parent?: ResourceParent<'botanyCharcoal' | 'analysis'>

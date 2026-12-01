@@ -18,8 +18,8 @@ import usePreCreateNormalization from '~/composables/usePreCreateNormalization'
 const props = withDefaults(
   defineProps<{
     path: Path // Used as a key for useResourceUiStore
-    regle: RegleAdapter<PostCollectionRequestMap[Path]>
-    item: Partial<PostCollectionRequestMap[Path]>
+    regle?: RegleAdapter<PostCollectionRequestMap[Path]>
+    item?: Partial<PostCollectionRequestMap[Path]>
     title?: string
     redirectOption?: boolean
     postRequestOptions?: ApiRequestOptions
@@ -28,6 +28,13 @@ const props = withDefaults(
     redirectOption: true,
     postRequestOptions: () => ({}),
   },
+)
+
+const defaultScope = useCollectScope<[PostCollectionRequestMap[Path]]>()
+const defaultBaseItem = useCreateBaseItem(defaultScope.r$)
+const activeRegle = computed(() => props.regle ?? defaultScope.r$)
+const activeItem = computed(() =>
+  props.item !== undefined ? props.item : defaultBaseItem.item.value,
 )
 
 const { findApiResourceKeyFromPath } = useOpenApiStore()
@@ -96,10 +103,10 @@ const onPreSubmit = usePreCreateNormalization(resourceKey)
 
 const submit = async () => {
   status.value = 'pending'
-  props.regle.$reset()
+  activeRegle.value.$reset()
   await nextTick()
 
-  const { valid } = await props.regle.$validate()
+  const { valid } = await activeRegle.value.$validate()
 
   if (!valid) {
     console.log('Form is invalid, stopping submission')
@@ -113,9 +120,9 @@ const submit = async () => {
     return valid
   }
 
-  if (!isValidItem(props.item)) return
+  if (!isValidItem(activeItem.value)) return
 
-  const model = onPreSubmit(structuredClone(toRaw(props.item)))
+  const model = onPreSubmit(structuredClone(toRaw(activeItem.value)))
 
   try {
     disabled.value = true
@@ -162,7 +169,7 @@ const submit = async () => {
 
 watch(visible, async (flag) => {
   if (!flag) {
-    props.regle.$reset({ toOriginalState: true })
+    activeRegle.value.$reset({ toOriginalState: true })
     status.value = 'idle'
   }
   emit('visible', flag)

@@ -1,25 +1,21 @@
 <script setup lang="ts">
-import type { PostCollectionPath, PostCollectionRequestMap } from '~~/types'
+import type { ResourceParent } from '~~/types'
 
-const path: PostCollectionPath = '/api/admin/users' as const
-
-const { r$ } = useCollectScope<[PostCollectionRequestMap[typeof path]]>()
+defineProps<{
+  parent?: ResourceParent<never>
+}>()
 
 const emit = defineEmits<{
   refresh: []
 }>()
-
-const { item } = useCreateBaseItem(r$)
 
 const { openUserPasswordDialog } = useUserPasswordDialog()
 </script>
 
 <template>
   <data-dialog-create
-    :item
-    :parent="undefined"
-    :path
-    :regle="r$"
+    :parent
+    path="/api/admin/users"
     @refresh="emit('refresh')"
     @success="(event) => openUserPasswordDialog(event)"
   >

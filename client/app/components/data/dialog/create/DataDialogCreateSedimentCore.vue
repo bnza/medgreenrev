@@ -1,27 +1,21 @@
 <script setup lang="ts">
-import type {
-  PostCollectionPath,
-  PostCollectionRequestMap,
-  ResourceParent,
-} from '~~/types'
-
-const path: PostCollectionPath = '/api/data/sediment_cores' as const
+import type { ResourceParent } from '~~/types'
 
 defineProps<{
   parent?: ResourceParent<'samplingSite'>
 }>()
 
-const { r$ } = useCollectScope<[PostCollectionRequestMap[typeof path]]>()
-
 const emit = defineEmits<{
   refresh: []
 }>()
-
-const { item } = useCreateBaseItem(r$)
 </script>
 
 <template>
-  <data-dialog-create :item :path :regle="r$" @refresh="emit('refresh')">
+  <data-dialog-create
+    :parent
+    path="/api/data/sediment_cores"
+    @refresh="emit('refresh')"
+  >
     <template #default="{ duplicateItem }">
       <data-item-form-create-sediment-core :parent :duplicate-item />
     </template>
