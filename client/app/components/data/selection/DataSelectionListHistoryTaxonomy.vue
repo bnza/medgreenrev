@@ -34,6 +34,14 @@ const { items, asyncStatus } = useGetCollectionListQuery(
 
 const model = defineModel<string | null | undefined>({ required: true })
 
+const onSearchUpdate = (val: string | null | undefined) => {
+  const current = typeof val === 'string' ? val.trim().toLowerCase() : ''
+  const modelStr = (model.value ?? '').trim().toLowerCase()
+  if (current !== modelStr) {
+    search.value = typeof val === 'string' ? val : ''
+  }
+}
+
 const isApiListResponseItem = (
   item: unknown,
 ): item is {
@@ -151,10 +159,12 @@ onUnmounted(() => {
 <template>
   <v-combobox
     v-model="updateModel"
-    v-model:search="search"
     :items
     :loading="asyncStatus === 'loading'"
     item-title="value"
+    item-value="value"
+    :return-object="false"
+    @update:search="onSearchUpdate"
   >
     <template v-if="model !== null" #append-inner>
       <div class="wide-append-inner">

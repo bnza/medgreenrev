@@ -22,6 +22,14 @@ const { items, asyncStatus } = useGetCollectionListQuery(
 
 const model = defineModel<string | null | undefined>({ required: true })
 
+const onSearchUpdate = (val: string | null | undefined) => {
+  const current = typeof val === 'string' ? val.trim().toLowerCase() : ''
+  const modelStr = (model.value ?? '').trim().toLowerCase()
+  if (current !== modelStr) {
+    search.value = typeof val === 'string' ? val : ''
+  }
+}
+
 const primitiveItems = computed(() => [
   ...new Set(
     items.value.filter((item) => Boolean(item)).map((item) => item.value),
@@ -33,17 +41,17 @@ const primitiveItems = computed(() => [
   <v-combobox
     v-if="combobox"
     v-model="model"
-    v-model:search="search"
     :items="primitiveItems"
     :loading="asyncStatus === 'loading'"
     clearable
+    @update:search="onSearchUpdate"
   />
   <v-autocomplete
     v-else
     v-model="model"
-    v-model:search="search"
     :items="primitiveItems"
     :loading="asyncStatus === 'loading'"
     clearable
+    @update:search="onSearchUpdate"
   />
 </template>

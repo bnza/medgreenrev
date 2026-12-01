@@ -10,13 +10,17 @@ export function useGetCollectionListQuery(
   const baseQuery = computed(() =>
     queryParams && queryParams.value ? { query: { ...queryParams.value } } : {},
   )
-  const optionsQuery = computed(() =>
-    value.value
+  const optionsQuery = computed(() => {
+    const trimmed = value.value?.trim()
+    return trimmed
       ? 'query' in baseQuery.value
-        ? { ...baseQuery.value, query: { value: value.value } }
-        : { query: { value: value.value } }
-      : baseQuery.value,
-  )
+        ? {
+            ...baseQuery.value,
+            query: { ...baseQuery.value.query, value: trimmed },
+          }
+        : { query: { value: trimmed } }
+      : baseQuery.value
+  })
   const query = useQuery({
     key: () => [path, optionsQuery.value],
     query: () =>
