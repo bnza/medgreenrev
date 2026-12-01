@@ -4,10 +4,6 @@ import { useRegle } from '@regle/core'
 
 const path: GetItemPath & PatchItemPath = '/api/admin/site_user_privileges/{id}'
 
-defineEmits<{
-  refresh: []
-}>()
-
 const { initialValue, fetchedItem } = useUpdateDialog(path)
 
 const model = ref(structuredClone(initialValue.value))
@@ -26,9 +22,8 @@ const { r$ } = useRegle(model, {})
     :path
     :regle="r$"
     :fullscreen="false"
-    @refresh="$emit('refresh')"
   >
-    <template v-if="initialValue" #default>
+    <template #default>
       <v-card-text class="text-center">
         Are you sure you want to change the privilege of user<br />
         <strong class="text-primary py-2">{{

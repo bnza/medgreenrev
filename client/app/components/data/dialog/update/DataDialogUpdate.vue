@@ -1,6 +1,8 @@
 <script setup lang="ts" generic="Path extends PatchItemPath & GetItemPath">
 import type {
+  ApiResourceKey,
   GetItemPath,
+  GetItemResponseMap,
   OperationPathParams,
   PatchItemPath,
   PatchItemRequestMap,
@@ -13,11 +15,16 @@ import usePreUpdateNormalization from '~/composables/usePreUpdateNormalization'
 const props = withDefaults(
   defineProps<{
     path: Path
-    item: PatchItemRequestMap[Path]
+    item?: PatchItemRequestMap[Path]
     initialValue?: PatchItemRequestMap[Path]
-    regle: RegleAdapter<PatchItemRequestMap[Path]>
+    regle?: RegleAdapter<PatchItemRequestMap[Path]>
     title?: string
     fullscreen?: boolean
+    normalizePatchItem?: (
+      item: Ref<GetItemResponseMap[Path] | undefined>,
+      typeIriBlacklist?: ApiResourceKey[],
+    ) => PatchItemRequestMap[Path] | undefined
+    typeIriBlacklist?: ApiResourceKey[]
   }>(),
   {
     fullscreen: true,
@@ -28,6 +35,23 @@ const { isUpdateDialogOpen: visible, updateDialogState } = storeToRefs(
   useResourceUpdateDialogStore(props.path),
 )
 
+const { initialValue: defaultInitialValue, fetchedItem: defaultFetchedItem } =
+  useUpdateDialog(props.path, props.normalizePatchItem, props.typeIriBlacklist)
+
+const defaultScope = useCollectScope<[PatchItemRequestMap[Path]]>()
+const defaultItem = computed(() => defaultScope.r$.$value[0])
+
+const activeRegle = computed(() => props.regle ?? defaultScope.r$)
+const activeItem = computed(() =>
+  props.item !== undefined ? props.item : defaultItem.value,
+)
+const activeInitialValue = computed(() =>
+  props.initialValue !== undefined
+    ? props.initialValue
+    : defaultInitialValue.value,
+)
+const activeFetchedItem = computed(() => defaultFetchedItem.value)
+
 const emit = defineEmits<{
   refresh: []
 }>()
@@ -36,16 +60,16 @@ const { patchItem } = usePatchItemMutation(props.path)
 const { addSuccess, addError } = useMessagesStore()
 
 const submit = async () => {
-  props.regle.$reset()
+  activeRegle.value.$reset()
   await nextTick()
 
-  const { valid } = await props.regle.$validate()
+  const { valid } = await activeRegle.value.$validate()
 
   const isValidItem = (_value: any): _value is PatchItemRequestMap[Path] => {
     return valid
   }
 
-  if (!isValidItem(props.item)) {
+  if (!isValidItem(activeItem.value)) {
     console.log('Form is invalid, stopping submission')
     return
   }
@@ -57,14 +81,14 @@ const submit = async () => {
     return
   }
 
-  if (!props.initialValue) {
+  if (!activeInitialValue.value) {
     console.error('No initial value provided, stopping submission.')
     return
   }
 
   const onPreSubmit = usePreUpdateNormalization(props.path)
 
-  const model = toRaw(onPreSubmit(props.initialValue)(props.item))
+  const model = toRaw(onPreSubmit(activeInitialValue.value)(activeItem.value))
   try {
     await patchItem.mutateAsync({
       param: {
@@ -84,7 +108,7 @@ const disabled = computed(() => false)
 
 watch(visible, (flag) => {
   if (!flag) {
-    props.regle.$reset()
+    activeRegle.value.$reset()
   }
 })
 
@@ -92,7 +116,10 @@ const { labels } = useResourceConfig(props.path)
 const title = computed(() => props.title || labels[0])
 
 defineSlots<{
-  default(): any
+  default(props: {
+    initialValue: PatchItemRequestMap[Path]
+    fetchedItem: GetItemResponseMap[Path] | undefined
+  }): any
   actions(): any
 }>()
 </script>
@@ -125,7 +152,11 @@ defineSlots<{
         <v-sheet class="ma-4">
           <v-container>
             <async-wrapper>
-              <slot />
+              <slot
+                v-if="activeInitialValue"
+                :initial-value="activeInitialValue"
+                :fetched-item="activeFetchedItem"
+              />
             </async-wrapper>
           </v-container>
         </v-sheet>

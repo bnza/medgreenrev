@@ -9,14 +9,6 @@ import type {
 const path: GetItemPath & PatchItemPath =
   '/api/data/analyses/botany/charcoals/{id}'
 
-defineEmits<{
-  refresh: []
-}>()
-
-const { initialValue, fetchedItem } = useUpdateDialog(path, undefined, [
-  'absDatingAnalysisBotanyCharcoal',
-])
-
 const { r$ } = useCollectScopeRecord<{
   base: PatchItemRequestMap[typeof path]
   absDating: AbsoluteDatingRequestItem
@@ -31,29 +23,23 @@ const item = computed(() => {
 })
 
 const isAbsoluteDatingAnalysis = ref(false)
-
-const setAbsDatingFormStatus = (
-  analysis: { type: { group: string } } | undefined,
-) => {
-  isAbsoluteDatingAnalysis.value = analysis?.type.group === 'absolute dating'
-}
 </script>
 
 <template>
   <data-dialog-update
-    :initial-value
     :item
     :path
     :regle="r$"
-    @refresh="$emit('refresh')"
+    :type-iri-blacklist="['absDatingAnalysisBotanyCharcoal']"
   >
-    <template #default>
+    <template #default="{ initialValue, fetchedItem }">
       <data-item-form-update-analysis-subject
-        v-if="initialValue"
         :initial-value
         subject-item-title="code"
         subject-parent-key="botanyCharcoal"
-        @selected="setAbsDatingFormStatus($event)"
+        @selected="
+          isAbsoluteDatingAnalysis = $event?.type?.group === 'absolute dating'
+        "
       />
       <data-item-form-edit-abs-dating-analysis
         v-if="isAbsoluteDatingAnalysis"

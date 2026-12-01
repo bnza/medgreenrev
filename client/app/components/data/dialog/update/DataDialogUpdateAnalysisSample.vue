@@ -8,14 +8,6 @@ import type {
 
 const path: GetItemPath & PatchItemPath = '/api/data/analyses/samples/{id}'
 
-defineEmits<{
-  refresh: []
-}>()
-
-const { initialValue, fetchedItem } = useUpdateDialog(path, undefined, [
-  'absDatingAnalysisSample',
-])
-
 const { r$ } = useCollectScopeRecord<{
   base: PatchItemRequestMap[typeof path]
   absDating: AbsoluteDatingRequestItem
@@ -34,15 +26,13 @@ const isAbsoluteDatingAnalysis = ref(false)
 
 <template>
   <data-dialog-update
-    :initial-value
     :item
     :path
     :regle="r$"
-    @refresh="$emit('refresh')"
+    :type-iri-blacklist="['absDatingAnalysisSample']"
   >
-    <template #default>
+    <template #default="{ initialValue, fetchedItem }">
       <data-item-form-update-analysis-subject
-        v-if="initialValue"
         :initial-value
         subject-item-title="inventory"
         subject-parent-key="sample"
