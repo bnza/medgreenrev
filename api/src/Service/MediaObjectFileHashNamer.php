@@ -7,7 +7,7 @@ namespace App\Service;
 use App\Entity\Data\MediaObject;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\String\Slugger\SluggerInterface;
-use Vich\UploaderBundle\Mapping\PropertyMapping;
+use Vich\UploaderBundle\Mapping\PropertyMappingInterface;
 use Vich\UploaderBundle\Naming\NamerInterface;
 
 readonly class MediaObjectFileHashNamer implements NamerInterface
@@ -16,12 +16,12 @@ readonly class MediaObjectFileHashNamer implements NamerInterface
     {
     }
 
-    public function name($object, PropertyMapping $mapping): string
+    public function name(object|array $object, PropertyMappingInterface $mapping): string
     {
         if (!$object instanceof MediaObject) {
             throw new \InvalidArgumentException('object to rename must be instance of '.MediaObject::class);
         }
-        /* @var $file UploadedFile */
+        /** @var UploadedFile $file */
         $file = $mapping->getFile($object);
         $name = $file->getClientOriginalName();
 

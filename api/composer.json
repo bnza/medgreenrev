@@ -41,7 +41,7 @@
         "symfony/twig-bundle": "7.4.*",
         "symfony/validator": "7.4.*",
         "symfony/yaml": "7.4.*",
-        "vich/uploader-bundle": "^2.7"
+        "vich/uploader-bundle": "^3.0"
     },
     "require-dev": {
         "api-platform/schema-generator": "^5.0",
