@@ -31,14 +31,6 @@ const botanyCharcoalConfig: SubjectConfig = {
   nonDatingAnalysis: /AD/,
   datingAnalysis: /C14/,
   calibrationCurve: 'IntCal20',
-  // TODO: fill validation config from fixture data
-  validation: {
-    duplicateSubjectSearch: '',
-    duplicateSubjectOption: /TODO/,
-    duplicateAnalysisSearch: '',
-    duplicateAnalysisOption: /TODO/,
-    fixAnalysisOption: { index: 0, name: /TODO/ },
-  },
 }
 
 const botanySeedConfig: SubjectConfig = {
@@ -49,14 +41,6 @@ const botanySeedConfig: SubjectConfig = {
   nonDatingAnalysis: /AD/,
   datingAnalysis: /C14/,
   calibrationCurve: 'IntCal20',
-  // TODO: fill validation config from fixture data
-  validation: {
-    duplicateSubjectSearch: '',
-    duplicateSubjectOption: /TODO/,
-    duplicateAnalysisSearch: '',
-    duplicateAnalysisOption: /TODO/,
-    fixAnalysisOption: { index: 0, name: /TODO/ },
-  },
 }
 
 const individualConfig: SubjectConfig = {
@@ -67,14 +51,6 @@ const individualConfig: SubjectConfig = {
   nonDatingAnalysis: /SEM/,
   datingAnalysis: /C14/,
   calibrationCurve: 'IntCal20',
-  // TODO: fill validation config from fixture data
-  validation: {
-    duplicateSubjectSearch: '',
-    duplicateSubjectOption: /TODO/,
-    duplicateAnalysisSearch: '',
-    duplicateAnalysisOption: /TODO/,
-    fixAnalysisOption: { index: 0, name: /TODO/ },
-  },
 }
 
 const potteryConfig: SubjectConfig = {
@@ -102,14 +78,6 @@ const sampleConfig: SubjectConfig = {
   nonDatingAnalysis: /XRF/,
   datingAnalysis: /OSL/,
   calibrationCurve: 'N/D',
-  // TODO: fill validation config from fixture data
-  validation: {
-    duplicateSubjectSearch: '',
-    duplicateSubjectOption: /TODO/,
-    duplicateAnalysisSearch: '',
-    duplicateAnalysisOption: /TODO/,
-    fixAnalysisOption: { index: 0, name: /TODO/ },
-  },
 }
 
 const sedimentCoreDepthConfig: SubjectConfig = {
@@ -121,14 +89,6 @@ const sedimentCoreDepthConfig: SubjectConfig = {
   nonDatingAnalysis: /XRF/,
   datingAnalysis: /OSL/,
   calibrationCurve: 'N/D',
-  // TODO: fill validation config from fixture data
-  validation: {
-    duplicateSubjectSearch: '',
-    duplicateSubjectOption: /TODO/,
-    duplicateAnalysisSearch: '',
-    duplicateAnalysisOption: /TODO/,
-    fixAnalysisOption: { index: 0, name: /TODO/ },
-  },
 }
 
 const zooBoneConfig: SubjectConfig = {
@@ -139,14 +99,6 @@ const zooBoneConfig: SubjectConfig = {
   nonDatingAnalysis: /ADN/,
   datingAnalysis: /C14/,
   calibrationCurve: 'IntCal20',
-  // TODO: fill validation config from fixture data
-  validation: {
-    duplicateSubjectSearch: '',
-    duplicateSubjectOption: /TODO/,
-    duplicateAnalysisSearch: '',
-    duplicateAnalysisOption: /TODO/,
-    fixAnalysisOption: { index: 0, name: /TODO/ },
-  },
 }
 
 const zooToothConfig: SubjectConfig = {
@@ -157,14 +109,6 @@ const zooToothConfig: SubjectConfig = {
   nonDatingAnalysis: /ADN/,
   datingAnalysis: /C14/,
   calibrationCurve: 'IntCal20',
-  // TODO: fill validation config from fixture data
-  validation: {
-    duplicateSubjectSearch: '',
-    duplicateSubjectOption: /TODO/,
-    duplicateAnalysisSearch: '',
-    duplicateAnalysisOption: /TODO/,
-    fixAnalysisOption: { index: 0, name: /TODO/ },
-  },
 }
 
 test.beforeEach(async () => {

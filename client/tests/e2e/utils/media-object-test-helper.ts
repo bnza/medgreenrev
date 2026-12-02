@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test'
 import { resetFixtureMedia } from '~~/tests/e2e/utils/api'
-import type { DataMediaObjectJoinContainerComponent } from '~~/tests/e2e/components/data-media-object-join-container'
+import type { DataMediaObjectJoinContainerComponent } from '~~/tests/e2e/components/data-media-object-join-container.component'
 
 interface ItemPageWithMedia {
   mediaContainer: DataMediaObjectJoinContainerComponent

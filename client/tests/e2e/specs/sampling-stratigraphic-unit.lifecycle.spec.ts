@@ -2,7 +2,7 @@ import { test } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
 import { testMediaObjectLifecycle } from '~~/tests/e2e/utils/media-object-test-helper'
 import { SamplingStratigraphicUnitCollectionPage } from '~~/tests/e2e/pages/sampling-stratigraphic-unit-collection.page'
-import { SamplingStratigraphicUnitsItemPage } from '~~/tests/e2e/pages/sampling-stratigraphic-units-item.page'
+import { SamplingStratigraphicUnitItemPage } from '~~/tests/e2e/pages/sampling-stratigraphic-unit-item.page'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -14,7 +14,7 @@ test.describe('Sampling site lifecycle', () => {
     test.use({ storageState: 'playwright/.auth/geo.json' })
     test('Media object', async ({ page }) => {
       const collectionPom = new SamplingStratigraphicUnitCollectionPage(page)
-      const itemPom = new SamplingStratigraphicUnitsItemPage(page)
+      const itemPom = new SamplingStratigraphicUnitItemPage(page)
       await testMediaObjectLifecycle(page, itemPom, async () => {
         await collectionPom.open()
         await collectionPom.table.expectData()

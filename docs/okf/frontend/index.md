@@ -48,6 +48,7 @@ The frontend is architected as an offline-first capable, client-side rendered sp
 
 * [Infrastructure Hub](../infrastructure/index.md) – Nginx web server container (`/app/` static volume mount) and Node tools container.
 * [Backend Domain Hub](../backend/index.md) – Symfony 7.x API Platform endpoints, PostGIS spatial queries, and authentication endpoints.
-* [Client Testing Specifications](../testing/client_testing.md) – Vitest unit testing and Playwright Page Object Model (POM) end-to-end testing suite.
+* [Client Unit Testing Specification](../testing/client/client_unit_testing.md) – Vitest component and store unit testing suite.
+* [Client E2E Testing Specification](../testing/client/client_e2e_testing.md) – Playwright Page Object Model (POM) end-to-end testing suite.
 * [Client Synchronization Workflow](../workflows/client_sync.md) – Dual OpenAPI sync, type generation, container restart, and production build pipelines.
 * Back to [Main Knowledge Graph Index](../index.md)

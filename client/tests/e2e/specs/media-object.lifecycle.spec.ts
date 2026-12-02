@@ -37,7 +37,6 @@ test.describe('Media object lifecycle', () => {
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'description' })
         .fill('Some general information about the file content')
-      await page.pause()
       await collectionPom.dataDialogCreate.submitForm()
       await collectionPom.expectAppMessageToHaveText(
         'Resource successfully created',
@@ -87,7 +86,9 @@ test.describe('Media object lifecycle', () => {
       await collectionPom.expectAppMessageToHaveText(
         'Resource successfully deleted',
       )
-      await collectionPom.table.expectNotToHaveRowContainingText('UNIQ-ID')
+      await collectionPom.table.expectNotToHaveRowContainingText(
+        'Updated summary information about the file',
+      )
     })
     test('Data validation', async ({ page }) => {
       const collectionPom = new MediaObjectCollectionPage(page)

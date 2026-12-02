@@ -1,6 +1,6 @@
 import { BaseItemPage } from '~~/tests/e2e/pages/base-item.page'
 import { expect, type Page } from '@playwright/test'
-import { DataMediaObjectJoinContainerComponent } from '~~/tests/e2e/components/data-media-object-join-container'
+import { DataMediaObjectJoinContainerComponent } from '~~/tests/e2e/components/data-media-object-join-container.component'
 
 export class PaleoclimateSamplingSiteItemPage extends BaseItemPage {
   protected readonly path = '/data/sites/paleoclimate-sampling/[id]'

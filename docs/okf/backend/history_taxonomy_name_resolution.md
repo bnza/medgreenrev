@@ -61,7 +61,7 @@ history_plants / history_animals                     (data tables with plant/ani
 * **Migration:** [api/migrations/Version20261125160000.php](../../../api/migrations/Version20261125160000.php)
 * **Historical Entities:** [Historical Written Sources & Biodiversity Entities](./entities/history.md)
 * **Taxonomy Vocabularies:** [Controlled Vocabularies & Hierarchical Taxonomies](./entities/vocabularies.md)
-* **Testing Guidelines:** [API Testing Guidelines](../testing/api_testing.md) and [Client Testing Guidelines](../testing/client_testing.md)
+* **Testing Guidelines:** [API Testing Guidelines](../testing/api_testing.md), [Client Unit Testing Guidelines](../testing/client/client_unit_testing.md), and [Client E2E Testing Guidelines](../testing/client/client_e2e_testing.md)
 
 ---
 

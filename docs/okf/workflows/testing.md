@@ -26,7 +26,8 @@ Provides the standard execution procedures for verifying the application across 
 * **Backend Composer Manifest:** [api/composer.json](../../../api/composer.json)
 * **Client Package Manifest:** [client/package.json](../../../client/package.json)
 * **Backend Test Specification:** [Backend API Testing](../testing/api_testing.md)
-* **Frontend Test Specification:** [Frontend Client Testing](../testing/client_testing.md)
+* **Frontend Unit Test Specification:** [Frontend Client Unit Testing](../testing/client/client_unit_testing.md)
+* **Frontend E2E Test Specification:** [Frontend Client E2E Testing](../testing/client/client_e2e_testing.md)
 
 ## Related Nodes
 

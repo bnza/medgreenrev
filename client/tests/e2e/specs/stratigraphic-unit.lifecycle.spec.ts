@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
 import { testMediaObjectLifecycle } from '~~/tests/e2e/utils/media-object-test-helper'
 import { StratigraphicUnitCollectionPage } from '~~/tests/e2e/pages/stratigraphic-unit-collection.page'
-import { StratigraphicUnitsItemPage } from '~~/tests/e2e/pages/stratigraphic-units-item.page'
+import { StratigraphicUnitItemPage } from '~~/tests/e2e/pages/stratigraphic-unit-item.page'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 import { SiteCollectionPage } from '~~/tests/e2e/pages/site-collection.page'
 import { SiteItemPage } from '~~/tests/e2e/pages/site-item.page'
@@ -21,7 +21,7 @@ test.describe('Stratigraphic Unit lifecycle', () => {
 
     test('Basic lifecycle works as expected', async ({ page }) => {
       const collectionPom = new StratigraphicUnitCollectionPage(page)
-      const itemPom = new StratigraphicUnitsItemPage(page)
+      const itemPom = new StratigraphicUnitItemPage(page)
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -132,7 +132,7 @@ test.describe('Stratigraphic Unit lifecycle', () => {
 
     test('Item page actions', async ({ page }) => {
       const collectionPom = new StratigraphicUnitCollectionPage(page)
-      const itemPom = new StratigraphicUnitsItemPage(page)
+      const itemPom = new StratigraphicUnitItemPage(page)
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -396,7 +396,7 @@ test.describe('Stratigraphic Unit lifecycle', () => {
     test.use({ storageState: 'playwright/.auth/base.json' })
     test('Relationships', async ({ page }) => {
       const collectionPom = new StratigraphicUnitCollectionPage(page)
-      const itemPom = new StratigraphicUnitsItemPage(page)
+      const itemPom = new StratigraphicUnitItemPage(page)
       await collectionPom.open()
       await collectionPom.table.expectData()
       await collectionPom.awaitSearchResults('408')
@@ -466,7 +466,7 @@ test.describe('Stratigraphic Unit lifecycle', () => {
     })
     test('Media object', async ({ page }) => {
       const collectionPom = new StratigraphicUnitCollectionPage(page)
-      const itemPom = new StratigraphicUnitsItemPage(page)
+      const itemPom = new StratigraphicUnitItemPage(page)
       await testMediaObjectLifecycle(page, itemPom, async () => {
         await collectionPom.open()
         await collectionPom.table.expectData()

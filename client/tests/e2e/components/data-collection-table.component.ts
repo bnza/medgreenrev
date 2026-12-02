@@ -3,7 +3,7 @@ import { type Page, expect } from '@playwright/test'
 
 export class DataCollectionTableComponent extends BaseComponent {
   protected readonly table = this.container.locator('table')
-  protected readonly header = this.container.locator('theader')
+  protected readonly header = this.container.locator('thead')
   protected readonly body = this.container.locator('tbody')
   protected readonly footer = this.container.locator('.v-data-table-footer')
   protected readonly pagination = this.container.locator(

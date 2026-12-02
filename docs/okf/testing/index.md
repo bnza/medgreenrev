@@ -28,7 +28,8 @@ The MEDGREENREV testing strategy enforces automated verification across both bac
 * [Backend API Testing Specification](./api_testing.md) – PHPUnit configuration, DAMA transaction isolation, and test suite execution.
 * [Local Production Stack Testing Specification](./local_production_testing.md) – Validation matrix, curl commands, security headers, and diagnostics for local production containers.
 * [Test Fixtures & Data Seeding Architecture](./fixtures_test_data.md) – Alice/Hautelook fixture hierarchy, relational dataset seeding, and media upload isolation.
-* [Frontend Client Testing Specification](./client_testing.md) – Vitest unit testing and Playwright E2E automation.
+* [Frontend Client Unit Testing Specification](./client/client_unit_testing.md) – Vitest component and store unit testing.
+* [Frontend Client E2E Testing Specification](./client/client_e2e_testing.md) – Playwright Page Object Model (POM) end-to-end browser automation.
 
 ---
 

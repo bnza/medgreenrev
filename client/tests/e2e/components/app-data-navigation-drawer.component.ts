@@ -6,8 +6,9 @@ export class AppDataNavigationDrawerComponent extends BaseComponent {
     if (typeof item === 'string') {
       return await this.container.getByText(item, { exact: true }).click()
     }
-    await Promise.all(item.map((i) => this.clickOnItem(i)))
-    return
+    for (const i of item) {
+      await this.clickOnItem(i)
+    }
   }
 
   constructor(page: Page) {

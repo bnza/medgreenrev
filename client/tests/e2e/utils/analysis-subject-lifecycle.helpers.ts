@@ -11,7 +11,7 @@ export interface SubjectConfig {
   nonDatingAnalysis: RegExp
   datingAnalysis: RegExp | string
   calibrationCurve: string
-  validation: {
+  validation?: {
     duplicateSubjectSearch: string
     duplicateSubjectOption: RegExp
     duplicateAnalysisSearch: string
@@ -276,6 +276,11 @@ export async function runAbsoluteDatingLifecycle(
 }
 
 export async function runDataValidation(config: SubjectConfig, page: Page) {
+  if (!config.validation) {
+    throw new Error(
+      'Validation configuration is required for runDataValidation',
+    )
+  }
   const collectionPom = config.createCollectionPom(page)
   await collectionPom.open()
   await collectionPom.table.expectData()

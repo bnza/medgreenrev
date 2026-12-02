@@ -70,7 +70,8 @@ The knowledge graph is organized across three tiers:
 ### 5. [Testing & Quality Assurance](./testing/index.md)
 * [Backend API Testing Specification](./testing/api_testing.md) – PHPUnit test suites, `DAMA\DoctrineTestBundle` transactional rollback, and test environment isolation.
 * [Test Fixtures & Data Seeding Architecture](./testing/fixtures_test_data.md) – Alice/Hautelook fixture hierarchy, relational dataset seeding, and media upload isolation.
-* [Frontend Client Testing Specification](./testing/client_testing.md) – Vitest component tests and Playwright E2E browser automation.
+* [Frontend Client Unit Testing Specification](./testing/client/client_unit_testing.md) – Vitest component tests and Pinia store isolation.
+* [Frontend Client E2E Testing Specification](./testing/client/client_e2e_testing.md) – Playwright Page Object Model (POM) E2E browser automation.
 
 ### 6. [Operational & Developer Workflows](./workflows/index.md)
 * [Data Import & Bulk Ingestion Workflow](./workflows/data_import.md) – Procedures and CLI interface (`app:history:import`) for validating and importing tabular datasets with atomic transaction rollbacks, exhaustive error CSV generation, and MediaObject archival.

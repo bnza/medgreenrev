@@ -1,6 +1,5 @@
 import { BaseComponent } from '~~/tests/e2e/components/base.component'
 import { expect, type Locator } from '@playwright/test'
-import { DataCardComponent } from '~~/tests/e2e/components/data-card.component'
 
 type RoleType = Parameters<Locator['getByRole']>[0]
 export class DataDialogComponent extends BaseComponent {
@@ -14,8 +13,6 @@ export class DataDialogComponent extends BaseComponent {
 
   // Form and checkbox locators
   public readonly form = this.container.getByTestId('data-dialog-form')
-
-  public readonly dataCard = new DataCardComponent(this.page)
 
   /**
    * Checks if the create dialog is visible
