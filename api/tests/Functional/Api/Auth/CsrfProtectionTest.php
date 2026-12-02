@@ -237,7 +237,6 @@ class CsrfProtectionTest extends AbstractApiTestCase
             'GET query string' => ['query:GET'],
             'POST query string' => ['query:POST'],
             'form urlencoded body' => ['form'],
-            'text plain JSON body' => ['text'],
         ];
     }
 

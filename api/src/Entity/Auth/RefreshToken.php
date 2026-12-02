@@ -13,14 +13,14 @@ class RefreshToken extends BaseRefreshToken
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(type: 'integer')]
-    protected $id;
+    protected int|string|null $id = null;
 
     #[ORM\Column(name: 'refresh_token', type: 'string', length: 128, unique: true)]
-    protected $refreshToken;
+    protected ?string $refreshToken = null;
 
     #[ORM\Column(name: 'username', type: 'string', length: 255)]
-    protected $username;
+    protected ?string $username = null;
 
     #[ORM\Column(name: 'valid', type: 'datetime')]
-    protected $valid;
+    protected ?\DateTimeInterface $valid = null;
 }

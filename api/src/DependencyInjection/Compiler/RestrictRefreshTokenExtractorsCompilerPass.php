@@ -18,10 +18,10 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
  */
 final class RestrictRefreshTokenExtractorsCompilerPass implements CompilerPassInterface
 {
-    public const string CHAIN = 'gesdinet.jwtrefreshtoken.request.extractor.chain';
+    public const string CHAIN = 'gesdinet_jwt_refresh_token.request.extractor.chain';
 
     public const array ALLOWED = [
-        'gesdinet.jwtrefreshtoken.request.extractor.request_body',
+        'gesdinet_jwt_refresh_token.request.extractor.request_body',
     ];
 
     public function process(ContainerBuilder $container): void

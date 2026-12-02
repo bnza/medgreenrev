@@ -13,9 +13,9 @@ use Symfony\Component\DependencyInjection\Reference;
 
 class RestrictRefreshTokenExtractorsCompilerPassTest extends TestCase
 {
-    private const string BODY = 'gesdinet.jwtrefreshtoken.request.extractor.request_body';
-    private const string PARAMETER = 'gesdinet.jwtrefreshtoken.request.extractor.request_parameter';
-    private const string COOKIE = 'gesdinet.jwtrefreshtoken.request.extractor.request_cookie';
+    private const string BODY = 'gesdinet_jwt_refresh_token.request.extractor.request_body';
+    private const string PARAMETER = 'gesdinet_jwt_refresh_token.request.extractor.request_parameter';
+    private const string COOKIE = 'gesdinet_jwt_refresh_token.request.extractor.request_cookie';
     private const string CUSTOM = 'app.custom_refresh_token_extractor';
 
     private function createContainer(bool $withChain = true, bool $withBody = true): ContainerBuilder
