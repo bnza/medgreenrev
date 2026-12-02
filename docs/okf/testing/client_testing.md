@@ -15,16 +15,24 @@ Frontend testing validates Vue 3 components, reactive Pinia stores, query cachin
 
 ## Unit & Composable Testing (Vitest)
 
-Unit testing focuses on isolated business logic, Pinia stores, utilities, and composables without browser overhead:
+Unit testing focuses on isolated business logic, all 21 Pinia stores, parameterized factory utilities, and request composables without browser overhead:
 
 * **Configuration:** Defined in [client/vitest.config.ts](../../../client/vitest.config.ts) utilizing `@nuxt/test-utils` and the `jsdom` DOM simulation environment.
 * **Test Suites (`client/tests/unit/`):**
-  * **Store Tests:** Validates store state mutations and OpenAPI spec introspection ([client/tests/unit/stores/openapi.spec.ts](../../../client/tests/unit/stores/openapi.spec.ts)).
+  * **Pinia Store Tests (`client/tests/unit/stores/`):** Comprehensive test suites covering all 21 application, navigation, dialog, collection query, map, vocabulary, and OpenAPI stores. Tests employ isolated `createPinia()` instances in `beforeEach` and register the `PiniaColada` plugin on a test Vue app instance to eliminate injection warnings.
+  * **Store Utility Tests (`client/tests/unit/utils/store.spec.ts`):** Validates definition memoization, store instance isolation, and `pinia` instance forwarding for `createParameterizedStore` and `createParameterizedStore2`.
   * **Utility & Request Tests:** Tests deep query serialization (`dataTableOptionsToQsObject`), array helpers, and string normalizers.
   * **Component Navigation Tests:** Validates header controls, drawer states, and responsive layout triggers.
-* **Execution Command:**
+* **Execution Commands:**
   ```bash
+  # Run all unit tests in CI / single-run mode
+  docker compose run --rm node pnpm test:unit:run
+
+  # Run unit tests in watch mode
   docker compose run --rm node pnpm test:unit
+
+  # Run TypeScript typechecks across app, configs, and test suites
+  docker compose run --rm node pnpm typecheck:all
   ```
 
 ---

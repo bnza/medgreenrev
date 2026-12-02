@@ -1,16 +1,22 @@
-type HistoryStackItem = {
+export type HistoryStackItem = {
   path: string
   isUserAction: boolean
 }
+
 export const useHistoryStackStore = defineStore('history-stack', () => {
-  const defaultItem = () => ({ path: '/', isUserAction: false })
+  const defaultItem = (): HistoryStackItem => ({
+    path: '/',
+    isUserAction: false,
+  })
   const history = ref<HistoryStackItem[]>([defaultItem()])
 
   const { isAuthenticated } = useAppAuth()
 
   const route = useRoute()
 
-  const last = computed(() => history.value.at(-1) || defaultItem())
+  const last = computed<HistoryStackItem>(
+    () => history.value.at(-1) || defaultItem(),
+  )
 
   /**
    * A computed variable that determines the redirection path based on user actions, authentication status, and navigation history.
@@ -22,7 +28,7 @@ export const useHistoryStackStore = defineStore('history-stack', () => {
    * Returns:
    * - A string representing the determined redirection path.
    */
-  const redirectionPath = computed(() =>
+  const redirectionPath = computed<string>(() =>
     last.value.isUserAction
       ? last.value.path
       : isAuthenticated.value
@@ -31,32 +37,32 @@ export const useHistoryStackStore = defineStore('history-stack', () => {
   )
 
   const push = (item?: HistoryStackItem | string | { fullPath: string }) => {
-    const pushingItem = ref<HistoryStackItem>()
+    let pushingItem: HistoryStackItem | undefined
     if (!item) {
-      pushingItem.value = defaultItem()
+      pushingItem = defaultItem()
+    } else if (typeof item === 'string') {
+      pushingItem = { path: item, isUserAction: true }
+    } else if (isPlainObject(item) && 'fullPath' in item) {
+      pushingItem = { path: item.fullPath, isUserAction: false }
+    } else if (
+      isPlainObject(item) &&
+      'isUserAction' in item &&
+      'path' in item
+    ) {
+      pushingItem = item as HistoryStackItem
     }
-    if (typeof item === 'string') {
-      pushingItem.value = { path: item, isUserAction: true }
-    }
-    // item is a vue-route route object
-    if (isPlainObject(item) && 'fullPath' in item) {
-      pushingItem.value = { path: item.fullPath, isUserAction: false }
-    }
-    if (isPlainObject(item) && 'isUserAction' in item) {
-      pushingItem.value = item
-    }
-    if (!pushingItem.value) {
+    if (!pushingItem) {
       console.warn('Invalid pushing item. Pushing default one.', item)
-      pushingItem.value = defaultItem()
+      pushingItem = defaultItem()
     }
-    history.value.push(pushingItem.value)
+    history.value.push(pushingItem)
   }
 
   const pushForcedLogin = (path?: string) => {
-    push({ path: path ?? route.fullPath, isUserAction: false })
+    push({ path: path ?? route?.fullPath ?? '/', isUserAction: false })
   }
 
-  const pop = () => history.value.pop() || defaultItem()
+  const pop = (): HistoryStackItem => history.value.pop() || defaultItem()
 
   function $reset() {
     history.value = [defaultItem()]
@@ -72,3 +78,5 @@ export const useHistoryStackStore = defineStore('history-stack', () => {
     redirectionPath,
   }
 })
+
+export default useHistoryStackStore

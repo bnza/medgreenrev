@@ -59,3 +59,5 @@ export const useMapLayerExclusiveVisibilityStore = defineStore(
     }
   },
 )
+
+export default useMapLayerExclusiveVisibilityStore

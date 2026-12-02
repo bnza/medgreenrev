@@ -1,9 +1,8 @@
 import type { GetCollectionPath } from '~~/types'
+import { createParameterizedStore } from '~/utils/store'
 
-const useCollectionTableHeadersStore = <Path extends GetCollectionPath>(
-  path: Path,
-) => {
-  return defineStore(`collection-table-headers:${path}`, () => {
+export const defineCollectionTableHeadersStore = (path: GetCollectionPath) =>
+  defineStore(`collection-table-headers:${path}`, () => {
     const { isAuthenticated } = useAppAuth()
     const { defaultHeaders, protectedFields } = useResourceConfig(path)
 
@@ -18,7 +17,10 @@ const useCollectionTableHeadersStore = <Path extends GetCollectionPath>(
     return {
       headers,
     }
-  })()
-}
+  })
+
+export const useCollectionTableHeadersStore = createParameterizedStore(
+  defineCollectionTableHeadersStore,
+)
 
 export default useCollectionTableHeadersStore

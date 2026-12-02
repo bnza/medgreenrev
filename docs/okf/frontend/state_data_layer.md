@@ -43,26 +43,72 @@ The client data architecture coordinates reactive UI state, asynchronous API int
 
 ## Application Store Architecture (`client/app/stores/`)
 
-Application state is modularized into specialized Pinia stores organized by functional domain:
+Application state is modularized into 21 specialized Pinia stores organized by functional domain. All store files follow a standardized export convention (`export const use<Name>Store = defineStore(...)` and matching `export default use<Name>Store`), include explicit `$reset()` methods for deterministic state cleanup, and use strict TypeScript typing:
 
-### 1. UI & Navigation Stores
+### 1. UI, Navigation & Sequence Stores
 * **`useAppNavigationDrawerStore.ts`:** Manages responsive drawer collapse, drawer rails, and temporary drawer overlay states for mobile/desktop viewports.
 * **`useAppUiModeStore.ts`:** Governs global viewport mode (`default` tabular/form view vs `map` fullscreen WebGIS view), switching icons (`fas fa-globe` vs `fas fa-table`).
+* **`useGlobalSequenceStore.ts`:** Provides global monotonically increasing sequence counters for unique DOM/component identifiers.
 * **`useHistoryStackStore.ts`:** Tracks user navigation history stack (`HistoryStackItem[]`). Employs `pushForcedLogin` during auth firewall intercepts and computes `redirectionPath` to return users to their intended view upon successful authentication.
-* **`useMessagesStore.ts`:** Centralized snackbar alert queue (`SnackbarMessage[]`). Supports timed success alerts and persistent error cards, with automated parsing for Symfony 422 Hydra constraint violations (`isHydraConstraintViolation`).
+* **`useMessagesStore.ts`:** Centralized snackbar alert queue (`SnackbarMessage[]`). Supports timed success alerts and persistent error cards, with automated parsing for Symfony 422 Hydra constraint violations (`isHydraConstraintViolation`) and defensive fallbacks for non-string error payloads.
 
-### 2. Modal Dialog & Mutation Stores
+### 2. Collection Query & Table Configuration Stores
+* **`useCollectionQueryStore.ts`:** Parameterized query store managing pagination, sorting, search terms, and active filter maps serialized to backend query parameters (`qs`).
+* **`useCollectionTableHeadersStore.ts`:** Parameterized store managing table column visibility and ACL-filtered default table headers.
+* **`useResourceUiStore.ts`:** Parameterized store coordinating resource panel initializations, tab state, and sub-resource routing.
+
+### 3. Modal Dialog Stores
 * **`useResourceCreateDialogStore.ts` / `useResourceUpdateDialogStore.ts`:** Manage active form state, entity ID, parent relation IRIs, and modal visibility during creation and update operations.
 * **`useResourceDeleteDialogStore.ts`:** Controls deletion confirmation modals, managing item IRI, deletion locks, and execution states.
 * **`useResourceDownloadDialogStore.ts`:** Manages CSV dataset export modals, column selections, and filter forwarding.
-* **`useUserPasswordDialogStore.ts`:** Coordinates administrator password reset dialog workflows.
+* **`useUserPasswordDialogStore.ts`:** Coordinates administrator password reset dialog workflows with synchronous watcher cleanup.
 
-### 3. Spatial & WebGIS Stores
-* **`useMapStore.ts`:** Manages OpenLayers map viewport state, center coordinates, zoom level, and bounding box extent.
-* **`useMapBaseMapStore.ts`:** Manages base tile layer selections (OSM vs ESRI Satellite / Topo).
+### 4. Spatial & WebGIS Stores
+* **`useMapStore.ts`:** Manages OpenLayers map viewport state, center coordinates, zoom level, rotation, and bounding box extent.
+* **`useMapBaseMapStore.ts`:** Manages base tile layer selections (OSM vs ESRI Satellite / Topo) and layer opacity/visibility.
 * **`useMapLayerExclusiveVisibilityStore.ts`:** Enforces mutual layer exclusivity across archaeological and specialist thematic groups.
-* **`useMapVectorApiStore.ts`:** Manages vector layer visibility, opacity, label options, and aggregation mode flags (`showNumberMatched`).
-* **`useMapVectorApiStyleStore.ts`:** Manages dynamic OpenLayers vector styling functions, label factories, and layer redraw triggers.
+* **`useMapVectorApiStore.ts`:** Manages vector layer visibility, opacity, label options, and aggregation mode flags (`showNumberMatched`), with safe fallback path mapping before OpenAPI resolution.
+* **`useMapVectorApiStyleStore.ts`:** Manages dynamic OpenLayers vector styling functions, label factories, and layer redraw triggers, storing unwrapped style functions directly.
+
+### 5. Vocabulary & Schema Stores
+* **`useVocabularyStore.ts`:** Parameterized store managing static vocabulary lists and nested value extraction.
+* **`useDynamicVocabularyStore.ts`:** Parameterized store coordinating microtask-batched IRI lookups, local reactive `Map` caching, write-through cache mutations, and Colada cache invalidation.
+* **`useOpenapiStore.ts`:** Introspects runtime OpenAPI specifications for canonical resource paths, related items, and parameter validation.
+
+---
+
+## Parameterized Store Factory Pattern (`client/app/utils/store.ts`)
+
+Parameterized stores that instantiate distinct store instances per endpoint path or resource ID (e.g., `collection-query:${path}`, `resource-dialog:create:${path}`) are wrapped with memoized factory helpers defined in [client/app/utils/store.ts](../../../client/app/utils/store.ts):
+
+* **`createParameterizedStore(defineStoreFn)`:** Memoizes single-parameter store definition functions (used by 11 parameterized stores).
+* **`createParameterizedStore2(defineStoreFn, keyExtractor?)`:** Memoizes two-parameter store definition functions (used by `useMapVectorApiStore`).
+
+```typescript
+export function createParameterizedStore<
+  K extends string,
+  S extends (key: any) => StoreDefinition<any, any, any, any>,
+>(defineStoreFn: S) {
+  const cache = new Map<string, StoreDefinition>()
+
+  return <P extends Parameters<S>[0]>(
+    key: P,
+    pinia?: Pinia | null,
+  ): ReturnType<ReturnType<S>> => {
+    let useStore = cache.get(key)
+    if (!useStore) {
+      useStore = defineStoreFn(key)
+      cache.set(key, useStore)
+    }
+    return useStore(pinia) as ReturnType<ReturnType<S>>
+  }
+}
+```
+
+### Key Architectural Benefits
+1. **Definition Identity Stability:** Caches the `StoreDefinition` function per key, preventing redundant `defineStore` calls, unnecessary garbage collection, and repeated Pinia HMR/devtools hook re-registrations on every component setup.
+2. **Standard Pinia Instance Forwarding:** Accepts an optional `pinia?: Pinia | null` parameter and forwards it directly to `useStore(pinia)`, preserving standard Pinia dependency injection for out-of-context execution (router guards, plugins) and test state isolation.
+3. **Generic Type Inference:** Preserves strict generic parameter inference (such as `P extends GetCollectionPath` or `P extends CreateResourcePath`) across all call sites without manual type casting.
 
 ---
 
@@ -203,7 +249,7 @@ const enqueue = (iri: string) => {
 }
 ```
 
-1. Each table cell calls `getValue(iri)`. If the IRI is not yet cached, it calls `enqueue(iri)`.
+1. When UI components invoke `get(iri)`, `getValue(iri, prop)`, or `getValuesText(refs, prop)`, the store checks `items.value.has(iri)` and dispatches `enqueue(iri)` before returning a pure computed getter. This decouples the mutation side-effect from the reactive evaluation loop.
 2. All lookups within the same event loop tick are coalesced into `queue`.
 3. `flush()` executes at the next microtask, slicing up to 100 IDs into a single batch query: `GET {path}?id[]={id1}&id[]={id2}...`.
 4. Retrieved entities are projected into `items.value.set(item['@id'], item)` with `staleTime: 10m` and `gcTime: 10m`.
@@ -211,6 +257,17 @@ const enqueue = (iri: string) => {
 ### Pagewalking & Pickers
 * `fetchPage(page, { search, order })`: Allows select dropdowns and autocomplete pickers to pagewalk vocabulary collections with server-side search and caching.
 * **Write-Through Caching:** `upsert(item)` and `remove(iri)` update local cache maps synchronously and invalidate Colada query keys `[path, 'page']`.
+* **Complete Invalidation:** `invalidateAll()` clears local maps, queues, and Colada cache entries.
+
+---
+
+## Unit Testing & Test Isolation Architecture
+
+All 21 Pinia stores and store utilities are covered by dedicated unit test suites in [client/tests/unit/stores/](../../../client/tests/unit/stores/) and [client/tests/unit/utils/](../../../client/tests/unit/utils/):
+
+* **Isolated State per Test:** Each test executes `setActivePinia(createPinia())` in `beforeEach` to guarantee complete state isolation across test runs.
+* **Pinia Colada Integration in Tests:** Tests that exercise query caching (e.g., `useDynamicVocabularyStore.spec.ts`) install the `PiniaColada` plugin on a test Vue app instance (`app.use(pinia); app.use(PiniaColada); setActivePinia(pinia)`), ensuring that `useQueryCache()` resolves the cache correctly without injection warnings.
+* **Deterministic Cleanup Verification:** Stores implement `$reset()` methods tested explicitly for deterministic state resets.
 
 ---
 
@@ -247,6 +304,7 @@ All asynchronous network communication is encapsulated in typed operation classe
 
 ## Key Relationships
 
+* **Parameterized Store Factory:** [client/app/utils/store.ts](../../../client/app/utils/store.ts)
 * **Query Key Factory:** [client/app/utils/queryKeys.ts](../../../client/app/utils/queryKeys.ts)
 * **Subresource Relationships:** [client/app/utils/consts/subresources.ts](../../../client/app/utils/consts/subresources.ts)
 * **Query & Mutation Composables:** [client/app/composables/queries/index.ts](../../../client/app/composables/queries/index.ts)
@@ -255,6 +313,8 @@ All asynchronous network communication is encapsulated in typed operation classe
 * **Dynamic Vocabulary Store:** [client/app/stores/useDynamicVocabularyStore.ts](../../../client/app/stores/useDynamicVocabularyStore.ts)
 * **OpenAPI Runtime Store:** [client/app/stores/useOpenapiStore.ts](../../../client/app/stores/useOpenapiStore.ts)
 * **Base Operation:** [client/app/api/operations/BaseOperation.ts](../../../client/app/api/operations/BaseOperation.ts)
+* **Unit Test Suites:** [client/tests/unit/stores/](../../../client/tests/unit/stores/)
+* **Client Testing Specification:** [Frontend Client Testing Specification](../testing/client_testing.md)
 * **Search Filtering Specification:** [Dynamic Search & Filter Engine Subsystem](./search_filtering.md)
 * **Resource CRUD Specification:** [Resource Configuration & CRUD Workflow Subsystem](./resource_crud_workflow.md)
 * **WebGIS Mapping Specification:** [WebGIS Mapping & Spatial Data Layer](./webgis_mapping.md)

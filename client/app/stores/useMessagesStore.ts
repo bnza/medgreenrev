@@ -40,14 +40,33 @@ export const useMessagesStore = defineStore('messages', () => {
       }
     }
 
-    if (text instanceof Error) {
-      text = text.message
+    let errorMessage: string
+    if (typeof text === 'string') {
+      errorMessage = text
+    } else if (text instanceof Error) {
+      errorMessage = text.message
+    } else if (text && typeof text === 'object') {
+      if ('message' in text && typeof (text as any).message === 'string') {
+        errorMessage = (text as any).message
+      } else {
+        try {
+          errorMessage = JSON.stringify(text)
+        } catch {
+          errorMessage = String(text)
+        }
+      }
+    } else {
+      errorMessage = String(text ?? 'Unknown error')
     }
-    if (typeof text !== 'string') {
-      throw new Error(`Unsupported fetch response: ${typeof text}`)
-    }
-    add({ color: 'error', timeout: -1, text, title })
+
+    add({ color: 'error', timeout: -1, text: errorMessage, title })
   }
 
-  return { queue, add, addSuccess, addError }
+  function $reset() {
+    queue.value = []
+  }
+
+  return { queue, add, addSuccess, addError, $reset }
 })
+
+export default useMessagesStore

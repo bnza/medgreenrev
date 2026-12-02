@@ -1,11 +1,10 @@
 import type { VocabularyGetCollectionPath } from '~~/types'
 import { useGetCollectionVocabularyQuery } from '~/composables/queries/useGetCollectionVocabularyQuery'
+import { createParameterizedStore } from '~/utils/store'
 
-export const useVocabularyStore = <Path extends VocabularyGetCollectionPath>(
-  path: Path,
-) => {
-  const query = useGetCollectionVocabularyQuery(path, ref(undefined))
-  return defineStore(`vocabulary:${path}`, () => {
+export const defineVocabularyStore = (path: VocabularyGetCollectionPath) =>
+  defineStore(`vocabulary:${path}`, () => {
+    const query = useGetCollectionVocabularyQuery(path, ref(undefined))
     const state = computed(() => query.data.value?.member || [])
 
     const normalizedState = computed(() =>
@@ -59,5 +58,10 @@ export const useVocabularyStore = <Path extends VocabularyGetCollectionPath>(
       isLoaded,
       isLoading,
     }
-  })()
-}
+  })
+
+export const useVocabularyStore = createParameterizedStore(
+  defineVocabularyStore,
+)
+
+export default useVocabularyStore

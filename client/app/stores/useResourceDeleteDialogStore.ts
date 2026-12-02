@@ -1,6 +1,8 @@
+import type { Pinia } from 'pinia'
 import type { DeleteItemPath, GetItemPath, OperationPathParams } from '~~/types'
+import { createParameterizedStore } from '~/utils/store'
 
-export const useResourceDeleteDialogStore = <
+export const defineResourceDeleteDialogStore = <
   P extends DeleteItemPath | GetItemPath,
 >(
   path: P,
@@ -19,8 +21,29 @@ export const useResourceDeleteDialogStore = <
       },
     })
 
+    const $reset = () => {
+      deleteDialogState.value = undefined
+    }
+
     return {
       deleteDialogState,
       isDeleteDialogOpen,
+      $reset,
     }
-  })()
+  })
+
+const getResourceDeleteDialogStore = createParameterizedStore(
+  defineResourceDeleteDialogStore,
+)
+
+export const useResourceDeleteDialogStore = <
+  P extends DeleteItemPath | GetItemPath,
+>(
+  path: P,
+  pinia?: Pinia | null,
+) =>
+  getResourceDeleteDialogStore(path, pinia) as ReturnType<
+    ReturnType<typeof defineResourceDeleteDialogStore<P>>
+  >
+
+export default useResourceDeleteDialogStore

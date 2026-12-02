@@ -1,6 +1,7 @@
 import { useQueryCache } from '@pinia/colada'
 import { GetCollectionOperation } from '~/api/operations/GetCollectionOperation'
 import type { DynamicVocabularyPath } from '~~/types'
+import { createParameterizedStore } from '~/utils/store'
 
 const CHUNK_SIZE = 100
 const STALE_TIME = 10 * 60 * 1000
@@ -8,9 +9,7 @@ const GC_TIME = 10 * 60 * 1000
 
 export type VocabItem = Record<string, any> & { '@id'?: string }
 
-export const useDynamicVocabularyStore = <P extends DynamicVocabularyPath>(
-  path: P,
-) =>
+export const defineDynamicVocabularyStore = (path: DynamicVocabularyPath) =>
   defineStore(`dynamicVocabulary:${path}`, () => {
     const op = new GetCollectionOperation(path)
     const queryCache = useQueryCache()
@@ -105,45 +104,52 @@ export const useDynamicVocabularyStore = <P extends DynamicVocabularyPath>(
       })
     }
 
-    const get = (iri?: string) =>
-      computed(() => {
-        if (!iri) return undefined
-        if (!items.value.has(iri)) enqueue(iri)
-        return items.value.get(iri)
-      })
+    const get = (iri?: string) => {
+      if (iri && !items.value.has(iri)) {
+        enqueue(iri)
+      }
+      return computed(() => (iri ? items.value.get(iri) : undefined))
+    }
 
-    const getValue = (iri?: string | null, prop = 'value') =>
-      computed(() => {
+    const getValue = (iri?: string | null, prop = 'value') => {
+      if (iri && !items.value.has(iri)) {
+        enqueue(iri)
+      }
+      return computed(() => {
         if (!iri) return undefined
-        if (!items.value.has(iri)) {
-          enqueue(iri)
-          return undefined
-        }
-        return getNestedValue(items.value.get(iri), prop)
+        const item = items.value.get(iri)
+        return item ? getNestedValue(item, prop) : undefined
       })
+    }
 
     const getValuesText = (
       refs: { '@id'?: string }[] | undefined,
       prop = 'value',
       separator = ', ',
-    ) =>
-      computed(() =>
-        (refs ?? [])
-          .map((r) => r['@id'])
-          .filter((iri): iri is string => !!iri)
+    ) => {
+      const validIris = (refs ?? [])
+        .map((r) => r['@id'])
+        .filter((iri): iri is string => Boolean(iri))
+
+      for (const iri of validIris) {
+        if (!items.value.has(iri)) {
+          enqueue(iri)
+        }
+      }
+
+      return computed(() =>
+        validIris
           .map((iri) => {
-            if (!items.value.has(iri)) {
-              enqueue(iri)
-              return undefined
-            }
-            return getNestedValue(items.value.get(iri), prop)
+            const item = items.value.get(iri)
+            return item ? getNestedValue(item, prop) : undefined
           })
           .filter(Boolean)
           .join(separator),
       )
+    }
 
     const isPending = (iri?: string | null) =>
-      computed(() => !!iri && pending.value.has(iri))
+      computed(() => Boolean(iri && pending.value.has(iri)))
 
     // ── mutations (write-through + Colada invalidation) ───────────
     const upsert = (item: VocabItem | undefined | null) => {
@@ -181,4 +187,10 @@ export const useDynamicVocabularyStore = <P extends DynamicVocabularyPath>(
       items: computed(() => items.value),
       pending: computed(() => pending.value),
     }
-  })()
+  })
+
+export const useDynamicVocabularyStore = createParameterizedStore(
+  defineDynamicVocabularyStore,
+)
+
+export default useDynamicVocabularyStore

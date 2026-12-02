@@ -2,18 +2,22 @@ import type { GetFeatureCollectionPath } from '~~/types'
 import { makeTextLabelStyleFn, type NormalizedStyleFunction } from '~/utils/map'
 import type { FeatureLike } from 'ol/Feature'
 import { Style } from 'ol/style'
+import { createParameterizedStore2 } from '~/utils/store'
 
 import type { FeatureAggregationResourceKey } from '~/stores/useMapLayerExclusiveVisibilityStore'
 
-export const useMapVectorApiStyleStore = <P extends GetFeatureCollectionPath>(
-  path: P,
+export type MaybeRefStyleFunction =
+  NormalizedStyleFunction | Ref<NormalizedStyleFunction>
+
+export const defineMapVectorApiStyleStore = (
+  path: GetFeatureCollectionPath,
   groupKey: FeatureAggregationResourceKey,
 ) =>
   defineStore(`map-text-label:${path}`, () => {
-    const styleFns = ref<Array<Ref<NormalizedStyleFunction>>>([])
+    const styleFns = ref<MaybeRefStyleFunction[]>([])
 
-    const rawStyleFns = computed(() =>
-      styleFns.value.map((styleFn) => styleFn.value),
+    const rawStyleFns = computed<NormalizedStyleFunction[]>(() =>
+      styleFns.value.map((fn) => (isRef(fn) ? fn.value : fn)),
     )
 
     const { labelOptions, showNumberMatched } = storeToRefs(
@@ -57,9 +61,20 @@ export const useMapVectorApiStyleStore = <P extends GetFeatureCollectionPath>(
       }
     })
 
+    const $reset = () => {
+      styleFns.value = []
+    }
+
     return {
       styleFns,
       textLabelStyleFn,
       overrideStyleFunction,
+      $reset,
     }
-  })()
+  })
+
+export const useMapVectorApiStyleStore = createParameterizedStore2(
+  defineMapVectorApiStyleStore,
+)
+
+export default useMapVectorApiStyleStore

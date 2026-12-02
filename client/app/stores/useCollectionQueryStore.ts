@@ -2,6 +2,7 @@ import type { DataTableComponentOptions, GetCollectionPath } from '~~/types'
 import type { FilterState, Filter } from '~~/types/filters'
 import { API_FILTERS } from '~/utils/consts/configs/filters'
 import { dataTableOptionsToQsObject } from '~/utils/requests'
+import { createParameterizedStore } from '~/utils/store'
 
 const defaultPagination = () =>
   ({
@@ -11,10 +12,8 @@ const defaultPagination = () =>
     groupBy: [],
   }) as const as DataTableComponentOptions
 
-const useCollectionQueryStore = <Path extends GetCollectionPath>(
-  path: Path,
-) => {
-  return defineStore(`collection-query:${path}`, () => {
+export const defineCollectionQueryStore = (path: GetCollectionPath) =>
+  defineStore(`collection-query:${path}`, () => {
     const pagination = ref(defaultPagination())
 
     const searchValue = computed(() => pagination.value.search ?? '')
@@ -58,6 +57,13 @@ const useCollectionQueryStore = <Path extends GetCollectionPath>(
 
     const unfilteredTotalItems = ref(0)
 
+    const $reset = () => {
+      pagination.value = defaultPagination()
+      filtersState.value = {}
+      totalItems.value = 0
+      unfilteredTotalItems.value = 0
+    }
+
     return {
       pagination,
       paginationQueryObject,
@@ -70,8 +76,12 @@ const useCollectionQueryStore = <Path extends GetCollectionPath>(
       filterQueryObject,
       filtersState,
       isFiltered,
+      $reset,
     }
-  })()
-}
+  })
+
+export const useCollectionQueryStore = createParameterizedStore(
+  defineCollectionQueryStore,
+)
 
 export default useCollectionQueryStore

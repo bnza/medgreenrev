@@ -1,4 +1,5 @@
 import type { Iri, PostCollectionPath } from '~~/types'
+import { createParameterizedStore } from '~/utils/store'
 
 /**
  * Dedicated store driving the create/duplicate dialog for a given collection path.
@@ -12,9 +13,7 @@ import type { Iri, PostCollectionPath } from '~~/types'
  * later step. This first step only introduces the state container, mirroring
  * the shape of `useResourceUpdateDialogStore` / `useResourceDeleteDialogStore`.
  */
-export const useResourceCreateDialogStore = <P extends PostCollectionPath>(
-  path: P,
-) =>
+export const defineResourceCreateDialogStore = (path: PostCollectionPath) =>
   defineStore(`resource-dialog:create:${path}`, () => {
     const createDialogState = ref<boolean | Iri>(false)
     const redirectOnSuccess = ref<boolean | undefined>(false)
@@ -34,12 +33,22 @@ export const useResourceCreateDialogStore = <P extends PostCollectionPath>(
         : createDialogState.value,
     )
 
+    const $reset = () => {
+      createDialogState.value = false
+      redirectOnSuccess.value = false
+    }
+
     return {
       createDialogState,
       isCreateDialogOpen,
       duplicateSource,
       redirectOnSuccess,
+      $reset,
     }
-  })()
+  })
+
+export const useResourceCreateDialogStore = createParameterizedStore(
+  defineResourceCreateDialogStore,
+)
 
 export default useResourceCreateDialogStore

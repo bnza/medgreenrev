@@ -1,13 +1,15 @@
 import type { ApiResourcePath, GetFeatureCollectionPath } from '~~/types'
 import type { TextLabelOptions } from '~/utils/map'
 import { isAggregatedFeatureCollectionPath } from '~/utils/guards'
+import { API_FEATURES_RESOURCE_MAP } from '~/utils/consts/resources'
+import { createParameterizedStore2 } from '~/utils/store'
 import {
   GROUP_KEY_FEATURE_PATH_MAP,
   type FeatureAggregationResourceKey,
 } from '~/stores/useMapLayerExclusiveVisibilityStore'
 
-export const useMapVectorApiStore = <P extends GetFeatureCollectionPath>(
-  path: P,
+export const defineMapVectorApiStore = (
+  path: GetFeatureCollectionPath,
   groupKey: FeatureAggregationResourceKey,
 ) =>
   defineStore(`map-vector-api:${path}`, () => {
@@ -72,17 +74,35 @@ export const useMapVectorApiStore = <P extends GetFeatureCollectionPath>(
 
     const { findApiResourcePath } = useOpenApiStore()
 
-    const resourcePath = computed(() => findApiResourcePath(path))
+    const resolvedResourcePath =
+      (path in API_FEATURES_RESOURCE_MAP
+        ? API_FEATURES_RESOURCE_MAP[
+            path as keyof typeof API_FEATURES_RESOURCE_MAP
+          ]
+        : findApiResourcePath(path)) ?? (path as unknown as ApiResourcePath)
+    const resourcePath = computed<ApiResourcePath>(() => resolvedResourcePath)
+    const resourceConfig = useResourceConfig(resolvedResourcePath)
 
-    const isResourcePath = (
-      value: Ref<ApiResourcePath | undefined>,
-    ): value is Ref<ApiResourcePath> => typeof value.value !== 'undefined'
-
-    if (!isResourcePath(resourcePath)) {
-      throw new Error(`Unknown resource key for path ${path}`)
+    const $reset = () => {
+      opacity.value = 100
+      labelOptions.value = {
+        labelProperty: 'value',
+        visible: false,
+      }
+      markerOptions.value = {
+        radius: 4,
+        fill: {
+          color: 'green',
+        },
+        stroke: {
+          color: 'white',
+          width: 1,
+        },
+      }
+      showNumberMatched.value = false
+      isSettingsDialogOpen.value = false
+      isExportDialogOpen.value = false
     }
-
-    const resourceConfig = useResourceConfig(resourcePath.value)
 
     return {
       visible,
@@ -99,5 +119,12 @@ export const useMapVectorApiStore = <P extends GetFeatureCollectionPath>(
       resourceConfig,
       resourcePath,
       parentFeaturePath,
+      $reset,
     }
-  })()
+  })
+
+export const useMapVectorApiStore = createParameterizedStore2(
+  defineMapVectorApiStore,
+)
+
+export default useMapVectorApiStore

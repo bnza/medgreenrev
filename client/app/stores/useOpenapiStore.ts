@@ -181,11 +181,19 @@ export const useOpenApiStore = defineStore('openapi', () => {
         },
       )
       status.value = 'success'
-    } catch (e: any) {
+    } catch (e: unknown) {
       status.value = 'error'
       console.error('openapi', e)
-      addError('Failed to load API spec: \n' + e.message)
+      const message = e instanceof Error ? e.message : String(e)
+      addError('Failed to load API spec: \n' + message)
     }
+  }
+
+  const $reset = () => {
+    specInternal.value = undefined
+    status.value = 'idle'
+    apiResourcePathCache.clear()
+    relatedItemPathsCache.clear()
   }
 
   return {
@@ -201,7 +209,9 @@ export const useOpenApiStore = defineStore('openapi', () => {
     specInternal,
     ready,
     status,
+    $reset,
   }
 })
 
+export const useOpenapiStore = useOpenApiStore
 export default useOpenApiStore

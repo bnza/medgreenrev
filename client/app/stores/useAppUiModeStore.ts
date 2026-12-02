@@ -1,12 +1,20 @@
-type UiMode = 'default' | 'map'
+export type UiMode = 'default' | 'map'
 
-export default defineStore('app-ui-mode', () => {
+export const useAppUiModeStore = defineStore('app-ui-mode', () => {
   const state = ref<UiMode>('default')
   const toggle = () => {
     state.value = state.value === 'default' ? 'map' : 'default'
   }
+  const setMode = (mode: UiMode) => {
+    state.value = mode
+  }
   const icon = computed(() =>
     state.value === 'default' ? 'fas fa-globe' : 'fas fa-table',
   )
-  return { icon, state, toggle }
+  const $reset = () => {
+    state.value = 'default'
+  }
+  return { icon, state, toggle, setMode, $reset }
 })
+
+export default useAppUiModeStore

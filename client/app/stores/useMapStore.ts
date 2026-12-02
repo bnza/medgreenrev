@@ -25,6 +25,14 @@ export const useMapStore = defineStore('map', () => {
     if (newRotation !== undefined) rotation.value = newRotation
   }
 
+  function $reset() {
+    center.value = [-28000, 4660000]
+    zoom.value = 6
+    rotation.value = 0
+    projection.value = 'EPSG:3857'
+    extentArray.value = null
+  }
+
   return {
     // State
     center,
@@ -37,5 +45,8 @@ export const useMapStore = defineStore('map', () => {
     // Actions
     updateBbox,
     updateView,
+    $reset,
   }
 })
+
+export default useMapStore
