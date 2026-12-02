@@ -9,4 +9,8 @@ export class DataDialogCreateComponent extends DataDialogComponent {
   constructor(page: Page) {
     super(page, 'data-dialog-create')
   }
+
+  async checkShowCreatedItem(check = true) {
+    await this.showCreatedItemCheckbox.setChecked(check)
+  }
 }

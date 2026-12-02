@@ -111,13 +111,11 @@ test.describe('Analysis assemblage join', () => {
         await collectionPom.dataDialogCreate.form
           .getByLabel('subject')
           .fill('167')
-        await page.waitForTimeout(500)
         await page.getByRole('option', { name: /167/ }).first().click()
 
         await collectionPom.dataDialogCreate.form
           .getByLabel('analysis')
           .fill('4')
-        await page.waitForTimeout(500)
         await page.getByRole('option', { name: /ths/i }).first().click()
         await page.keyboard.press('Tab')
 
@@ -132,7 +130,6 @@ test.describe('Analysis assemblage join', () => {
         await collectionPom.dataDialogCreate.form
           .getByLabel('analysis')
           .fill('')
-        await page.waitForTimeout(500)
         await collectionPom.dataDialogCreate.form.getByLabel('analysis').click()
         await page.getByRole('option', { name: /ths/i }).nth(2).click()
         await collectionPom.dataDialogCreate.submitForm()

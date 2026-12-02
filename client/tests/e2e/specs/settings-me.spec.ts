@@ -93,9 +93,6 @@ test.describe('setting/me page', () => {
       await pom.userPasswordDialog.newPassword.fill('ValidPass123!')
       await pom.userPasswordDialog.newPassword.blur()
 
-      // Wait a moment for validation to process
-      await page.waitForTimeout(500)
-
       // Check that no password validation errors are visible
       await expect(
         page.getByText('Password cannot be blank.'),
@@ -127,7 +124,6 @@ test.describe('setting/me page', () => {
       // Test 10: Matching passwords should not show mismatch error
       await pom.userPasswordDialog.repeatPassword.fill('ValidPass123!')
       await pom.userPasswordDialog.repeatPassword.blur()
-      await page.waitForTimeout(500)
       await expect(page.getByText('Passwords must match.')).not.toBeVisible()
     })
   })

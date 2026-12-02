@@ -41,7 +41,18 @@ export abstract class BasePage {
     return result
   }
 
-  async expectComboboxToContainText(locator: Locator, value: string) {
-    await expect(locator.locator('../..')).toContainText(value)
+  async expectComboboxToContainText(
+    fieldNameOrLocator: string | Locator,
+    value: string | RegExp,
+  ) {
+    const locator =
+      typeof fieldNameOrLocator === 'string'
+        ? this.page.getByRole('combobox', { name: fieldNameOrLocator })
+        : fieldNameOrLocator
+    await expect(
+      locator.locator(
+        'xpath=ancestor::*[contains(@class, "v-field") or contains(@class, "v-input")][1]',
+      ),
+    ).toContainText(value)
   }
 }

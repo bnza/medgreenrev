@@ -47,12 +47,6 @@ export class UserPasswordDialogComponent extends BaseComponent {
     await this.changeButton.click()
   }
 
-  // async expectPlainPasswordToBeCopied() {
-  //   await this.expectPlainPasswordMessage()
-  //   await this.copyButton.click()
-  //   await this.pom.expectAppMessageToHaveText(/copied/i)
-  // }
-
   async getPlainPassword() {
     await this.expectPlainPasswordMessage()
     return await this.plainPassword.textContent()

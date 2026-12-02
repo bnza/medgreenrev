@@ -29,38 +29,37 @@ test.describe('Archaeological site lifecycle', () => {
 
       // CREATE AND REDIRECT TO NEW SITE PAGE
       await collectionPom.dataCard.clickOnActionMenuButton('add new')
-      await collectionPom.dataDialogCreate.showCreatedItemCheckbox.check()
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'code' })
-        .fill('NW')
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'name' })
-        .fill('New Shining Site')
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /catalan/i })
-        .first()
-        .click()
-      await collectionPom.dataDialogCreate.form
-        .getByLabel('field director')
-        .first()
-        .fill('vi')
-      await page
-        .getByRole('option', { name: /victoria/i })
-        .first()
-        .click()
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'description' })
-        .fill('A new shining site for testing purposes')
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'chronology (lower)' })
-        .fill('1000')
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'chronology (upper)' })
-        .fill('1100')
-      await collectionPom.dataDialogCreate.form
-        .getByRole('combobox', { name: 'field director' })
-        .fill('Some One')
+      await collectionPom.dataDialogCreate.checkShowCreatedItem()
+      await collectionPom.dataDialogCreate.fillTextField('code', 'NW')
+      await collectionPom.dataDialogCreate.fillTextField(
+        'name',
+        'New Shining Site',
+      )
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /catalan/i,
+      )
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'field director',
+        /victoria/i,
+        { search: 'vi' },
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'description',
+        'A new shining site for testing purposes',
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology (lower)',
+        '1000',
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology (upper)',
+        '1100',
+      )
+      await collectionPom.dataDialogCreate.fillCombobox(
+        'field director',
+        'Some One',
+      )
       await collectionPom.dataDialogCreate.submitForm()
       await collectionPom.expectAppMessageToHaveText(
         'Resource successfully created',
@@ -69,9 +68,7 @@ test.describe('Archaeological site lifecycle', () => {
       await page.getByTestId('chronology-panel').click()
       await itemPom.expectTextFieldToHaveValue('code', 'NW')
       await itemPom.expectTextFieldToHaveValue('name', 'New Shining Site')
-      await expect(
-        page.locator('.v-input:has(label:text("region"))'),
-      ).toContainText(/catalan area/i)
+      await itemPom.expectComboboxToContainText('region', /catalan area/i)
       await itemPom.expectTextFieldToHaveValue(
         'description',
         'A new shining site for testing purposes',
@@ -87,31 +84,31 @@ test.describe('Archaeological site lifecycle', () => {
         .getItemNavigationLink('NW', NavigationLinksButton.Update)
         .click()
       await collectionPom.dataDialogUpdate.expectOldFormData()
-      await collectionPom.dataDialogUpdate.form
-        .getByRole('textbox', { name: 'name' })
-        .fill('Newer Shining Site')
-      await collectionPom.dataDialogUpdate.form
-        .getByRole('textbox', { name: 'description' })
-        .fill('A modified shining site description')
-      await collectionPom.dataDialogUpdate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /baleari/i })
-        .first()
-        .click()
-      await collectionPom.dataDialogUpdate.form
-        .getByLabel('field director')
-        .first()
-        .fill('vi')
-      await page
-        .getByRole('option', { name: /victoria/i })
-        .first()
-        .click()
-      await collectionPom.dataDialogUpdate.form
-        .getByRole('textbox', { name: 'chronology (lower)' })
-        .fill('900')
-      await collectionPom.dataDialogUpdate.form
-        .getByRole('textbox', { name: 'chronology (upper)' })
-        .fill('1200')
+      await collectionPom.dataDialogUpdate.fillTextField(
+        'name',
+        'Newer Shining Site',
+      )
+      await collectionPom.dataDialogUpdate.fillTextField(
+        'description',
+        'A modified shining site description',
+      )
+      await collectionPom.dataDialogUpdate.selectComboboxOption(
+        'region',
+        /baleari/i,
+      )
+      await collectionPom.dataDialogUpdate.selectComboboxOption(
+        'field director',
+        /victoria/i,
+        { search: 'vi' },
+      )
+      await collectionPom.dataDialogUpdate.fillTextField(
+        'chronology (lower)',
+        '900',
+      )
+      await collectionPom.dataDialogUpdate.fillTextField(
+        'chronology (upper)',
+        '1200',
+      )
 
       await collectionPom.dataDialogUpdate.submitForm()
       await collectionPom.expectAppMessageToHaveText(
@@ -137,7 +134,7 @@ test.describe('Archaeological site lifecycle', () => {
         'name',
         'Newer Shining Site',
       )
-      await collectionPom.dataDialogDelete.submitForm()
+      await collectionPom.dataDialogDelete.confirmDelete()
       await collectionPom.expectAppMessageToHaveText(
         'Resource successfully deleted',
       )
@@ -220,104 +217,103 @@ test.describe('Archaeological site lifecycle', () => {
       ).toContainText(/required/)
 
       // Unique validation - try to create with existing code
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'code' })
-        .fill('TO') // Assuming this exists in fixtures
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'name' })
-        .fill('Valid Name')
+      await collectionPom.dataDialogCreate.fillTextField('code', 'TO') // Assuming this exists in fixtures
+      await collectionPom.dataDialogCreate.fillTextField('name', 'Valid Name')
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("code"))'),
-      ).toContainText('Code must be unique')
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'code',
+        'Code must be unique',
+      )
 
       // Unique validation - try to create with existing name
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'code' })
-        .fill('NEW') // Assuming this exists in fixtures
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'name' })
-        .fill('Tozar')
+      await collectionPom.dataDialogCreate.fillTextField('code', 'NEW') // Assuming this exists in fixtures
+      await collectionPom.dataDialogCreate.fillTextField('name', 'Tozar')
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("name"))'),
-      ).toContainText('Name must be unique')
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'name',
+        'Name must be unique',
+      )
 
       // Region - required
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /baleari/i })
-        .first()
-        .click()
-      await collectionPom.dataDialogCreate.form.getByLabel('region').clear()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /baleari/i,
+      )
+      await collectionPom.dataDialogCreate.getFieldByLabel('region').clear()
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("region"))'),
-      ).toContainText(/required/)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'region',
+        /required/,
+      )
 
       // Chronology validation - invalid year format
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'code' })
-        .fill('NEW')
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'chronology (lower)' })
-        .fill('not_a_number')
+      await collectionPom.dataDialogCreate.fillTextField('code', 'NEW')
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology (lower)',
+        'not_a_number',
+      )
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("chronology (lower)"))'),
-      ).toContainText(/must be an integer/i)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'chronology (lower)',
+        /must be an integer/i,
+      )
 
       // Chronology validation - year too low
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'chronology (lower)' })
-        .fill('-50000')
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology (lower)',
+        '-50000',
+      )
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("chronology (lower)"))'),
-      ).toContainText(/must be greater than/i)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'chronology (lower)',
+        /must be greater than/i,
+      )
 
       // Chronology validation - year too high (future year)
       const futureYear = new Date().getFullYear() + 100
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'chronology (lower)' })
-        .fill(futureYear.toString())
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology (lower)',
+        futureYear.toString(),
+      )
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("chronology (lower)"))'),
-      ).toContainText(/must be less than/i)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'chronology (lower)',
+        /must be less than/i,
+      )
 
       // Chronology validation - lower > upper
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'chronology (lower)' })
-        .fill('1500')
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'chronology (upper)' })
-        .fill('1000')
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology (lower)',
+        '1500',
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology (upper)',
+        '1000',
+      )
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("chronology (lower)"))'),
-      ).toContainText(
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'chronology (lower)',
         'Lower chronology must be greater than or equal upper chronology.',
       )
 
       // Valid form submission after fixing validation errors
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'code' })
-        .fill('NEW')
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'name' })
-        .fill('Valid Test Site')
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /baleari/i })
-        .first()
-        .click()
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'chronology (lower)' })
-        .fill('1000')
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'chronology (upper)' })
-        .fill('1500')
+      await collectionPom.dataDialogCreate.fillTextField('code', 'NEW')
+      await collectionPom.dataDialogCreate.fillTextField(
+        'name',
+        'Valid Test Site',
+      )
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /baleari/i,
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology (lower)',
+        '1000',
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology (upper)',
+        '1500',
+      )
       await collectionPom.dataDialogCreate.submitForm()
       await collectionPom.expectAppMessageToHaveText(
         'Resource successfully created',

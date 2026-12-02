@@ -1,13 +1,8 @@
-import { BaseComponent } from '~~/tests/e2e/components/base.component'
-import { type Page, expect } from '@playwright/test'
+import { BaseFormComponent } from '~~/tests/e2e/components/base-form.component'
+import type { Page } from '@playwright/test'
 
-export class DataItemFormComponent extends BaseComponent {
+export class DataItemFormComponent extends BaseFormComponent {
   constructor(page: Page) {
     super(page, 'data-item-form')
-  }
-
-  async expectTextFieldToHaveValue(fieldName: string, expectedValue: string) {
-    const textField = this.container.getByRole('textbox', { name: fieldName })
-    await expect(textField).toHaveValue(expectedValue)
   }
 }

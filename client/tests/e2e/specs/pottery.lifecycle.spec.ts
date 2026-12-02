@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
 import { testMediaObjectLifecycle } from '~~/tests/e2e/utils/media-object-test-helper'
 import { PotteryCollectionPage } from '~~/tests/e2e/pages/pottery-collection.page'
@@ -25,48 +25,45 @@ test.describe('Pottery lifecycle', () => {
 
       // CREATE AND REDIRECT TO NEW POTTERY PAGE
       await collectionPom.dataCard.clickOnActionMenuButton('add new')
-      await collectionPom.dataDialogCreate.showCreatedItemCheckbox.check()
+      await collectionPom.dataDialogCreate.checkShowCreatedItem()
 
       // Fill stratigraphic unit field (using autocomplete)
-      await collectionPom.dataDialogCreate.form
-        .getByLabel('stratigraphic unit')
-        .click()
-      await page.getByRole('option', { name: /SE/ }).first().click() // Select first available stratigraphic unit
-
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'inventory' })
-        .fill('POT-2024-001')
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'stratigraphic unit',
+        /SE/,
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'inventory',
+        'POT-2024-001',
+      )
 
       // Fill shape field (using autocomplete)
-      await collectionPom.dataDialogCreate.form.getByLabel('shape').click()
-      await page.getByRole('option', { name: /base/ }).first().click()
+      await collectionPom.dataDialogCreate.selectComboboxOption('shape', /base/)
 
       // Fill functional form field (using autocomplete)
-      await collectionPom.dataDialogCreate.form
-        .getByLabel('functional form')
-        .click()
-      await page.getByRole('option', { name: /basin/ }).first().click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'functional form',
+        /basin/,
+      )
 
       // Fill cultural context field (using autocomplete)
-      await collectionPom.dataDialogCreate.form
-        .getByLabel('cultural contexts')
-        .click()
-      await page
-        .getByRole('option', { name: /visigothic/ })
-        .first()
-        .click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'cultural contexts',
+        /visigothic/,
+      )
 
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'chronology lower' })
-        .fill('-500')
-
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'chronology upper' })
-        .fill('-300')
-
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'notes' })
-        .fill('Test pottery fragment found in archaeological excavation')
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology lower',
+        '-500',
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology upper',
+        '-300',
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'notes',
+        'Test pottery fragment found in archaeological excavation',
+      )
 
       await collectionPom.dataDialogCreate.submitForm()
       await collectionPom.expectAppMessageToHaveText(
@@ -89,11 +86,10 @@ test.describe('Pottery lifecycle', () => {
         .getItemNavigationLink('POT-2024-001', NavigationLinksButton.Update)
         .click()
       await collectionPom.dataDialogUpdate.expectOldFormData()
-      await collectionPom.dataDialogUpdate.form
-        .getByRole('textbox', { name: 'notes' })
-        .fill(
-          'Updated pottery fragment with detailed analysis and cultural significance',
-        )
+      await collectionPom.dataDialogUpdate.fillTextField(
+        'notes',
+        'Updated pottery fragment with detailed analysis and cultural significance',
+      )
 
       await collectionPom.dataDialogUpdate.submitForm()
       await collectionPom.expectAppMessageToHaveText(
@@ -112,7 +108,7 @@ test.describe('Pottery lifecycle', () => {
         'inventory',
         'POT-2024-001',
       )
-      await collectionPom.dataDialogDelete.submitForm()
+      await collectionPom.dataDialogDelete.confirmDelete()
       await collectionPom.expectAppMessageToHaveText(
         'Resource successfully deleted',
       )
@@ -120,26 +116,27 @@ test.describe('Pottery lifecycle', () => {
 
       // CREATE AND NOT REDIRECT TO NEW POTTERY PAGE
       await collectionPom.dataCard.clickOnActionMenuButton('add new')
-      await collectionPom.dataDialogCreate.showCreatedItemCheckbox.uncheck()
+      await collectionPom.dataDialogCreate.checkShowCreatedItem(false)
 
       // Fill stratigraphic unit field again
-      await collectionPom.dataDialogCreate.form
-        .getByLabel('stratigraphic unit')
-        .click()
-      await page.getByRole('option', { name: /SE/ }).first().click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'stratigraphic unit',
+        /SE/,
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'inventory',
+        'POT-2024-002',
+      )
 
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'inventory' })
-        .fill('POT-2024-002')
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'functional form',
+        /basin/,
+      )
 
-      await collectionPom.dataDialogCreate.form
-        .getByLabel('functional form')
-        .click()
-      await page.getByRole('option', { name: /basin/ }).first().click()
-
-      await collectionPom.dataDialogCreate.form
-        .getByRole('textbox', { name: 'notes' })
-        .fill('Another test pottery artifact')
+      await collectionPom.dataDialogCreate.fillTextField(
+        'notes',
+        'Another test pottery artifact',
+      )
 
       await collectionPom.dataDialogCreate.submitForm()
       await collectionPom.expectAppMessageToHaveText(
@@ -160,123 +157,142 @@ test.describe('Pottery lifecycle', () => {
       await collectionPom.dataCard.clickOnActionMenuButton('add new')
 
       // Test 1: Required field validation - stratigraphic unit field
-      await collectionPom.dataDialogCreate.form
-        .getByLabel('stratigraphic unit')
-        .fill('SE')
-
-      await page.getByRole('option', { name: /SE/ }).first().click()
-      await collectionPom.dataDialogCreate.form
-        .getByLabel('stratigraphic unit')
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'stratigraphic unit',
+        /SE/,
+        { search: 'SE' },
+      )
+      await collectionPom.dataDialogCreate
+        .getFieldByLabel('stratigraphic unit')
         .click()
       await page.keyboard.press('Backspace')
 
       // Wait for validation to trigger
-      await page.waitForTimeout(500)
-
-      await expect(
-        page.locator('.v-input:has(label:text("stratigraphic unit"))'),
-      ).toContainText(/required/)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'stratigraphic unit',
+        /required/,
+      )
 
       // Fix the validation error
-      await collectionPom.dataDialogCreate.form
-        .getByLabel('stratigraphic unit')
-        .fill('SE')
-      await page.getByRole('option', { name: /SE/ }).first().click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'stratigraphic unit',
+        /SE/,
+        { search: 'SE' },
+      )
 
       // Test 2: Required field validation - inventory field
-      const inventoryField = collectionPom.dataDialogCreate.form.getByRole(
-        'textbox',
-        { name: 'inventory' },
+      await collectionPom.dataDialogCreate.fillTextField('inventory', 'TEST')
+      await collectionPom.dataDialogCreate.clearAndFillTextField(
+        'inventory',
+        '',
       )
-      await inventoryField.fill('TEST')
-      await inventoryField.clear()
 
       // Wait for validation
-      await page.waitForTimeout(500)
-
-      await expect(
-        page.locator('.v-input:has(label:text("inventory"))'),
-      ).toContainText(/required/)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'inventory',
+        /required/,
+      )
 
       // Fix the error
-      await inventoryField.fill('POT-TEST-001')
-      await expect(
-        page.locator('.v-input:has(label:text("inventory"))'),
-      ).not.toContainText(/required/)
+      await collectionPom.dataDialogCreate.fillTextField(
+        'inventory',
+        'POT-TEST-001',
+      )
+      await collectionPom.dataDialogCreate.expectNoFieldValidation(
+        'inventory',
+        /required/,
+      )
 
       // Test 3: Chronology validation - invalid number format
-      const chronologyLowerField =
-        collectionPom.dataDialogCreate.form.getByRole('textbox', {
-          name: 'chronology lower',
-        })
-      await chronologyLowerField.fill('not_a_number')
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology lower',
+        'not_a_number',
+      )
       await page.keyboard.press('Tab')
-
-      await expect(
-        page.locator('.v-input:has(label:text("chronology lower"))'),
-      ).toContainText(/must be an integer/i)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'chronology lower',
+        /must be an integer/i,
+      )
 
       // Test 4: Chronology validation - year too low
-      await chronologyLowerField.fill('-40000')
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology lower',
+        '-40000',
+      )
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("chronology lower"))'),
-      ).toContainText(/must be greater than/i)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'chronology lower',
+        /must be greater than/i,
+      )
 
       // Test 5: Chronology validation - year too high (future year)
       const futureYear = new Date().getFullYear() + 10
-      const chronologyUpperField =
-        collectionPom.dataDialogCreate.form.getByRole('textbox', {
-          name: 'chronology upper',
-        })
-      await chronologyUpperField.fill(futureYear.toString())
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology upper',
+        futureYear.toString(),
+      )
       await page.keyboard.press('Tab')
-
-      await expect(
-        page.locator('.v-input:has(label:text("chronology upper"))'),
-      ).toContainText(/must be less than/i)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'chronology upper',
+        /must be less than/i,
+      )
 
       // Test 6: Chronology range validation - lower > upper
-      await chronologyLowerField.fill('100')
-      await chronologyUpperField.fill('50')
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology lower',
+        '100',
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology upper',
+        '50',
+      )
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("chronology lower"))'),
-      ).toContainText(
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'chronology lower',
         /lower chronology must be greater than or equal upper chronology/i,
       )
 
       // Test 7: Unique inventory validation - try to create with existing inventory
-      await inventoryField.fill('10.2023') // Assuming this exists in fixtures
+      await collectionPom.dataDialogCreate.fillTextField('inventory', '10.2023') // Assuming this exists in fixtures
       await page.keyboard.press('Tab')
-      await page.waitForTimeout(1000) // Wait for async validation
-      await expect(
-        page.locator('.v-input:has(label:text("inventory"))'),
-      ).toContainText(/Duplicate/i)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'inventory',
+        /Duplicate/i,
+      )
 
       // Test 8: Unique inventory with special char validation - try to create with existing inventory
-      await inventoryField.fill('') // Clearing input
+      await collectionPom.dataDialogCreate.fillTextField('inventory', '') // Clearing input
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("inventory"))'),
-      ).toContainText(/required/i)
-      await inventoryField.fill('11/2024') // Assuming this exists in fixtures
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'inventory',
+        /required/i,
+      )
+      await collectionPom.dataDialogCreate.fillTextField('inventory', '11/2024') // Assuming this exists in fixtures
       await page.keyboard.press('Tab')
-      await page.waitForTimeout(1000) // Wait for async validation
-      await expect(
-        page.locator('.v-input:has(label:text("inventory"))'),
-      ).toContainText(/Duplicate/i)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'inventory',
+        /Duplicate/i,
+      )
 
       // Test 9: Valid form submission after fixing validation errors
-      await inventoryField.fill('POT-VALID-001')
-      await chronologyLowerField.fill('-200')
-      await chronologyUpperField.fill('-100')
+      await collectionPom.dataDialogCreate.fillTextField(
+        'inventory',
+        'POT-VALID-001',
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology lower',
+        '-200',
+      )
+      await collectionPom.dataDialogCreate.fillTextField(
+        'chronology upper',
+        '-100',
+      )
 
       // Fill functional form field (using autocomplete)
-      await collectionPom.dataDialogCreate.form
-        .getByLabel('functional form')
-        .click()
-      await page.getByRole('option', { name: /basin/ }).first().click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'functional form',
+        /basin/,
+      )
 
       await collectionPom.dataDialogCreate.submitForm()
       await collectionPom.expectAppMessageToHaveText(

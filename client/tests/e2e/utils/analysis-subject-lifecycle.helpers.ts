@@ -124,7 +124,6 @@ export async function runAbsoluteDatingLifecycle(
         ? config.datingAnalysis
         : config.datingAnalysis.source,
     )
-  await page.waitForTimeout(500)
   await page
     .getByRole('option', { name: config.datingAnalysis })
     .first()
@@ -299,7 +298,6 @@ export async function runDataValidation(config: SubjectConfig, page: Page) {
   await collectionPom.dataDialogCreate.form
     .getByLabel('subject')
     .fill(config.validation.duplicateSubjectSearch)
-  await page.waitForTimeout(500)
   await page
     .getByRole('option', { name: config.validation.duplicateSubjectOption })
     .first()
@@ -308,7 +306,6 @@ export async function runDataValidation(config: SubjectConfig, page: Page) {
   await collectionPom.dataDialogCreate.form
     .getByLabel('analysis')
     .fill(config.validation.duplicateAnalysisSearch)
-  await page.waitForTimeout(500)
   await page
     .getByRole('option', { name: config.validation.duplicateAnalysisOption })
     .first()
@@ -324,7 +321,6 @@ export async function runDataValidation(config: SubjectConfig, page: Page) {
 
   // Test 3: Valid form submission after fixing validation errors
   await collectionPom.dataDialogCreate.form.getByLabel('analysis').fill('')
-  await page.waitForTimeout(500)
   await collectionPom.dataDialogCreate.form.getByLabel('analysis').click()
   await page
     .getByRole('option', { name: config.validation.fixAnalysisOption.name })

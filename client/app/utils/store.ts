@@ -5,7 +5,6 @@ import type { Pinia, StoreDefinition } from 'pinia'
  */
 export function createParameterizedStore<
   K extends string,
-   
   S extends StoreDefinition<any, any, any, any>,
 >(defineStoreFn: (key: K) => S) {
   const cache = new Map<string, S>()
@@ -26,7 +25,6 @@ export function createParameterizedStore<
 export function createParameterizedStore2<
   K1 extends string,
   K2 extends string,
-   
   S extends StoreDefinition<any, any, any, any>,
 >(
   defineStoreFn: (key1: K1, key2: K2) => S,

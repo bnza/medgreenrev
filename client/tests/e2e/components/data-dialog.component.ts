@@ -1,8 +1,12 @@
-import { BaseComponent } from '~~/tests/e2e/components/base.component'
-import { expect, type Locator } from '@playwright/test'
+import {
+  BaseFormComponent,
+  type RoleType,
+} from '~~/tests/e2e/components/base-form.component'
+import { expect } from '@playwright/test'
 
-type RoleType = Parameters<Locator['getByRole']>[0]
-export class DataDialogComponent extends BaseComponent {
+export { type RoleType }
+
+export class DataDialogComponent extends BaseFormComponent {
   // Button locators using data-testids from the component
   public readonly closeButton = this.container.getByTestId(
     'data-dialog-form-close-button',
@@ -11,7 +15,7 @@ export class DataDialogComponent extends BaseComponent {
     'data-dialog-form-submit-button',
   )
 
-  // Form and checkbox locators
+  // Form locator
   public readonly form = this.container.getByTestId('data-dialog-form')
 
   /**

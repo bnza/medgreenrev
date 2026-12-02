@@ -132,7 +132,6 @@ test.describe('Microstratigraphic unit lifecycle', () => {
       await collectionPom.dataDialogCreate.form
         .getByLabel('stratigraphic unit')
         .fill('308')
-      await page.waitForTimeout(500)
       await page.getByRole('option', { name: /308/ }).first().click()
 
       await collectionPom.dataDialogCreate.form
