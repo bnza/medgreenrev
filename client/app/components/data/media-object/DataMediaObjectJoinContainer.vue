@@ -90,8 +90,8 @@ const deletingMediaObjectJoinItem = ref<Iri | undefined>()
       </v-col>
     </v-row>
     <v-row
-      class="align-center justify-center"
       v-else
+      class="align-center justify-center"
       no-gutters
       style="height: 200px"
     >
