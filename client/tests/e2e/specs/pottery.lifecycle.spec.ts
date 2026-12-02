@@ -1,8 +1,10 @@
 import { test } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
 import { testMediaObjectLifecycle } from '~~/tests/e2e/utils/media-object-test-helper'
-import { PotteryCollectionPage } from '~~/tests/e2e/pages/pottery-collection.page'
-import { PotteryItemPage } from '~~/tests/e2e/pages/pottery-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -14,8 +16,8 @@ test.describe('Pottery lifecycle', () => {
     test.use({ storageState: 'playwright/.auth/pot.json' })
 
     test('Basic lifecycle works as expected', async ({ page }) => {
-      const collectionPom = new PotteryCollectionPage(page)
-      const itemPom = new PotteryItemPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Pottery')
+      const itemPom = createGenericItemPage(page, 'Pottery')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -150,7 +152,7 @@ test.describe('Pottery lifecycle', () => {
     })
 
     test('Data validation', async ({ page }) => {
-      const collectionPom = new PotteryCollectionPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Pottery')
 
       await collectionPom.open()
       await collectionPom.table.expectData()
@@ -300,8 +302,8 @@ test.describe('Pottery lifecycle', () => {
       )
     })
     test('Media object', async ({ page }) => {
-      const collectionPom = new PotteryCollectionPage(page)
-      const itemPom = new PotteryItemPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Pottery')
+      const itemPom = createGenericItemPage(page, 'Pottery')
       await testMediaObjectLifecycle(page, itemPom, async () => {
         await collectionPom.open()
         await collectionPom.table.expectData()

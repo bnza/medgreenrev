@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
 import { testMediaObjectLifecycle } from '~~/tests/e2e/utils/media-object-test-helper'
-import { AnalysisCollectionPage } from '~~/tests/e2e/pages/analysis-collection.page'
-import { AnalysisItemPage } from '~~/tests/e2e/pages/analysis-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -14,8 +16,8 @@ test.describe('Analysis lifecycle', () => {
     test.use({ storageState: 'playwright/.auth/admin.json' })
 
     test('Basic site lifecycle works as expected', async ({ page }) => {
-      const collectionPom = new AnalysisCollectionPage(page)
-      const itemPom = new AnalysisItemPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Analysis')
+      const itemPom = createGenericItemPage(page, 'Analysis')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -130,7 +132,7 @@ test.describe('Analysis lifecycle', () => {
       await collectionPom.table.expectNotToHaveRowContainingText('UNIQ-ID')
     })
     test('Data validation', async ({ page }) => {
-      const collectionPom = new AnalysisCollectionPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Analysis')
       await collectionPom.open()
       await collectionPom.table.expectData()
       await collectionPom.dataCard.clickOnActionMenuButton('add new')
@@ -184,8 +186,8 @@ test.describe('Analysis lifecycle', () => {
   test.describe('Material analyst user', () => {
     test.use({ storageState: 'playwright/.auth/mat.json' })
     test('Media object', async ({ page }) => {
-      const collectionPom = new AnalysisCollectionPage(page)
-      const itemPom = new AnalysisItemPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Analysis')
+      const itemPom = createGenericItemPage(page, 'Analysis')
       await testMediaObjectLifecycle(page, itemPom, async () => {
         await collectionPom.open()
         await collectionPom.table.expectData()

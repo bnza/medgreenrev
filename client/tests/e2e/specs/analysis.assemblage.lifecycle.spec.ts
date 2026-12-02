@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
-import { AnalysisSampleMicrostratigraphicUnitCollectionPage } from '~~/tests/e2e/pages/analysis-sample-microstratigraphic-unit-collection.page'
-import { AnalysisSampleMicrostratigraphicUnitItemPage } from '~~/tests/e2e/pages/analysis-sample-microstratigraphic-unit-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -14,9 +16,14 @@ test.describe('Analysis assemblage join', () => {
       test.use({ storageState: 'playwright/.auth/mst.json' })
 
       test('Basic lifecycle works as expected', async ({ page }) => {
-        const collectionPom =
-          new AnalysisSampleMicrostratigraphicUnitCollectionPage(page)
-        const itemPom = new AnalysisSampleMicrostratigraphicUnitItemPage(page)
+        const collectionPom = createGenericCollectionPage(
+          page,
+          'AnalysisSampleMicrostratigraphicUnit',
+        )
+        const itemPom = createGenericItemPage(
+          page,
+          'AnalysisSampleMicrostratigraphicUnit',
+        )
 
         // OPEN/CLOSE CREATE DIALOG
         await collectionPom.open()
@@ -91,8 +98,10 @@ test.describe('Analysis assemblage join', () => {
         )
       })
       test('Data validation', async ({ page }) => {
-        const collectionPom =
-          new AnalysisSampleMicrostratigraphicUnitCollectionPage(page)
+        const collectionPom = createGenericCollectionPage(
+          page,
+          'AnalysisSampleMicrostratigraphicUnit',
+        )
         await collectionPom.open()
         await collectionPom.table.expectData()
         await collectionPom.dataCard.clickOnActionMenuButton('add new')

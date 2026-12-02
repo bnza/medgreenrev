@@ -1,24 +1,23 @@
-import { test, expect } from '@playwright/test'
+import { test, expect } from '~~/tests/e2e/fixtures'
 import { loadFixtures, credentials } from '~~/tests/e2e/utils/api'
-import { LoginPage } from '~~/tests/e2e/pages/login.page'
-import { HomePage } from '~~/tests/e2e/pages/home.page'
-import { SiteCollectionPage } from '~~/tests/e2e/pages/site-collection.page'
 
 test.beforeAll(async () => {
   loadFixtures()
 })
+
 test.describe('Login page', () => {
-  test('Login redirection works as expected', async ({ page }) => {
-    const homePom = new HomePage(page)
-    const pom = new LoginPage(page)
-    await homePom.open()
-    await homePom.clickAppDataNavigationDrawerItem('About')
-    await expect(homePom.page.getByTestId('app-layout')).toHaveText(
+  test('Login redirection works as expected', async ({
+    homePage,
+    loginPage,
+  }) => {
+    await homePage.open()
+    await homePage.clickAppDataNavigationDrawerItem('About')
+    await expect(homePage.page.getByTestId('app-layout')).toHaveText(
       /About page/,
     )
-    await pom.appBar.loginButton.click()
-    await pom.login()
-    await expect(homePom.page.getByTestId('app-layout')).toHaveText(
+    await loginPage.appBar.loginButton.click()
+    await loginPage.login()
+    await expect(homePage.page.getByTestId('app-layout')).toHaveText(
       /About page/,
     )
   })
@@ -27,11 +26,12 @@ test.describe('Login page', () => {
 test.describe('Auth handling', () => {
   test('Expired JWT token triggers automatic token refresh and transparent request retry', async ({
     page,
+    loginPage,
+    createCollectionPage,
   }) => {
     // Perform a fresh login so a valid refresh token exists in the database
-    const loginPom = new LoginPage(page)
-    await loginPom.open()
-    await loginPom.login(credentials.BASE)
+    await loginPage.open()
+    await loginPage.login(credentials.BASE)
 
     // Intercept the first archaeological sites API call to simulate an expired JWT token
     await page.route(
@@ -46,7 +46,7 @@ test.describe('Auth handling', () => {
       { times: 1 },
     )
 
-    const siteCollectionPom = new SiteCollectionPage(page)
+    const siteCollectionPom = createCollectionPage('Site')
 
     // Set up response listener for token refresh
     const refreshResponsePromise = page.waitForResponse(

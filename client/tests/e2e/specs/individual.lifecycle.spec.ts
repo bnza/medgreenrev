@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
-import { IndividualCollectionPage } from '~~/tests/e2e/pages/individual-collection.page'
-import { IndividualItemPage } from '~~/tests/e2e/pages/individual-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -13,8 +15,8 @@ test.describe('Individual lifecycle', () => {
     test.use({ storageState: 'playwright/.auth/admin.json' })
 
     test('Basic lifecycle works as expected', async ({ page }) => {
-      const collectionPom = new IndividualCollectionPage(page)
-      const itemPom = new IndividualItemPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Individual')
+      const itemPom = createGenericItemPage(page, 'Individual')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -116,7 +118,7 @@ test.describe('Individual lifecycle', () => {
       await collectionPom.table.expectNotToHaveRowContainingText('UNIQ-ID')
     })
     test('Data validation', async ({ page }) => {
-      const collectionPom = new IndividualCollectionPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Individual')
       await collectionPom.open()
       await collectionPom.table.expectData()
       await collectionPom.dataCard.clickOnActionMenuButton('add new')

@@ -1,7 +1,9 @@
 import { test } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
-import { SampleCollectionPage } from '~~/tests/e2e/pages/sample-collection.page'
-import { SampleItemPage } from '~~/tests/e2e/pages/sample-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -13,8 +15,8 @@ test.describe('Sample lifecycle', () => {
     test.use({ storageState: 'playwright/.auth/base.json' })
 
     test('Basic lifecycle works as expected', async ({ page }) => {
-      const collectionPom = new SampleCollectionPage(page)
-      const itemPom = new SampleItemPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Sample')
+      const itemPom = createGenericItemPage(page, 'Sample')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()

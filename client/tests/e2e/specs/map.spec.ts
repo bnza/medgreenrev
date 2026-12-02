@@ -8,7 +8,7 @@ import {
   getRenderedCanvasCount,
 } from '~~/tests/e2e/utils/map-test-helper'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
-import { SiteItemPage } from '~~/tests/e2e/pages/site-item.page'
+import { createGenericItemPage } from '~~/tests/e2e/pages'
 
 test.describe('Map mode', () => {
   test.describe('Read-only tests', () => {
@@ -76,7 +76,7 @@ test.describe('Map mode', () => {
     test('Map features interaction', async ({ page }) => {
       const homePom = new HomePage(page)
       const appMap = new AppMapComponent(page)
-      const itemPom = new SiteItemPage(page)
+      const itemPom = createGenericItemPage(page, 'Site')
       await homePom.open()
 
       // Switch to map mode

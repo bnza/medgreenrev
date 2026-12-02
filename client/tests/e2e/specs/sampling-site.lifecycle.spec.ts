@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
-import { SamplingSiteCollectionPage } from '~~/tests/e2e/pages/sampling-site-collection.page'
-import { SamplingSiteItemPage } from '~~/tests/e2e/pages/sampling-site-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -15,8 +17,8 @@ test.describe('Sampling site lifecycle', () => {
     test('Basic sampling site lifecycle works as expected', async ({
       page,
     }) => {
-      const collectionPom = new SamplingSiteCollectionPage(page)
-      const itemPom = new SamplingSiteItemPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'SamplingSite')
+      const itemPom = createGenericItemPage(page, 'SamplingSite')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -33,11 +35,10 @@ test.describe('Sampling site lifecycle', () => {
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'name' })
         .fill('New Sampling Site')
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /catalan/i })
-        .first()
-        .click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /catalan/i,
+      )
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'coordinate N' })
         .fill('40.123')
@@ -74,11 +75,10 @@ test.describe('Sampling site lifecycle', () => {
       await collectionPom.dataDialogUpdate.form
         .getByRole('textbox', { name: 'name' })
         .fill('Newer Sampling Site')
-      await collectionPom.dataDialogUpdate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /balearic/i })
-        .first()
-        .click()
+      await collectionPom.dataDialogUpdate.selectComboboxOption(
+        'region',
+        /balearic/i,
+      )
       await collectionPom.dataDialogUpdate.form
         .getByRole('textbox', { name: 'coordinate N' })
         .fill('41.123')
@@ -124,11 +124,10 @@ test.describe('Sampling site lifecycle', () => {
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'name' })
         .fill('New Sampling Site (again)')
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /balearic/i })
-        .first()
-        .click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /balearic/i,
+      )
       await collectionPom.dataDialogCreate.submitForm()
       await collectionPom.expectAppMessageToHaveText(
         'Resource successfully created',
@@ -137,7 +136,7 @@ test.describe('Sampling site lifecycle', () => {
     })
 
     test('Data validation', async ({ page }) => {
-      const collectionPom = new SamplingSiteCollectionPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'SamplingSite')
       await collectionPom.open()
       await collectionPom.table.expectData()
       await collectionPom.dataCard.clickOnActionMenuButton('add new')
@@ -194,16 +193,16 @@ test.describe('Sampling site lifecycle', () => {
       ).toContainText('Name must be unique')
 
       // Region - required
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /baleari/i })
-        .first()
-        .click()
-      await collectionPom.dataDialogCreate.form.getByLabel('region').clear()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /baleari/i,
+      )
+      await collectionPom.dataDialogCreate.getFieldByLabel('region').clear()
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("region"))'),
-      ).toContainText(/required/)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'region',
+        /required/,
+      )
 
       // Coordinate validation - invalid format
       await collectionPom.dataDialogCreate.form
@@ -251,11 +250,10 @@ test.describe('Sampling site lifecycle', () => {
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'name' })
         .fill('Valid Test Sampling Site')
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /baleari/i })
-        .first()
-        .click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /baleari/i,
+      )
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'coordinate N' })
         .fill('40')

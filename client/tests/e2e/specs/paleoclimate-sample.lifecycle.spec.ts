@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
 import { testMediaObjectLifecycle } from '~~/tests/e2e/utils/media-object-test-helper'
-import { PaleoclimateSampleCollectionPage } from '~~/tests/e2e/pages/paleoclimate-sample-collection.page'
-import { PaleoclimateSampleItemPage } from '~~/tests/e2e/pages/paleoclimate-sample-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -16,8 +18,11 @@ test.describe('Paleoclimate sample lifecycle', () => {
     test('Basic paleoclimate sample lifecycle works as expected', async ({
       page,
     }) => {
-      const collectionPom = new PaleoclimateSampleCollectionPage(page)
-      const itemPom = new PaleoclimateSampleItemPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'PaleoclimateSample',
+      )
+      const itemPom = createGenericItemPage(page, 'PaleoclimateSample')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -125,7 +130,10 @@ test.describe('Paleoclimate sample lifecycle', () => {
     })
 
     test('Data validation', async ({ page }) => {
-      const collectionPom = new PaleoclimateSampleCollectionPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'PaleoclimateSample',
+      )
       await collectionPom.open()
       await collectionPom.table.expectData()
       await collectionPom.dataCard.clickOnActionMenuButton('add new')
@@ -195,8 +203,11 @@ test.describe('Paleoclimate sample lifecycle', () => {
   test.describe('Paleoclimatologist user', () => {
     test.use({ storageState: 'playwright/.auth/cli.json' })
     test('Media object', async ({ page }) => {
-      const collectionPom = new PaleoclimateSampleCollectionPage(page)
-      const itemPom = new PaleoclimateSampleItemPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'PaleoclimateSample',
+      )
+      const itemPom = createGenericItemPage(page, 'PaleoclimateSample')
       await testMediaObjectLifecycle(page, itemPom, async () => {
         await collectionPom.open()
         await collectionPom.table.expectData()

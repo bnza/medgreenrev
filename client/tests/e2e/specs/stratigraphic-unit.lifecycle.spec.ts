@@ -1,15 +1,13 @@
 import { test, expect } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
 import { testMediaObjectLifecycle } from '~~/tests/e2e/utils/media-object-test-helper'
-import { StratigraphicUnitCollectionPage } from '~~/tests/e2e/pages/stratigraphic-unit-collection.page'
-import { StratigraphicUnitItemPage } from '~~/tests/e2e/pages/stratigraphic-unit-item.page'
+import {
+  GenericCollectionPage,
+  EntityPageConfigs,
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
-import { SiteCollectionPage } from '~~/tests/e2e/pages/site-collection.page'
-import { SiteItemPage } from '~~/tests/e2e/pages/site-item.page'
-import { SampleCollectionPage } from '~~/tests/e2e/pages/sample-collection.page'
-import { SampleItemPage } from '~~/tests/e2e/pages/sample-item.page'
-import { ContextCollectionPage } from '~~/tests/e2e/pages/context-collection.page'
-import { ContextItemPage } from '~~/tests/e2e/pages/context-item.page'
 
 test.beforeEach(async () => {
   loadFixtures()
@@ -20,8 +18,11 @@ test.describe('Stratigraphic Unit lifecycle', () => {
     test.use({ storageState: 'playwright/.auth/admin.json' })
 
     test('Basic lifecycle works as expected', async ({ page }) => {
-      const collectionPom = new StratigraphicUnitCollectionPage(page)
-      const itemPom = new StratigraphicUnitItemPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'StratigraphicUnit',
+      )
+      const itemPom = createGenericItemPage(page, 'StratigraphicUnit')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -131,8 +132,11 @@ test.describe('Stratigraphic Unit lifecycle', () => {
     })
 
     test('Item page actions', async ({ page }) => {
-      const collectionPom = new StratigraphicUnitCollectionPage(page)
-      const itemPom = new StratigraphicUnitItemPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'StratigraphicUnit',
+      )
+      const itemPom = createGenericItemPage(page, 'StratigraphicUnit')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -190,13 +194,12 @@ test.describe('Stratigraphic Unit lifecycle', () => {
 
     test.describe('Sub tables', () => {
       test('Site', async ({ page }) => {
-        const parentCollectionPom = new SiteCollectionPage(page)
-        const parentItemPom = new SiteItemPage(page)
-        const collectionPom = new StratigraphicUnitCollectionPage(
-          page,
-          undefined,
-          'child-data-card',
-        )
+        const parentCollectionPom = createGenericCollectionPage(page, 'Site')
+        const parentItemPom = createGenericItemPage(page, 'Site')
+        const collectionPom = new GenericCollectionPage(page, {
+          ...EntityPageConfigs.StratigraphicUnit.collection,
+          containerOrTestId: 'child-data-card',
+        })
         await parentCollectionPom.open()
         await parentCollectionPom.table
           .getItemNavigationLink('TO', NavigationLinksButton.Read)
@@ -234,13 +237,12 @@ test.describe('Stratigraphic Unit lifecycle', () => {
 
     test.describe('Associations', () => {
       test('Samples', async ({ page }) => {
-        const parentCollectionPom = new SampleCollectionPage(page)
-        const parentItemPom = new SampleItemPage(page)
-        const collectionPom = new StratigraphicUnitCollectionPage(
-          page,
-          undefined,
-          'child-data-card',
-        )
+        const parentCollectionPom = createGenericCollectionPage(page, 'Sample')
+        const parentItemPom = createGenericItemPage(page, 'Sample')
+        const collectionPom = new GenericCollectionPage(page, {
+          ...EntityPageConfigs.StratigraphicUnit.collection,
+          containerOrTestId: 'child-data-card',
+        })
         await parentCollectionPom.open()
         await parentCollectionPom.awaitSearchResults('TO.CO')
         await parentCollectionPom.table
@@ -267,13 +269,12 @@ test.describe('Stratigraphic Unit lifecycle', () => {
         expect(await collectionPom.table.getCurrentPageRange('total')).toBe(2)
       })
       test('Context', async ({ page }) => {
-        const parentCollectionPom = new ContextCollectionPage(page)
-        const parentItemPom = new ContextItemPage(page)
-        const collectionPom = new StratigraphicUnitCollectionPage(
-          page,
-          undefined,
-          'child-data-card',
-        )
+        const parentCollectionPom = createGenericCollectionPage(page, 'Context')
+        const parentItemPom = createGenericItemPage(page, 'Context')
+        const collectionPom = new GenericCollectionPage(page, {
+          ...EntityPageConfigs.StratigraphicUnit.collection,
+          containerOrTestId: 'child-data-card',
+        })
         await parentCollectionPom.open()
         await parentCollectionPom.awaitSearchResults('floor')
         await parentCollectionPom.table
@@ -302,7 +303,10 @@ test.describe('Stratigraphic Unit lifecycle', () => {
     })
 
     test('Data validation', async ({ page }) => {
-      const collectionPom = new StratigraphicUnitCollectionPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'StratigraphicUnit',
+      )
 
       await collectionPom.open()
       await collectionPom.table.expectData()
@@ -395,8 +399,11 @@ test.describe('Stratigraphic Unit lifecycle', () => {
   test.describe('Base user', () => {
     test.use({ storageState: 'playwright/.auth/base.json' })
     test('Relationships', async ({ page }) => {
-      const collectionPom = new StratigraphicUnitCollectionPage(page)
-      const itemPom = new StratigraphicUnitItemPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'StratigraphicUnit',
+      )
+      const itemPom = createGenericItemPage(page, 'StratigraphicUnit')
       await collectionPom.open()
       await collectionPom.table.expectData()
       await collectionPom.awaitSearchResults('408')
@@ -465,8 +472,11 @@ test.describe('Stratigraphic Unit lifecycle', () => {
       ).not.toContainText(/25\.406/)
     })
     test('Media object', async ({ page }) => {
-      const collectionPom = new StratigraphicUnitCollectionPage(page)
-      const itemPom = new StratigraphicUnitItemPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'StratigraphicUnit',
+      )
+      const itemPom = createGenericItemPage(page, 'StratigraphicUnit')
       await testMediaObjectLifecycle(page, itemPom, async () => {
         await collectionPom.open()
         await collectionPom.table.expectData()

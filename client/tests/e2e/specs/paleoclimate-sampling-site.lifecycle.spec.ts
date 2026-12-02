@@ -1,8 +1,10 @@
 import { test, expect } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
 import { testMediaObjectLifecycle } from '~~/tests/e2e/utils/media-object-test-helper'
-import { PaleoclimateSamplingSiteCollectionPage } from '~~/tests/e2e/pages/paleoclimate-sampling-site-collection.page'
-import { PaleoclimateSamplingSiteItemPage } from '~~/tests/e2e/pages/paleoclimate-sampling-site-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 import { AuthTestHelper } from '~~/tests/e2e/utils/auth-test-helper'
 import { LoginPage } from '~~/tests/e2e/pages/login.page'
@@ -18,8 +20,11 @@ test.describe('Paleoclimate sampling site lifecycle', () => {
     test('Basic paleoclimate sampling site lifecycle works as expected', async ({
       page,
     }) => {
-      const collectionPom = new PaleoclimateSamplingSiteCollectionPage(page)
-      const itemPom = new PaleoclimateSamplingSiteItemPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'PaleoclimateSamplingSite',
+      )
+      const itemPom = createGenericItemPage(page, 'PaleoclimateSamplingSite')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -36,11 +41,10 @@ test.describe('Paleoclimate sampling site lifecycle', () => {
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'name' })
         .fill('New Paleoclimate Sampling Site')
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /catalan/i })
-        .first()
-        .click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /catalan/i,
+      )
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'coordinate N' })
         .fill('40.123')
@@ -79,11 +83,10 @@ test.describe('Paleoclimate sampling site lifecycle', () => {
       await collectionPom.dataDialogUpdate.form
         .getByRole('textbox', { name: 'name' })
         .fill('Newer Paleoclimate Sampling Site')
-      await collectionPom.dataDialogUpdate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /balearic/i })
-        .first()
-        .click()
+      await collectionPom.dataDialogUpdate.selectComboboxOption(
+        'region',
+        /balearic/i,
+      )
       await collectionPom.dataDialogUpdate.form
         .getByRole('textbox', { name: 'coordinate N' })
         .fill('41.123')
@@ -132,11 +135,10 @@ test.describe('Paleoclimate sampling site lifecycle', () => {
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'name' })
         .fill('New Paleoclimate Sampling Site (again)')
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /balearic/i })
-        .first()
-        .click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /balearic/i,
+      )
       await collectionPom.dataDialogCreate.submitForm()
       await collectionPom.expectAppMessageToHaveText(
         'Resource successfully created',
@@ -145,7 +147,10 @@ test.describe('Paleoclimate sampling site lifecycle', () => {
     })
 
     test('Data validation', async ({ page }) => {
-      const collectionPom = new PaleoclimateSamplingSiteCollectionPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'PaleoclimateSamplingSite',
+      )
       await collectionPom.open()
       await collectionPom.table.expectData()
       await collectionPom.dataCard.clickOnActionMenuButton('add new')
@@ -203,16 +208,16 @@ test.describe('Paleoclimate sampling site lifecycle', () => {
       ).toContainText('Name must be unique')
 
       // Region - required
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /baleari/i })
-        .first()
-        .click()
-      await collectionPom.dataDialogCreate.form.getByLabel('region').clear()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /baleari/i,
+      )
+      await collectionPom.dataDialogCreate.getFieldByLabel('region').clear()
       await page.keyboard.press('Tab')
-      await expect(
-        page.locator('.v-input:has(label:text("region"))'),
-      ).toContainText(/required/)
+      await collectionPom.dataDialogCreate.expectFieldValidation(
+        'region',
+        /required/,
+      )
 
       // Coordinate validation - invalid format
       await collectionPom.dataDialogCreate.form
@@ -260,11 +265,10 @@ test.describe('Paleoclimate sampling site lifecycle', () => {
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'name' })
         .fill('Valid Test Paleoclimate Sampling Site')
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /baleari/i })
-        .first()
-        .click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /baleari/i,
+      )
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'coordinate N' })
         .fill('40')
@@ -279,8 +283,11 @@ test.describe('Paleoclimate sampling site lifecycle', () => {
   })
   test.describe('Paleoclimatologist (editor) user', () => {
     test('Media object', async ({ page, browser }) => {
-      const collectionPom = new PaleoclimateSamplingSiteCollectionPage(page)
-      const itemPom = new PaleoclimateSamplingSiteItemPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'PaleoclimateSamplingSite',
+      )
+      const itemPom = createGenericItemPage(page, 'PaleoclimateSamplingSite')
       const authTestHelper = new AuthTestHelper(browser)
       const credentials = await authTestHelper.createUser('editor', [
         'paleoclimatologist',

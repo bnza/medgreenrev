@@ -1,8 +1,10 @@
 import { test } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
 import { testMediaObjectLifecycle } from '~~/tests/e2e/utils/media-object-test-helper'
-import { SamplingStratigraphicUnitCollectionPage } from '~~/tests/e2e/pages/sampling-stratigraphic-unit-collection.page'
-import { SamplingStratigraphicUnitItemPage } from '~~/tests/e2e/pages/sampling-stratigraphic-unit-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -13,8 +15,11 @@ test.describe('Sampling site lifecycle', () => {
   test.describe('Geoarchaeologist user', () => {
     test.use({ storageState: 'playwright/.auth/geo.json' })
     test('Media object', async ({ page }) => {
-      const collectionPom = new SamplingStratigraphicUnitCollectionPage(page)
-      const itemPom = new SamplingStratigraphicUnitItemPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'SamplingStratigraphicUnit',
+      )
+      const itemPom = createGenericItemPage(page, 'SamplingStratigraphicUnit')
       await testMediaObjectLifecycle(page, itemPom, async () => {
         await collectionPom.open()
         await collectionPom.table.expectData()

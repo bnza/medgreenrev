@@ -2,22 +2,18 @@ import { test, expect, type Page } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
 import { testMediaObjectLifecycle } from '~~/tests/e2e/utils/media-object-test-helper'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
-import { HistoryAnimalCollectionPage } from '~~/tests/e2e/pages/history-animal-collection.page'
-import { HistoryAnimalItemPage } from '~~/tests/e2e/pages/history-animal-item.page'
-import { HistoryPlantCollectionPage } from '~~/tests/e2e/pages/history-plant-collection.page'
-import { HistoryPlantItemPage } from '~~/tests/e2e/pages/history-plant-item.page'
+import {
+  type GenericCollectionPage,
+  type GenericItemPage,
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { AuthTestHelper } from '~~/tests/e2e/utils/auth-test-helper'
-import { HistoryLocationCollectionPage } from '~~/tests/e2e/pages/history-location-collection.page'
-import { HistoryLocationItemPage } from '~~/tests/e2e/pages/history-location-item.page'
-import { HistoryWrittenSourceCollectionPage } from '~~/tests/e2e/pages/history-written-source-collection.page'
-import { HistoryWrittenSourceItemPage } from '~~/tests/e2e/pages/history-written-source-item.page'
-import { HistoryWrittenSourceCitedWorkCollectionPage } from '~~/tests/e2e/pages/history-written-source-cited-work-collection.page'
-import { HistoryWrittenSourceCitedWorkItemPage } from '~~/tests/e2e/pages/history-written-source-cited-work-item.page'
 
 async function fillAndSubmitAnimalForm(
   page: Page,
-  collectionPom: HistoryAnimalCollectionPage,
-  itemPom?: HistoryAnimalItemPage,
+  collectionPom: GenericCollectionPage,
+  itemPom?: GenericItemPage,
   {
     language = 'arabic',
     animal = 'perro',
@@ -75,7 +71,7 @@ async function fillAndSubmitAnimalForm(
 }
 
 async function expectHistoryAnimalFormValues(
-  itemPom: HistoryAnimalItemPage,
+  itemPom: GenericItemPage,
   {
     language = 'arabic',
     animal = 'perro',
@@ -111,7 +107,7 @@ async function expectHistoryAnimalFormValues(
 
 async function fillAndSubmitPlantForm(
   page: Page,
-  collectionPom: HistoryPlantCollectionPage,
+  collectionPom: GenericCollectionPage,
   {
     language = 'latin',
     plant = 'ajo',
@@ -167,7 +163,7 @@ async function fillAndSubmitPlantForm(
 }
 
 async function expectHistoryPlantFormValues(
-  itemPom: HistoryPlantItemPage,
+  itemPom: GenericItemPage,
   {
     language = 'latin',
     plant = 'ajo',
@@ -211,8 +207,8 @@ test.describe('History item lifecycle', () => {
       test.use({ storageState: 'playwright/.auth/his.json' })
 
       test('Basic lifecycle works as expected', async ({ page }) => {
-        const collectionPom = new HistoryAnimalCollectionPage(page)
-        const itemPom = new HistoryAnimalItemPage(page)
+        const collectionPom = createGenericCollectionPage(page, 'HistoryAnimal')
+        const itemPom = createGenericItemPage(page, 'HistoryAnimal')
 
         // OPEN/CLOSE CREATE DIALOG
         await collectionPom.open()
@@ -281,7 +277,10 @@ test.describe('History item lifecycle', () => {
       })
       test.describe('Item duplication', () => {
         test('From collection', async ({ page }) => {
-          const collectionPom = new HistoryAnimalCollectionPage(page)
+          const collectionPom = createGenericCollectionPage(
+            page,
+            'HistoryAnimal',
+          )
           await collectionPom.open()
           await collectionPom.table.expectData()
 
@@ -344,8 +343,11 @@ test.describe('History item lifecycle', () => {
           )
         })
         test('From item', async ({ page }) => {
-          const collectionPom = new HistoryAnimalCollectionPage(page)
-          const itemPom = new HistoryAnimalItemPage(page)
+          const collectionPom = createGenericCollectionPage(
+            page,
+            'HistoryAnimal',
+          )
+          const itemPom = createGenericItemPage(page, 'HistoryAnimal')
           await collectionPom.open()
           await collectionPom.table.expectData()
 
@@ -413,7 +415,7 @@ test.describe('History item lifecycle', () => {
         })
       })
       test('Data validation', async ({ page }) => {
-        const collectionPom = new HistoryAnimalCollectionPage(page)
+        const collectionPom = createGenericCollectionPage(page, 'HistoryAnimal')
         await collectionPom.open()
         await collectionPom.table.expectData()
         await collectionPom.dataCard.clickOnActionMenuButton('add new')
@@ -471,8 +473,8 @@ test.describe('History item lifecycle', () => {
       test.use({ storageState: 'playwright/.auth/his.json' })
 
       test('Basic lifecycle works as expected', async ({ page }) => {
-        const collectionPom = new HistoryPlantCollectionPage(page)
-        const itemPom = new HistoryPlantItemPage(page)
+        const collectionPom = createGenericCollectionPage(page, 'HistoryPlant')
+        const itemPom = createGenericItemPage(page, 'HistoryPlant')
 
         // OPEN/CLOSE CREATE DIALOG
         await collectionPom.open()
@@ -540,7 +542,10 @@ test.describe('History item lifecycle', () => {
       })
       test.describe('Item duplication', () => {
         test('From collection', async ({ page }) => {
-          const collectionPom = new HistoryPlantCollectionPage(page)
+          const collectionPom = createGenericCollectionPage(
+            page,
+            'HistoryPlant',
+          )
           await collectionPom.open()
           await collectionPom.table.expectData()
 
@@ -603,8 +608,11 @@ test.describe('History item lifecycle', () => {
           )
         })
         test('From item', async ({ page }) => {
-          const collectionPom = new HistoryPlantCollectionPage(page)
-          const itemPom = new HistoryPlantItemPage(page)
+          const collectionPom = createGenericCollectionPage(
+            page,
+            'HistoryPlant',
+          )
+          const itemPom = createGenericItemPage(page, 'HistoryPlant')
           await collectionPom.open()
           await collectionPom.table.expectData()
 
@@ -672,7 +680,7 @@ test.describe('History item lifecycle', () => {
         })
       })
       test('Data validation', async ({ page }) => {
-        const collectionPom = new HistoryPlantCollectionPage(page)
+        const collectionPom = createGenericCollectionPage(page, 'HistoryPlant')
         await collectionPom.open()
         await collectionPom.table.expectData()
         await collectionPom.dataCard.clickOnActionMenuButton('add new')
@@ -727,7 +735,10 @@ test.describe('History item lifecycle', () => {
   test.describe('Locations', () => {
     test.describe('Editor/historian user', () => {
       test('Basic lifecycle works as expected', async ({ page, browser }) => {
-        const collectionPom = new HistoryLocationCollectionPage(page)
+        const collectionPom = createGenericCollectionPage(
+          page,
+          'HistoryLocation',
+        )
         const authTestHelper = new AuthTestHelper(browser)
         await authTestHelper.createUserAndLogin(page, 'editor', ['historian'])
 
@@ -753,8 +764,10 @@ test.describe('History item lifecycle', () => {
         await collectionPom.dataDialogCreate.form
           .getByRole('textbox', { name: 'value' })
           .fill('New location')
-        await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-        await page.getByRole('option', { name: /catalan/i }).click()
+        await collectionPom.dataDialogCreate.selectComboboxOption(
+          'region',
+          /catalan/i,
+        )
         await collectionPom.dataDialogCreate.form
           .getByRole('textbox', { name: 'coordinate E' })
           .fill('37.5')
@@ -791,7 +804,10 @@ test.describe('History item lifecycle', () => {
       test('Data validation', async ({ page, browser }) => {
         const authTestHelper = new AuthTestHelper(browser)
         await authTestHelper.createUserAndLogin(page, 'editor', ['historian'])
-        const collectionPom = new HistoryLocationCollectionPage(page)
+        const collectionPom = createGenericCollectionPage(
+          page,
+          'HistoryLocation',
+        )
         await collectionPom.open()
         await collectionPom.table.expectData()
         await collectionPom.dataCard.clickOnActionMenuButton('add new')
@@ -884,8 +900,11 @@ test.describe('History item lifecycle', () => {
       test.use({ storageState: 'playwright/.auth/his.json' })
       test.describe('Location sub-resources', () => {
         test('Animals', async ({ page }) => {
-          const collectionPom = new HistoryLocationCollectionPage(page)
-          const itemPom = new HistoryLocationItemPage(page)
+          const collectionPom = createGenericCollectionPage(
+            page,
+            'HistoryLocation',
+          )
+          const itemPom = createGenericItemPage(page, 'HistoryLocation')
           await collectionPom.open()
           await collectionPom.table.expectData()
           await collectionPom.table
@@ -904,12 +923,15 @@ test.describe('History item lifecycle', () => {
           await page.getByText('add new').click()
           await fillAndSubmitAnimalForm(
             page,
-            new HistoryAnimalCollectionPage(page),
+            createGenericCollectionPage(page, 'HistoryAnimal'),
           )
         })
         test('Plants', async ({ page }) => {
-          const collectionPom = new HistoryLocationCollectionPage(page)
-          const itemPom = new HistoryLocationItemPage(page)
+          const collectionPom = createGenericCollectionPage(
+            page,
+            'HistoryLocation',
+          )
+          const itemPom = createGenericItemPage(page, 'HistoryLocation')
           await collectionPom.open()
           await collectionPom.table.expectData()
           await collectionPom.table
@@ -928,13 +950,16 @@ test.describe('History item lifecycle', () => {
           await page.getByText('add new').click()
           await fillAndSubmitPlantForm(
             page,
-            new HistoryPlantCollectionPage(page),
+            createGenericCollectionPage(page, 'HistoryPlant'),
           )
         })
       })
       test('Media object', async ({ page }) => {
-        const collectionPom = new HistoryLocationCollectionPage(page)
-        const itemPom = new HistoryLocationItemPage(page)
+        const collectionPom = createGenericCollectionPage(
+          page,
+          'HistoryLocation',
+        )
+        const itemPom = createGenericItemPage(page, 'HistoryLocation')
         await testMediaObjectLifecycle(page, itemPom, async () => {
           await collectionPom.open()
           await collectionPom.table.expectData()
@@ -952,8 +977,11 @@ test.describe('History item lifecycle', () => {
       test.use({ storageState: 'playwright/.auth/his.json' })
 
       test('Basic lifecycle works as expected', async ({ page }) => {
-        const collectionPom = new HistoryWrittenSourceCollectionPage(page)
-        const itemPom = new HistoryWrittenSourceItemPage(page)
+        const collectionPom = createGenericCollectionPage(
+          page,
+          'HistoryWrittenSource',
+        )
+        const itemPom = createGenericItemPage(page, 'HistoryWrittenSource')
 
         // OPEN/CLOSE CREATE DIALOG
         await collectionPom.open()
@@ -1076,7 +1104,10 @@ test.describe('History item lifecycle', () => {
       })
 
       test('Data validation', async ({ page }) => {
-        const collectionPom = new HistoryWrittenSourceCollectionPage(page)
+        const collectionPom = createGenericCollectionPage(
+          page,
+          'HistoryWrittenSource',
+        )
         await collectionPom.open()
         await collectionPom.table.expectData()
         await collectionPom.dataCard.clickOnActionMenuButton('add new')
@@ -1128,8 +1159,11 @@ test.describe('History item lifecycle', () => {
         )
       })
       test('Written sources regions work as expected', async ({ page }) => {
-        const collectionPom = new HistoryWrittenSourceCollectionPage(page)
-        const itemPom = new HistoryWrittenSourceItemPage(page)
+        const collectionPom = createGenericCollectionPage(
+          page,
+          'HistoryWrittenSource',
+        )
+        const itemPom = createGenericItemPage(page, 'HistoryWrittenSource')
         await collectionPom.open()
         await collectionPom.table.expectData()
 
@@ -1226,10 +1260,14 @@ test.describe('History item lifecycle', () => {
       test.use({ storageState: 'playwright/.auth/his.json' })
 
       test('Basic lifecycle works as expected', async ({ page }) => {
-        const collectionPom = new HistoryWrittenSourceCitedWorkCollectionPage(
+        const collectionPom = createGenericCollectionPage(
           page,
+          'HistoryWrittenSourceCitedWork',
         )
-        const itemPom = new HistoryWrittenSourceCitedWorkItemPage(page)
+        const itemPom = createGenericItemPage(
+          page,
+          'HistoryWrittenSourceCitedWork',
+        )
 
         // OPEN/CLOSE CREATE DIALOG
         await collectionPom.open()
@@ -1310,8 +1348,9 @@ test.describe('History item lifecycle', () => {
       })
 
       test('Data validation', async ({ page }) => {
-        const collectionPom = new HistoryWrittenSourceCitedWorkCollectionPage(
+        const collectionPom = createGenericCollectionPage(
           page,
+          'HistoryWrittenSourceCitedWork',
         )
         await collectionPom.open()
         await collectionPom.table.expectData()

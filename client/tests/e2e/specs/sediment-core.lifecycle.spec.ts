@@ -1,8 +1,10 @@
 import { test } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
 import { testMediaObjectLifecycle } from '~~/tests/e2e/utils/media-object-test-helper'
-import { SedimentCoreCollectionPage } from '~~/tests/e2e/pages/sediment-core-collection.page'
-import { SedimentCoreItemPage } from '~~/tests/e2e/pages/sediment-core-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -13,8 +15,8 @@ test.describe('Sediment core lifecycle', () => {
   test.describe('Geoarchaeologist user', () => {
     test.use({ storageState: 'playwright/.auth/geo.json' })
     test('Media object', async ({ page }) => {
-      const collectionPom = new SedimentCoreCollectionPage(page)
-      const itemPom = new SedimentCoreItemPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'SedimentCore')
+      const itemPom = createGenericItemPage(page, 'SedimentCore')
       await testMediaObjectLifecycle(page, itemPom, async () => {
         await collectionPom.open()
         await collectionPom.table.expectData()

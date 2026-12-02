@@ -1,21 +1,9 @@
 import { test } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
-import { AnalysisBotanyCharcoalCollectionPage } from '~~/tests/e2e/pages/analysis-botany-charcoal-collection.page'
-import { AnalysisBotanyCharcoalItemPage } from '~~/tests/e2e/pages/analysis-botany-charcoal-item.page'
-import { AnalysisBotanySeedCollectionPage } from '~~/tests/e2e/pages/analysis-botany-seed-collection.page'
-import { AnalysisBotanySeedItemPage } from '~~/tests/e2e/pages/analysis-botany-seed-item.page'
-import { AnalysisIndividualCollectionPage } from '~~/tests/e2e/pages/analysis-individual-collection.page'
-import { AnalysisIndividualItemPage } from '~~/tests/e2e/pages/analysis-individual-item.page'
-import { AnalysisPotteryCollectionPage } from '~~/tests/e2e/pages/analysis-pottery-collection.page'
-import { AnalysisPotteryItemPage } from '~~/tests/e2e/pages/analysis-pottery-item.page'
-import { AnalysisSampleCollectionPage } from '~~/tests/e2e/pages/analysis-sample-collection.page'
-import { AnalysisSampleItemPage } from '~~/tests/e2e/pages/analysis-sample-item.page'
-import { AnalysisSedimentCoreDepthCollectionPage } from '~~/tests/e2e/pages/analysis-sediment-core-depth-collection.page'
-import { AnalysisSedimentCoreDepthItemPage } from '~~/tests/e2e/pages/analysis-sediment-core-depth-item.page'
-import { AnalysisZooBoneCollectionPage } from '~~/tests/e2e/pages/analysis-zoo-bone-collection.page'
-import { AnalysisZooBoneItemPage } from '~~/tests/e2e/pages/analysis-zoo-bone-item.page'
-import { AnalysisZooToothCollectionPage } from '~~/tests/e2e/pages/analysis-zoo-tooth-collection.page'
-import { AnalysisZooToothItemPage } from '~~/tests/e2e/pages/analysis-zoo-tooth-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import {
   runBasicLifecycle,
   runAbsoluteDatingLifecycle,
@@ -24,8 +12,10 @@ import {
 } from '~~/tests/e2e/utils/analysis-subject-lifecycle.helpers'
 
 const botanyCharcoalConfig: SubjectConfig = {
-  createCollectionPom: (page) => new AnalysisBotanyCharcoalCollectionPage(page),
-  createItemPom: (page) => new AnalysisBotanyCharcoalItemPage(page),
+  createCollectionPom: (page) =>
+    createGenericCollectionPage(page, 'AnalysisBotanyCharcoal'),
+  createItemPom: (page) =>
+    createGenericItemPage(page, 'AnalysisBotanyCharcoal'),
   subjectOption: /TO/,
   analysisOption: /C14/,
   nonDatingAnalysis: /AD/,
@@ -34,8 +24,9 @@ const botanyCharcoalConfig: SubjectConfig = {
 }
 
 const botanySeedConfig: SubjectConfig = {
-  createCollectionPom: (page) => new AnalysisBotanySeedCollectionPage(page),
-  createItemPom: (page) => new AnalysisBotanySeedItemPage(page),
+  createCollectionPom: (page) =>
+    createGenericCollectionPage(page, 'AnalysisBotanySeed'),
+  createItemPom: (page) => createGenericItemPage(page, 'AnalysisBotanySeed'),
   subjectOption: /TO/,
   analysisOption: /C14/,
   nonDatingAnalysis: /AD/,
@@ -44,8 +35,9 @@ const botanySeedConfig: SubjectConfig = {
 }
 
 const individualConfig: SubjectConfig = {
-  createCollectionPom: (page) => new AnalysisIndividualCollectionPage(page),
-  createItemPom: (page) => new AnalysisIndividualItemPage(page),
+  createCollectionPom: (page) =>
+    createGenericCollectionPage(page, 'AnalysisIndividual'),
+  createItemPom: (page) => createGenericItemPage(page, 'AnalysisIndividual'),
   subjectOption: /TO/,
   analysisOption: /SEM/,
   nonDatingAnalysis: /SEM/,
@@ -54,8 +46,9 @@ const individualConfig: SubjectConfig = {
 }
 
 const potteryConfig: SubjectConfig = {
-  createCollectionPom: (page) => new AnalysisPotteryCollectionPage(page),
-  createItemPom: (page) => new AnalysisPotteryItemPage(page),
+  createCollectionPom: (page) =>
+    createGenericCollectionPage(page, 'AnalysisPottery'),
+  createItemPom: (page) => createGenericItemPage(page, 'AnalysisPottery'),
   subjectOption: /SE/,
   analysisOption: /SEM/,
   nonDatingAnalysis: /ORA/,
@@ -71,8 +64,9 @@ const potteryConfig: SubjectConfig = {
 }
 
 const sampleConfig: SubjectConfig = {
-  createCollectionPom: (page) => new AnalysisSampleCollectionPage(page),
-  createItemPom: (page) => new AnalysisSampleItemPage(page),
+  createCollectionPom: (page) =>
+    createGenericCollectionPage(page, 'AnalysisSample'),
+  createItemPom: (page) => createGenericItemPage(page, 'AnalysisSample'),
   subjectOption: /TO/,
   analysisOption: /OSL/,
   nonDatingAnalysis: /XRF/,
@@ -82,8 +76,9 @@ const sampleConfig: SubjectConfig = {
 
 const sedimentCoreDepthConfig: SubjectConfig = {
   createCollectionPom: (page) =>
-    new AnalysisSedimentCoreDepthCollectionPage(page),
-  createItemPom: (page) => new AnalysisSedimentCoreDepthItemPage(page),
+    createGenericCollectionPage(page, 'AnalysisSedimentCoreDepth'),
+  createItemPom: (page) =>
+    createGenericItemPage(page, 'AnalysisSedimentCoreDepth'),
   subjectOption: /SC3/,
   analysisOption: /OSL/,
   nonDatingAnalysis: /XRF/,
@@ -92,8 +87,9 @@ const sedimentCoreDepthConfig: SubjectConfig = {
 }
 
 const zooBoneConfig: SubjectConfig = {
-  createCollectionPom: (page) => new AnalysisZooBoneCollectionPage(page),
-  createItemPom: (page) => new AnalysisZooBoneItemPage(page),
+  createCollectionPom: (page) =>
+    createGenericCollectionPage(page, 'AnalysisZooBone'),
+  createItemPom: (page) => createGenericItemPage(page, 'AnalysisZooBone'),
   subjectOption: /CA/,
   analysisOption: /ADN/,
   nonDatingAnalysis: /ADN/,
@@ -102,8 +98,9 @@ const zooBoneConfig: SubjectConfig = {
 }
 
 const zooToothConfig: SubjectConfig = {
-  createCollectionPom: (page) => new AnalysisZooToothCollectionPage(page),
-  createItemPom: (page) => new AnalysisZooToothItemPage(page),
+  createCollectionPom: (page) =>
+    createGenericCollectionPage(page, 'AnalysisZooTooth'),
+  createItemPom: (page) => createGenericItemPage(page, 'AnalysisZooTooth'),
   subjectOption: /CA/,
   analysisOption: /ADN/,
   nonDatingAnalysis: /ADN/,

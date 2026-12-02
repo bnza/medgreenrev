@@ -1,7 +1,9 @@
 import { test } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
-import { ContextCollectionPage } from '~~/tests/e2e/pages/context-collection.page'
-import { ContextItemPage } from '~~/tests/e2e/pages/context-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -13,8 +15,8 @@ test.describe('Context lifecycle', () => {
     test.use({ storageState: 'playwright/.auth/base.json' })
 
     test('Basic lifecycle works as expected', async ({ page }) => {
-      const collectionPom = new ContextCollectionPage(page)
-      const itemPom = new ContextItemPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Context')
+      const itemPom = createGenericItemPage(page, 'Context')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()

@@ -1,11 +1,14 @@
 import { test, expect } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
-import { SiteCollectionPage } from '~~/tests/e2e/pages/site-collection.page'
-import { SiteItemPage } from '~~/tests/e2e/pages/site-item.page'
+import {
+  GenericCollectionPage,
+  EntityPageConfigs,
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 import { AuthTestHelper } from '~~/tests/e2e/utils/auth-test-helper'
 import { LoginPage } from '~~/tests/e2e/pages/login.page'
-import { StratigraphicUnitCollectionPage } from '~~/tests/e2e/pages/stratigraphic-unit-collection.page'
 
 test.beforeEach(async () => {
   loadFixtures()
@@ -18,8 +21,8 @@ test.describe('Archaeological site lifecycle', () => {
     test('Basic archaeological site lifecycle works as expected', async ({
       page,
     }) => {
-      const collectionPom = new SiteCollectionPage(page)
-      const itemPom = new SiteItemPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Site')
+      const itemPom = createGenericItemPage(page, 'Site')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -149,11 +152,10 @@ test.describe('Archaeological site lifecycle', () => {
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'name' })
         .fill('New Shining Site (again)')
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /catalan/i })
-        .first()
-        .click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /catalan/i,
+      )
       await collectionPom.dataDialogCreate.submitForm()
       await collectionPom.expectAppMessageToHaveText(
         'Resource successfully created',
@@ -161,7 +163,7 @@ test.describe('Archaeological site lifecycle', () => {
       await collectionPom.table.expectData()
     })
     test('Data validation', async ({ page }) => {
-      const collectionPom = new SiteCollectionPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Site')
       await collectionPom.open()
       await collectionPom.table.expectData()
       await collectionPom.dataCard.clickOnActionMenuButton('add new')
@@ -321,8 +323,8 @@ test.describe('Archaeological site lifecycle', () => {
     })
 
     test('Site chronology works as expected', async ({ page }) => {
-      const collectionPom = new SiteCollectionPage(page)
-      const itemPom = new SiteItemPage(page)
+      const collectionPom = createGenericCollectionPage(page, 'Site')
+      const itemPom = createGenericItemPage(page, 'Site')
       await collectionPom.open()
       await collectionPom.table.expectData()
 
@@ -335,11 +337,10 @@ test.describe('Archaeological site lifecycle', () => {
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'name' })
         .fill('New Shining Site')
-      await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-      await page
-        .getByRole('option', { name: /andalusia/i })
-        .first()
-        .click()
+      await collectionPom.dataDialogCreate.selectComboboxOption(
+        'region',
+        /andalusia/i,
+      )
       await collectionPom.dataDialogCreate.form
         .getByRole('textbox', { name: 'description' })
         .fill('A new shining site for testing purposes')
@@ -392,8 +393,8 @@ test.describe('Archaeological site lifecycle', () => {
         browser,
       }) => {
         // create a new user and login
-        const collectionPom = new SiteCollectionPage(page)
-        const itemPom = new SiteItemPage(page)
+        const collectionPom = createGenericCollectionPage(page, 'Site')
+        const itemPom = createGenericItemPage(page, 'Site')
         const authTestHelper = new AuthTestHelper(browser)
         const credentials = await authTestHelper.createUser('editor', [role])
         const loginPage = new LoginPage(page)
@@ -426,11 +427,10 @@ test.describe('Archaeological site lifecycle', () => {
         await collectionPom.dataDialogCreate.form
           .getByRole('textbox', { name: 'name' })
           .fill('New Test Site')
-        await collectionPom.dataDialogCreate.form.getByLabel('region').click()
-        await page
-          .getByRole('option', { name: /andalusia/i })
-          .first()
-          .click()
+        await collectionPom.dataDialogCreate.selectComboboxOption(
+          'region',
+          /andalusia/i,
+        )
         await collectionPom.dataDialogCreate.submitForm()
         await collectionPom.expectAppMessageToHaveText(
           'Resource successfully created',
@@ -438,19 +438,18 @@ test.describe('Archaeological site lifecycle', () => {
 
         // Manage privileges for the new site
         await itemPom.clickTab('users privileges')
-        const privilegesCollectionPom = new StratigraphicUnitCollectionPage(
-          page,
-          undefined,
-          'child-data-card',
-        )
+        const privilegesCollectionPom = new GenericCollectionPage(page, {
+          ...EntityPageConfigs.StratigraphicUnit.collection,
+          containerOrTestId: 'child-data-card',
+        })
         await privilegesCollectionPom.table.expectData()
         await privilegesCollectionPom.dataCard.clickOnActionMenuButton(
           'add new',
         )
-        await privilegesCollectionPom.dataDialogCreate.form
-          .getByLabel('user')
-          .click()
-        await page.getByRole('option', { name: /zoo/ }).first().click()
+        await privilegesCollectionPom.dataDialogCreate.selectComboboxOption(
+          'user',
+          /zoo/,
+        )
         await privilegesCollectionPom.dataDialogCreate.submitForm()
         await collectionPom.expectAppMessageToHaveText(
           'Resource successfully created',

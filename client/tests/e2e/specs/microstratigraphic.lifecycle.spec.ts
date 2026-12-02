@@ -1,7 +1,9 @@
 import { test, expect } from '@playwright/test'
 import { loadFixtures } from '~~/tests/e2e/utils/api'
-import { MicrostratigraphicUnitCollectionPage } from '~~/tests/e2e/pages/microstratigraphic-unit-collection.page'
-import { MicrostratigraphicUnitItemPage } from '~~/tests/e2e/pages/microstratigraphic-unit-item.page'
+import {
+  createGenericCollectionPage,
+  createGenericItemPage,
+} from '~~/tests/e2e/pages'
 import { NavigationLinksButton } from '~~/tests/e2e/utils'
 
 test.beforeEach(async () => {
@@ -13,8 +15,11 @@ test.describe('Microstratigraphic unit lifecycle', () => {
     test.use({ storageState: 'playwright/.auth/mst.json' })
 
     test('Basic lifecycle works as expected', async ({ page }) => {
-      const collectionPom = new MicrostratigraphicUnitCollectionPage(page)
-      const itemPom = new MicrostratigraphicUnitItemPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'MicrostratigraphicUnit',
+      )
+      const itemPom = createGenericItemPage(page, 'MicrostratigraphicUnit')
 
       // OPEN/CLOSE CREATE DIALOG
       await collectionPom.open()
@@ -113,7 +118,10 @@ test.describe('Microstratigraphic unit lifecycle', () => {
     })
 
     test('Data validation', async ({ page }) => {
-      const collectionPom = new MicrostratigraphicUnitCollectionPage(page)
+      const collectionPom = createGenericCollectionPage(
+        page,
+        'MicrostratigraphicUnit',
+      )
 
       await collectionPom.open()
       await collectionPom.table.expectData()

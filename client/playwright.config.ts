@@ -8,7 +8,7 @@ export default defineConfig({
   testDir: './tests/e2e/specs',
   fullyParallel: false,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ? 2 : 1,
   workers: 1,
   reporter: 'list',
 
@@ -22,6 +22,7 @@ export default defineConfig({
     { name: 'setup', testMatch: /.*\.setup\.ts/, testDir: './tests/e2e/setup' },
     {
       name: 'chromium',
+      dependencies: ['setup'],
       use: {
         ...devices['Desktop Chrome'],
         viewport: { width: 1600, height: 1000 },
@@ -29,6 +30,7 @@ export default defineConfig({
     },
     {
       name: 'firefox',
+      dependencies: ['setup'],
       use: {
         ...devices['Desktop Firefox'],
         viewport: { width: 1600, height: 1000 },
@@ -36,6 +38,7 @@ export default defineConfig({
     },
     {
       name: 'webkit',
+      dependencies: ['setup'],
       use: {
         ...devices['Desktop Safari'],
         viewport: { width: 1600, height: 1000 },
@@ -43,6 +46,7 @@ export default defineConfig({
     },
     {
       name: 'Microsoft Edge',
+      dependencies: ['setup'],
       use: {
         ...devices['Desktop Edge'],
         channel: 'msedge',

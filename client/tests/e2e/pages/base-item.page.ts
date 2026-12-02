@@ -1,7 +1,8 @@
 import { BaseDataPage } from '~~/tests/e2e/pages/base-data.page'
 import { DataItemFormComponent } from '~~/tests/e2e/components/data-item-form.component'
+import { DataMediaObjectJoinContainerComponent } from '~~/tests/e2e/components/data-media-object-join-container.component'
 import type { FieldOptions } from '~~/tests/e2e/components/base-form.component'
-import { expect, type Locator } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
 
 export abstract class BaseItemPage extends BaseDataPage {
   public readonly form = new DataItemFormComponent(this.page)
@@ -9,6 +10,29 @@ export abstract class BaseItemPage extends BaseDataPage {
   public readonly actionMenuButton = this.page.getByTestId(
     'data-toolbar-item-action-menu-button',
   )
+
+  public readonly mediaContainer = new DataMediaObjectJoinContainerComponent(
+    this.page,
+    'media-object-join-container',
+  )
+
+  constructor(
+    page: Page,
+    actionMenuTestId = 'data-toolbar-item-action-menu',
+    containerOrTestId: string | Locator = 'data-card',
+  ) {
+    super(page, actionMenuTestId, containerOrTestId)
+  }
+
+  async expectPanelToBeVisible(panelTestId: string) {
+    const panel = this.page.getByTestId(panelTestId)
+    await expect(panel).toBeVisible()
+  }
+
+  async clickPanel(panelTestId: string) {
+    const panel = this.page.getByTestId(panelTestId)
+    await panel.click()
+  }
 
   async expectTextFieldToHaveValue(
     fieldName: string,
