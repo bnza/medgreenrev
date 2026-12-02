@@ -52,7 +52,7 @@ final class CollectionVoter
 
     public function vote(array $context): bool
     {
-        $resourceClass = $context['resource_class'];
+        $resourceClass = $context['resource_class'] ?? null;
         // Merge only when we know the resource class (collection of API resources)
         if (!isset($resourceClass)) {
             $this->logger->warning('Unknown resource class');

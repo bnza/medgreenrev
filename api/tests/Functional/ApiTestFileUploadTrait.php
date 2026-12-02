@@ -8,17 +8,22 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 trait ApiTestFileUploadTrait
 {
-    private FileLocatorInterface $locator;
-    private string $projectDir;
+    private ?FileLocatorInterface $locator = null;
+    private ?string $projectDir = null;
 
-    protected function setUpTestFileUpload(Container $container): void
+    protected function setUpTestFileUpload(?Container $container = null): void
     {
-        $this->locator = $container->get('file_locator');
+        $container ??= self::getContainer();
+        $this->locator = $container->has('file_locator') ? $container->get('file_locator') : null;
         $this->projectDir = $container->getParameter('kernel.project_dir');
     }
 
     protected function getProjectDir(): string
     {
+        if ($this->projectDir === null) {
+            $this->projectDir = self::getContainer()->getParameter('kernel.project_dir');
+        }
+
         return $this->projectDir;
     }
 

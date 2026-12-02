@@ -8,7 +8,16 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
 
 trait ApiTestRequestTrait
 {
-    private ?ParameterBagInterface $parameterBag = null;
+    protected ?ParameterBagInterface $parameterBag = null;
+
+    protected function getParameterBag(): ParameterBagInterface
+    {
+        if ($this->parameterBag === null) {
+            $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
+        }
+
+        return $this->parameterBag;
+    }
 
     /**
      * Make an API request with optional authentication.
@@ -317,7 +326,7 @@ trait ApiTestRequestTrait
         $loginResponse = $this->apiRequest($client, 'POST', '/api/login', [
             'json' => [
                 'email' => str_ends_with($username, '@example.com') ? $username : "$username@example.com",
-                'password' => $password ?? $this->parameterBag->get("app.alice.parameters.{$username}_pw"),
+                'password' => $password ?? $this->getParameterBag()->get("app.alice.parameters.{$username}_pw"),
             ],
         ]);
 

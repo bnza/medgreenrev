@@ -8,7 +8,7 @@ trait ApiDataTestProviderTrait
 {
     private EntityManagerInterface $entityManager;
 
-    private function getVocabulary(string $className, array $criteria): object|string|null
+    protected function getVocabulary(string $className, array $criteria): object|string|null
     {
         return $this->entityManager
             ->getRepository($className)
