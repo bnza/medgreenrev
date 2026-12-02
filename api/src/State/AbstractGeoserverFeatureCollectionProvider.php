@@ -157,7 +157,7 @@ abstract class AbstractGeoserverFeatureCollectionProvider implements ProviderInt
     {
         /** @var \Symfony\Component\HttpFoundation\Request $request */
         $request = $context['request'];
-        $bbox = $request?->get('bbox');
+        $bbox = $request?->query->get('bbox');
 
         return $bbox ? explode(',', $bbox) : [];
     }

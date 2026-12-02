@@ -2,7 +2,7 @@
 
 namespace App\Tests\Functional\Api;
 
-use ApiPlatform\Symfony\Bundle\Test\Client;
+use ApiPlatform\Test\Client;
 
 trait ApiTestProviderTrait
 {

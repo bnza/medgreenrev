@@ -46,6 +46,6 @@ class GeoserverFeatureCollectionExtentMatchedProvider extends AbstractGeoserverF
         /** @var \Symfony\Component\HttpFoundation\Request $request */
         $request = $context['request'];
 
-        return $request?->get('srs', 'EPSG:3857');
+        return $request?->query->getString('srs', 'EPSG:3857') ?: 'EPSG:3857';
     }
 }

@@ -24,7 +24,7 @@ class GeoserverFeatureCollectionProvider extends AbstractGeoserverFeatureCollect
         /** @var \Symfony\Component\HttpFoundation\Request $request */
         $request = $context['request'];
         $requestedFormat = $request?->getRequestFormat();
-        $bbox = $request?->get('bbox');
+        $bbox = $request?->query->get('bbox');
         $bbox = $bbox ? explode(',', $bbox) : [];
 
         if ($requestedFormat) {

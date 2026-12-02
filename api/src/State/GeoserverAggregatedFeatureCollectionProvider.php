@@ -57,7 +57,7 @@ class GeoserverAggregatedFeatureCollectionProvider extends AbstractGeoserverFeat
         }
 
         $parentIds = array_keys($parentIdCounts);
-        $bbox = $request?->get('bbox');
+        $bbox = $request?->query->get('bbox');
         $bbox = $bbox ? explode(',', $bbox) : [];
 
         $filter = $this->xmlFilterBuilder->buildXmlBody(

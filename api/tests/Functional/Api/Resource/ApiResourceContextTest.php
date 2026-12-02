@@ -2,7 +2,7 @@
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\Client;
+use ApiPlatform\Test\Client;
 use App\Tests\Functional\AbstractApiTestCase;
 
 class ApiResourceContextTest extends AbstractApiTestCase

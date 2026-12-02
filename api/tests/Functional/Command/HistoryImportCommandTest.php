@@ -12,7 +12,6 @@ use App\Entity\Data\MediaObject;
 use App\Entity\Vocabulary\History\Language;
 use App\Entity\Vocabulary\History\Location;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 
@@ -43,9 +42,7 @@ class HistoryImportCommandTest extends KernelTestCase
         $this->assertNotNull($language, 'A language must exist in vocabulary for test execution.');
         $this->languageValue = $language->value;
 
-        $application = new Application(self::$kernel);
         $command = self::getContainer()->get(HistoryImportCommand::class);
-        $application->add($command);
 
         $this->commandTester = new CommandTester($command);
 
