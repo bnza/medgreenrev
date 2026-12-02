@@ -89,6 +89,9 @@ docker compose exec -T php bin/phpunit --testsuite functional
 # Run entire test suite with direct deprecation checking
 docker compose exec -T php bin/phpunit
 
+# Run entire test suite with maximum execution performance (disabling Xdebug tracing overhead)
+docker compose exec -e XDEBUG_MODE=off -T php bin/phpunit
+
 # Run a specific test class
 docker compose exec -T php bin/phpunit tests/Functional/Api/Resource/ApiResourceArchaeologicalSiteTest.php
 ```

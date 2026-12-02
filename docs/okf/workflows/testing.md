@@ -15,6 +15,7 @@ Provides the standard execution procedures for verifying the application across 
 
 * **Backend PHPUnit Suites:**
   * Executed inside the `php` container using `docker compose exec php bin/phpunit`.
+  * For maximum test suite execution throughput without Xdebug tracing overhead, run with Xdebug disabled: `docker compose exec -e XDEBUG_MODE=off php bin/phpunit`.
   * Runs unit and functional tests with transactional rollback against `app_test`.
 * **Frontend Vitest Unit Tests:**
   * Executed inside the `node` container via `docker compose run --rm node pnpm test:unit:run`.

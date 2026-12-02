@@ -8,7 +8,7 @@
 
 
 # Prod image
-FROM php:8.4-fpm-alpine AS app_php
+FROM php:8.5-fpm-alpine AS app_php
 
 ENV APP_ENV=prod
 
