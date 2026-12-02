@@ -2,13 +2,10 @@
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 
-class ApiResourceHistoryAnimalTermViewTest extends ApiTestCase
+class ApiResourceHistoryAnimalTermViewTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-
     public function testGetCollectionReturnsAnimalTerms(): void
     {
         $client = self::createClient();

@@ -2,13 +2,10 @@
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 
-class ApiResourceAnalysisLaboratoryViewTest extends ApiTestCase
+class ApiResourceAnalysisLaboratoryViewTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-
     public function testGetCollectionReturnsLaboratories(): void
     {
         $client = self::createClient();

@@ -49,14 +49,14 @@ class HistoryImportCommandTest extends KernelTestCase
 
         $this->commandTester = new CommandTester($command);
 
-        $this->tempDir = sys_get_temp_dir() . '/history_import_cmd_test_' . uniqid();
+        $this->tempDir = sys_get_temp_dir().'/history_import_cmd_test_'.uniqid();
         mkdir($this->tempDir, 0777, true);
     }
 
     protected function tearDown(): void
     {
         if (is_dir($this->tempDir)) {
-            $files = glob($this->tempDir . '/*');
+            $files = glob($this->tempDir.'/*');
             if ($files) {
                 foreach ($files as $file) {
                     unlink($file);
@@ -70,9 +70,9 @@ class HistoryImportCommandTest extends KernelTestCase
 
     public function testSuccessfulAnimalImportNonInteractive(): void
     {
-        $csvFile = $this->tempDir . '/valid_animals.csv';
-        $content = "location,language,animal,english_name,chronology_lower,chronology_upper,reference,notes\n" .
-            sprintf("%s,%s,dromedary,camel,1200,1250,\"ACA, Cancilleria, Reg. 12, fol. 3r\",Imported test animal\n", $this->locationValue, $this->languageValue) .
+        $csvFile = $this->tempDir.'/valid_animals.csv';
+        $content = "location,language,animal,english_name,chronology_lower,chronology_upper,reference,notes\n".
+            sprintf("%s,%s,dromedary,camel,1200,1250,\"ACA, Cancilleria, Reg. 12, fol. 3r\",Imported test animal\n", $this->locationValue, $this->languageValue).
             sprintf("%s,%s,falcon,falcon,1300,1350,\"ARV, Bailia, leg. 4, fol. 1v\",Royal hunting falcon\n", $this->locationValue, $this->languageValue);
         file_put_contents($csvFile, $content);
 
@@ -117,8 +117,8 @@ class HistoryImportCommandTest extends KernelTestCase
 
     public function testImportAlreadyImportedFileFails(): void
     {
-        $csvFile = $this->tempDir . '/duplicate_animals.csv';
-        $content = "location,language,animal,english_name,chronology_lower,chronology_upper,reference,notes\n" .
+        $csvFile = $this->tempDir.'/duplicate_animals.csv';
+        $content = "location,language,animal,english_name,chronology_lower,chronology_upper,reference,notes\n".
             sprintf("%s,%s,wild boar,wild boar,1200,1250,\"ACA, Reg. 20, fol. 10r\",Wild boar citation\n", $this->locationValue, $this->languageValue);
         file_put_contents($csvFile, $content);
 
@@ -156,9 +156,9 @@ class HistoryImportCommandTest extends KernelTestCase
 
     public function testSuccessfulPlantImportNonInteractive(): void
     {
-        $csvFile = $this->tempDir . '/valid_plants.csv';
-        $content = "location,language,plant,english_name,chronology_lower,chronology_upper,reference,notes\n" .
-            sprintf("%s,%s,fig,fig,1100,1150,\"ACA, Cancilleria, Reg. 20, fol. 10r\",Fig plantation\n", $this->locationValue, $this->languageValue) .
+        $csvFile = $this->tempDir.'/valid_plants.csv';
+        $content = "location,language,plant,english_name,chronology_lower,chronology_upper,reference,notes\n".
+            sprintf("%s,%s,fig,fig,1100,1150,\"ACA, Cancilleria, Reg. 20, fol. 10r\",Fig plantation\n", $this->locationValue, $this->languageValue).
             sprintf("%s,%s,grapevine,grapevine,1210,1260,\"AHPV, Protocolo 12, fol. 2r\",Vineyard grant\n", $this->locationValue, $this->languageValue);
         file_put_contents($csvFile, $content);
 
@@ -201,11 +201,11 @@ class HistoryImportCommandTest extends KernelTestCase
 
     public function testValidationFailureRollbackAndErrorCsv(): void
     {
-        $csvFile = $this->tempDir . '/invalid_animals.csv';
-        $content = "location,language,animal,english_name,chronology_lower,chronology_upper,reference,notes\n" .
-            sprintf("%s,%s,valid_wolf,wolf,1000,1100,\"Ref 1\",Note 1\n", $this->locationValue, $this->languageValue) .
-            sprintf("NonExistentLocation,%s,invalid_bear,bear,1000,1100,\"Ref 2\",Note 2\n", $this->languageValue) .
-            sprintf("%s,non_existent_lang,invalid_lion,lion,1000,1100,\"Ref 3\",Note 3\n", $this->locationValue) .
+        $csvFile = $this->tempDir.'/invalid_animals.csv';
+        $content = "location,language,animal,english_name,chronology_lower,chronology_upper,reference,notes\n".
+            sprintf("%s,%s,valid_wolf,wolf,1000,1100,\"Ref 1\",Note 1\n", $this->locationValue, $this->languageValue).
+            sprintf("NonExistentLocation,%s,invalid_bear,bear,1000,1100,\"Ref 2\",Note 2\n", $this->languageValue).
+            sprintf("%s,non_existent_lang,invalid_lion,lion,1000,1100,\"Ref 3\",Note 3\n", $this->locationValue).
             sprintf("%s,%s,chronology_fail,wolf,1500,1200,\"Ref 4\",Note 4\n", $this->locationValue, $this->languageValue);
         file_put_contents($csvFile, $content);
 
@@ -232,7 +232,7 @@ class HistoryImportCommandTest extends KernelTestCase
         // Verify error CSV exists and contains 3 failed rows
         $compactOutput = (string) preg_replace('/\s+/', '', $output);
         preg_match('#generatedat:(.+?_errors\.csv)#', $compactOutput, $matches);
-        $this->assertNotEmpty($matches, 'Error file path not found in output: ' . $output);
+        $this->assertNotEmpty($matches, 'Error file path not found in output: '.$output);
         $errorFilePath = $matches[1];
         $this->assertFileExists($errorFilePath);
 
@@ -254,8 +254,8 @@ class HistoryImportCommandTest extends KernelTestCase
 
     public function testInteractiveModePrompts(): void
     {
-        $csvFile = $this->tempDir . '/interactive_animals.csv';
-        $content = "location,language,animal,english_name,chronology_lower,chronology_upper,reference,notes\n" .
+        $csvFile = $this->tempDir.'/interactive_animals.csv';
+        $content = "location,language,animal,english_name,chronology_lower,chronology_upper,reference,notes\n".
             sprintf("%s,%s,lynx,lynx,1250,1300,\"ARV, Real Cancilleria, fol. 5v\",Lynx skin trade\n", $this->locationValue, $this->languageValue);
         file_put_contents($csvFile, $content);
 
@@ -304,8 +304,8 @@ class HistoryImportCommandTest extends KernelTestCase
 
     public function testDeletingMediaObjectSetsNullOnReferencingRecords(): void
     {
-        $csvFile = $this->tempDir . '/delete_cascade_test.csv';
-        $content = "location,language,animal,english_name,chronology_lower,chronology_upper,reference,notes\n" .
+        $csvFile = $this->tempDir.'/delete_cascade_test.csv';
+        $content = "location,language,animal,english_name,chronology_lower,chronology_upper,reference,notes\n".
             sprintf("%s,%s,otter,otter,1200,1250,\"ACA, Reg. 99, fol. 1r\",River otter\n", $this->locationValue, $this->languageValue);
         file_put_contents($csvFile, $content);
 

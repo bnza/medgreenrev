@@ -13,13 +13,13 @@ class CsvImportErrorWriter implements ImportErrorWriterInterface
         string $projectDir,
         ?string $errorDir = null,
     ) {
-        $this->errorDir = $errorDir ?? rtrim($projectDir, '/') . '/var/imports/errors';
+        $this->errorDir = $errorDir ?? rtrim($projectDir, '/').'/var/imports/errors';
     }
 
     /**
-     * @param string $sourceFilePath
-     * @param list<string> $headers Original header columns
+     * @param list<string>               $headers    Original header columns
      * @param list<array<string, mixed>> $failedRows Rows with original values plus 'error' column
+     *
      * @return string Path to generated error file
      */
     public function writeErrors(string $sourceFilePath, array $headers, array $failedRows): string
@@ -33,7 +33,7 @@ class CsvImportErrorWriter implements ImportErrorWriterInterface
         $basename = pathinfo($sourceFilePath, PATHINFO_FILENAME);
         $timestamp = date('Ymd_His');
         $errorFileName = sprintf('%s_%s_errors.csv', $timestamp, $basename);
-        $errorFilePath = $this->errorDir . '/' . $errorFileName;
+        $errorFilePath = $this->errorDir.'/'.$errorFileName;
 
         $handle = fopen($errorFilePath, 'w');
         if (false === $handle) {

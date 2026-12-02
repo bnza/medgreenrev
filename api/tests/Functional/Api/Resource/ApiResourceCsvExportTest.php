@@ -2,28 +2,11 @@
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-class ApiResourceCsvExportTest extends ApiTestCase
+class ApiResourceCsvExportTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        static::$alwaysBootKernel = false;
-        $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
-    }
-
     public static function csvExportProvider(): array
     {
         return [

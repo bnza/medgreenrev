@@ -2,7 +2,6 @@
 
 namespace App\Tests\Functional\Api\Resource\Validator;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use App\Entity\Data\Analysis;
 use App\Entity\Data\Join\Analysis\AnalysisBotanyCharcoal;
 use App\Entity\Data\Join\Analysis\AnalysisBotanySeed;
@@ -16,29 +15,11 @@ use App\Entity\Data\Join\Analysis\AnalysisSiteAnthropology;
 use App\Entity\Data\Join\Analysis\AnalysisZooBone;
 use App\Entity\Data\Join\Analysis\AnalysisZooTooth;
 use App\Entity\Data\Join\Analysis\BaseAnalysisJoin;
-use App\Tests\Functional\Api\ApiTestProviderTrait;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-class ValidatorPermittedAnalysisTypeTest extends ApiTestCase
+class ValidatorPermittedAnalysisTypeTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-    use ApiTestProviderTrait;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        static::$alwaysBootKernel = false;
-        $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
-    }
-
     /**
      * @return list<array{0: class-string<BaseAnalysisJoin>, 1: string, 2: string}>
      */

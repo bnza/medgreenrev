@@ -12,7 +12,7 @@ class CsvImportErrorWriterTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tempDir = sys_get_temp_dir() . '/error_writer_test_' . uniqid();
+        $this->tempDir = sys_get_temp_dir().'/error_writer_test_'.uniqid();
         mkdir($this->tempDir, 0777, true);
         $this->writer = new CsvImportErrorWriter($this->tempDir, $this->tempDir);
     }
@@ -20,7 +20,7 @@ class CsvImportErrorWriterTest extends TestCase
     protected function tearDown(): void
     {
         if (is_dir($this->tempDir)) {
-            $files = glob($this->tempDir . '/*');
+            $files = glob($this->tempDir.'/*');
             if ($files) {
                 foreach ($files as $file) {
                     unlink($file);

@@ -2,31 +2,11 @@
 
 namespace App\Tests\Functional\Api\Resource\Filter;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\Api\ApiTestProviderTrait;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 
-class OptionalUpperLimitRangeOverlapFilterTest extends ApiTestCase
+class OptionalUpperLimitRangeOverlapFilterTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-    use ApiTestProviderTrait;
-
     private const string ENDPOINT = '/api/data/history/written_sources_cited_works';
-
-    private ?\Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface $parameterBag = null;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        static::$alwaysBootKernel = false;
-        $this->parameterBag = self::getContainer()->get(\Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
-    }
 
     /**
      * Test exact match: ?yearCompleted=2025

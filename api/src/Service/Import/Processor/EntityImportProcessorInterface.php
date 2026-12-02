@@ -22,10 +22,7 @@ interface EntityImportProcessorInterface
      * Maps row data to entity and validates assertions.
      * Returns mapped entity on success or list of error strings on failure.
      *
-     * @param int $rowNumber
      * @param array<string, mixed> $rowData
-     * @param ImportInputDtoInterface $input
-     * @return RowProcessResult
      */
     public function processRow(int $rowNumber, array $rowData, ImportInputDtoInterface $input): RowProcessResult;
 }

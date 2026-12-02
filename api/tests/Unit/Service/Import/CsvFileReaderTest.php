@@ -13,14 +13,14 @@ class CsvFileReaderTest extends TestCase
     protected function setUp(): void
     {
         $this->reader = new CsvFileReader();
-        $this->tempDir = sys_get_temp_dir() . '/csv_reader_test_' . uniqid();
+        $this->tempDir = sys_get_temp_dir().'/csv_reader_test_'.uniqid();
         mkdir($this->tempDir, 0777, true);
     }
 
     protected function tearDown(): void
     {
         if (is_dir($this->tempDir)) {
-            $files = glob($this->tempDir . '/*');
+            $files = glob($this->tempDir.'/*');
             if ($files) {
                 foreach ($files as $file) {
                     unlink($file);
@@ -32,20 +32,20 @@ class CsvFileReaderTest extends TestCase
 
     public function testSupportsCsv(): void
     {
-        $csvFile = $this->tempDir . '/test.csv';
+        $csvFile = $this->tempDir.'/test.csv';
         file_put_contents($csvFile, "col1,col2\nval1,val2");
 
-        $txtFile = $this->tempDir . '/test.txt';
+        $txtFile = $this->tempDir.'/test.txt';
         file_put_contents($txtFile, "col1,col2\nval1,val2");
 
         $this->assertTrue($this->reader->supports($csvFile));
-        $this->assertTrue($this->reader->supports($this->tempDir . '/non_existent.csv'));
+        $this->assertTrue($this->reader->supports($this->tempDir.'/non_existent.csv'));
         $this->assertFalse($this->reader->supports($txtFile));
     }
 
     public function testGetHeadersAndDetectDelimiterWithComma(): void
     {
-        $file = $this->tempDir . '/comma.csv';
+        $file = $this->tempDir.'/comma.csv';
         file_put_contents($file, "Location, Language , Animal ,Chronology_Lower\nRome,latin,Camel,100");
 
         $headers = $this->reader->getHeaders($file);
@@ -55,7 +55,7 @@ class CsvFileReaderTest extends TestCase
 
     public function testGetHeadersAndDetectDelimiterWithSemicolon(): void
     {
-        $file = $this->tempDir . '/semicolon.csv';
+        $file = $this->tempDir.'/semicolon.csv';
         file_put_contents($file, "Location;Language;Plant;Chronology_Lower;Reference\nParis;french;Oak;200;Source1");
 
         $headers = $this->reader->getHeaders($file);
@@ -65,9 +65,9 @@ class CsvFileReaderTest extends TestCase
 
     public function testGetHeadersStripsUtf8Bom(): void
     {
-        $file = $this->tempDir . '/bom.csv';
+        $file = $this->tempDir.'/bom.csv';
         $bom = "\xEF\xBB\xBF";
-        file_put_contents($file, $bom . "location,language,animal\nAthens,greek,Lion");
+        file_put_contents($file, $bom."location,language,animal\nAthens,greek,Lion");
 
         $headers = $this->reader->getHeaders($file);
 
@@ -76,7 +76,7 @@ class CsvFileReaderTest extends TestCase
 
     public function testCountRows(): void
     {
-        $file = $this->tempDir . '/count.csv';
+        $file = $this->tempDir.'/count.csv';
         file_put_contents($file, "col1,col2\nval1,val2\nval3,val4\n\nval5,val6\n");
 
         $count = $this->reader->countRows($file);
@@ -86,7 +86,7 @@ class CsvFileReaderTest extends TestCase
 
     public function testReadYieldsAssociativeRows(): void
     {
-        $file = $this->tempDir . '/data.csv';
+        $file = $this->tempDir.'/data.csv';
         file_put_contents($file, "Location,Animal,Chronology_Lower\nRome,Camel,100\nParis,Lion,200\n");
 
         $rows = [];

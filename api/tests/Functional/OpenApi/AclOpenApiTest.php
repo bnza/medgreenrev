@@ -2,13 +2,10 @@
 
 namespace App\Tests\Functional\OpenApi;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 
-class AclOpenApiTest extends ApiTestCase
+class AclOpenApiTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-
     public function testAclPropertyInOpenApiSchema(): void
     {
         $client = self::createClient();

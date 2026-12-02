@@ -2,15 +2,10 @@
 
 namespace App\Tests\Functional\Api\Resource\Filter\Join;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\Api\ApiTestProviderTrait;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 
-class SearchContextJoinNestedFilterTest extends ApiTestCase
+class SearchContextJoinNestedFilterTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-    use ApiTestProviderTrait;
-
     public function testSearchJoinNestedFilterByStratigraphicUnitYear(): void
     {
         $client = self::createClient();

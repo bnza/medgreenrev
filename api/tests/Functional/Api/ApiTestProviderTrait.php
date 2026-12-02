@@ -174,21 +174,25 @@ trait ApiTestProviderTrait
     /**
      * Create stratigraphic unit only when needed for testing.
      */
-    protected function createStratigraphicUnit(Client $client, string $username): array
+    protected function createStratigraphicUnit(Client $client, string $username = 'user_admin', array $payload = []): array
     {
         $token = $this->getUserToken($client, $username);
-        $site = $this->getFixtureSiteByCode('ME'); // Use fixture site
-
-        // Generate unique number to avoid conflicts
-        $uniqueNumber = random_int(9000, 9999);
-
-        $payload = [
-            'site' => $site['@id'],
-            'year' => 2025,
-            'number' => $uniqueNumber,
-            'description' => 'Test stratigraphic unit',
-            'interpretation' => 'Test interpretation',
-        ];
+        if (!array_key_exists('site', $payload)) {
+            $site = $this->getFixtureSiteByCode('ME');
+            $payload['site'] = $site ? $site['@id'] : $this->getArchaeologicalSites()[0]['@id'];
+        }
+        if (!array_key_exists('year', $payload)) {
+            $payload['year'] = (int) date('Y');
+        }
+        if (!array_key_exists('number', $payload)) {
+            $payload['number'] = random_int(9000, 99999);
+        }
+        if (!array_key_exists('description', $payload)) {
+            $payload['description'] = 'Test stratigraphic unit '.uniqid();
+        }
+        if (!array_key_exists('interpretation', $payload)) {
+            $payload['interpretation'] = 'Test interpretation '.uniqid();
+        }
 
         $response = $this->apiRequest($client, 'POST', '/api/data/stratigraphic_units', [
             'token' => $token,

@@ -8,7 +8,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 
 class ApiResourceSiteUserPrivilegeTest extends AbstractApiTestCase
 {
-
     public function testGetCollectionReturnsOnlySiteCreatedByTheEditorUser(): void
     {
         $client = self::createClient();

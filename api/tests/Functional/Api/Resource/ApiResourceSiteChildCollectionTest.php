@@ -2,32 +2,11 @@
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\Api\ApiTestProviderTrait;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-class ApiResourceSiteChildCollectionTest extends ApiTestCase
+class ApiResourceSiteChildCollectionTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-    use ApiTestProviderTrait;
-
-    private ?ParameterBagInterface $parameterBag = null;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        static::$alwaysBootKernel = false;
-        $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
-    }
-
     public static function siteChildEndpointProvider(): array
     {
         return [

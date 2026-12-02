@@ -2,17 +2,12 @@
 
 namespace App\Tests\Functional\Api\Resource\Filter;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use ApiPlatform\Symfony\Bundle\Test\Client;
-use App\Tests\Functional\Api\ApiTestProviderTrait;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
-class SearchPropertyAliasFilterTest extends ApiTestCase
+class SearchPropertyAliasFilterTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-    use ApiTestProviderTrait;
-
     private Client $client;
 
     protected function setUp(): void

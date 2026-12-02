@@ -2,21 +2,10 @@
 
 namespace App\Tests\Functional\Api\Resource\Validator;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\ApiTestRequestTrait;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use App\Tests\Functional\AbstractApiTestCase;
 
-class ValidatorUniqueEndpointTest extends ApiTestCase
+class ValidatorUniqueEndpointTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        static::$alwaysBootKernel = false;
-        $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
-    }
-
     public function testValidatorUniqueAnalysisIndividualEndpointReturnFalseWhenCodeExists(): void
     {
         $client = self::createClient();

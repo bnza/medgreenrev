@@ -141,6 +141,7 @@ class CsvListHeadersCommand extends Command
 
     /**
      * @param list<string> $groups
+     *
      * @return list<string>
      */
     private function transformGroupsForCsv(array $groups): array
@@ -160,8 +161,9 @@ class CsvListHeadersCommand extends Command
      * The CsvEncoder will flatten nested arrays using dot-notation, producing the exact
      * same keys as a real CSV response.
      *
-     * @param list<string>  $exportGroups
-     * @param list<string>  $visited      FQCN stack to prevent infinite recursion
+     * @param list<string> $exportGroups
+     * @param list<string> $visited      FQCN stack to prevent infinite recursion
+     *
      * @return array<string, mixed>
      */
     private function buildDummyRow(string $className, array $exportGroups, array $visited, int $depth): array
@@ -219,7 +221,7 @@ class CsvListHeadersCommand extends Command
     }
 
     /**
-     * @param array<string, list<string>> $results
+     * @param array<string, list<string>>          $results
      * @param array<string, array<string, string>> $existingConfig existing label mappings to preserve
      */
     private function generateConfigPhp(array $results, array $existingConfig = []): string

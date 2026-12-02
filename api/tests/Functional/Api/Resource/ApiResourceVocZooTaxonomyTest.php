@@ -4,27 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\ApiTestRequestTrait;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use App\Tests\Functional\AbstractApiTestCase;
 
-class ApiResourceVocZooTaxonomyTest extends ApiTestCase
+class ApiResourceVocZooTaxonomyTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        static::$alwaysBootKernel = false;
-        $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
-    }
-
     public function testDeleteTaxonomyIsBlockedWhenReferencedByOtherEntities(): void
     {
         $client = self::createClient();

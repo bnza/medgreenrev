@@ -20,7 +20,7 @@ trait ApiTestFileUploadTrait
 
     protected function getProjectDir(): string
     {
-        if ($this->projectDir === null) {
+        if (null === $this->projectDir) {
             $this->projectDir = self::getContainer()->getParameter('kernel.project_dir');
         }
 

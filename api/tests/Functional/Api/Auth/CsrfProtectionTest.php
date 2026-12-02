@@ -2,12 +2,10 @@
 
 namespace App\Tests\Functional\Api\Auth;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use ApiPlatform\Symfony\Bundle\Test\Client;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\BrowserKit\Cookie;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
@@ -17,25 +15,10 @@ use Symfony\Contracts\HttpClient\ResponseInterface;
  * - non-JSON bodies (what a cross-site HTML form can send) cannot authenticate or write;
  * - CORS never allows credentials.
  */
-class CsrfProtectionTest extends ApiTestCase
+class CsrfProtectionTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-
     private const string ALLOWED_ORIGIN = 'http://localhost:3000';
     private const string SITES_URL = '/api/data/archaeological_sites';
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        static::$alwaysBootKernel = false;
-        $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
-    }
 
     /**
      * @return array{token: string, refresh_token: string}

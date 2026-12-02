@@ -2,28 +2,17 @@
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-class ApiResourceMediaObjectHistoryLocationTest extends ApiTestCase
+class ApiResourceMediaObjectHistoryLocationTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-
-    private ?ParameterBagInterface $parameterBag = null;
-
     protected function setUp(): void
     {
         parent::setUp();
         static::$alwaysBootKernel = false;
         $container = self::getContainer();
         $this->parameterBag = $container->get(ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
     }
 
     public function testCreateSucceedForHistorian(): void

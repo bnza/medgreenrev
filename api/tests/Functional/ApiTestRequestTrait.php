@@ -12,7 +12,7 @@ trait ApiTestRequestTrait
 
     protected function getParameterBag(): ParameterBagInterface
     {
-        if ($this->parameterBag === null) {
+        if (null === $this->parameterBag) {
             $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
         }
 
@@ -302,7 +302,7 @@ trait ApiTestRequestTrait
         return $this->getResourceCollectionMember('/api/data/sample_stratigraphic_units');
     }
 
-    private function getMediaObjectStratigraphicUnits(): array
+    protected function getMediaObjectStratigraphicUnits(): array
     {
         return $this->getResourceCollectionMember('/api/data/media_object_stratigraphic_units');
     }

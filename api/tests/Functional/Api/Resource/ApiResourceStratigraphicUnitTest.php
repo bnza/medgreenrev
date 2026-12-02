@@ -2,32 +2,10 @@
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use ApiPlatform\Symfony\Bundle\Test\Client;
-use App\Tests\Functional\Api\ApiTestProviderTrait;
-use App\Tests\Functional\ApiTestRequestTrait;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use App\Tests\Functional\AbstractApiTestCase;
 
-class ApiResourceStratigraphicUnitTest extends ApiTestCase
+class ApiResourceStratigraphicUnitTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-    use ApiTestProviderTrait;
-
-    private ?ParameterBagInterface $parameterBag = null;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        static::$alwaysBootKernel = false;
-        $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
-    }
-
     public function testGetCollectionReturnsStratigraphicUnits(): void
     {
         $client = self::createClient();
@@ -496,46 +474,5 @@ class ApiResourceStratigraphicUnitTest extends ApiTestCase
         foreach ($expectedClasses as $shortClass) {
             $this->assertStringContainsString($shortClass, $fullMessageBlob, sprintf('Violation message should mention %s', $shortClass));
         }
-    }
-
-    private function createStratigraphicUnit(Client $client, string $username = 'user_admin', array $payload = [], bool $test = true): array
-    {
-        $token = $this->getUserToken($client, $username);
-        $originalPayload = [...$payload];
-        if (!array_key_exists('site', $payload)) {
-            $payload['site'] = $this->getArchaeologicalSites()[0]['@id'];
-        }
-        if (!array_key_exists('year', $payload)) {
-            $payload['year'] = rand(2000, 2025);
-        }
-        if (!array_key_exists('number', $payload)) {
-            $payload['number'] = rand(1, 200);
-        }
-        if (!array_key_exists('description', $payload)) {
-            $payload['description'] = 'Test description '.uniqid();
-        }
-        if (!array_key_exists('interpretation', $payload)) {
-            $payload['interpretation'] = 'Test interpretation '.uniqid();
-        }
-
-        $response = $this->apiRequest($client, 'POST', '/api/data/stratigraphic_units', [
-            'token' => $token,
-            'json' => $payload,
-        ]);
-        $this->assertSame(201, $response->getStatusCode());
-        $createdData = $response->toArray();
-        if ($test) {
-            $this->assertArrayHasKey('id', $createdData);
-            if (array_key_exists('site', $originalPayload)) {
-                $this->assertEquals($originalPayload['site'], $createdData['site']['@id']);
-            }
-            foreach (['year', 'number', 'description', 'interpretation'] as $field) {
-                if (array_key_exists($field, $originalPayload)) {
-                    $this->assertEquals($originalPayload[$field], $createdData[$field]);
-                }
-            }
-        }
-
-        return $createdData;
     }
 }

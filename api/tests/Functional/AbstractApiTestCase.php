@@ -61,19 +61,19 @@ abstract class AbstractApiTestCase extends ApiTestCase
         $this->assertAclPresent($responseArray);
         $acl = $responseArray['_acl'];
 
-        if ($canRead !== null) {
+        if (null !== $canRead) {
             $this->assertArrayHasKey('canRead', $acl);
             $this->assertSame($canRead, $acl['canRead'], 'ACL canRead mismatch');
         }
-        if ($canUpdate !== null) {
+        if (null !== $canUpdate) {
             $this->assertArrayHasKey('canUpdate', $acl);
             $this->assertSame($canUpdate, $acl['canUpdate'], 'ACL canUpdate mismatch');
         }
-        if ($canDelete !== null) {
+        if (null !== $canDelete) {
             $this->assertArrayHasKey('canDelete', $acl);
             $this->assertSame($canDelete, $acl['canDelete'], 'ACL canDelete mismatch');
         }
-        if ($canCreate !== null) {
+        if (null !== $canCreate) {
             $this->assertArrayHasKey('canCreate', $acl);
             $this->assertSame($canCreate, $acl['canCreate'], 'ACL canCreate mismatch');
         }
@@ -96,7 +96,7 @@ abstract class AbstractApiTestCase extends ApiTestCase
         $this->assertSame($expectedStatusCode, $response->getStatusCode());
         $payload = $response->toArray(false);
 
-        if ($messageContains !== null) {
+        if (null !== $messageContains) {
             $description = $payload['hydra:description'] ?? $payload['description'] ?? $payload['detail'] ?? '';
             $this->assertStringContainsString($messageContains, $description);
         }

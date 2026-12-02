@@ -2,33 +2,15 @@
 
 namespace App\Tests\Functional\Api\Auth;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
+use App\Tests\Functional\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-class ApiAuthTest extends ApiTestCase
+class ApiAuthTest extends AbstractApiTestCase
 {
     public const string USER_BASE = 'user_base@example.com';
     public const string USER_EDITOR = 'user_editor@example.com';
     public const string USER_ADMIN = 'user_admin@example.com';
     public const USER_GEO = 'user_geo@example.com';
-
-    private ?ParameterBagInterface $parameterBag = null;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        static::$alwaysBootKernel = false;
-
-        $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
-    }
 
     public static function userCredentialsProvider(): array
     {

@@ -2,8 +2,7 @@
 
 namespace App\Tests\Functional\Api;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -21,10 +20,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * This test enforces the contract: every resource must declare
  * `id` and `@id` as required in its JSON-LD read schemas.
  */
-final class OpenApiSchemaRequiredIdTest extends ApiTestCase
+final class OpenApiSchemaRequiredIdTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-
     /**
      * Opt out of the legacy auto-boot behaviour of `ApiTestCase::createClient()`.
      *

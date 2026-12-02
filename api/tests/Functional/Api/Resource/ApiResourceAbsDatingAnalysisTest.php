@@ -2,19 +2,11 @@
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\Api\ApiTestProviderTrait;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-class ApiResourceAbsDatingAnalysisTest extends ApiTestCase
+class ApiResourceAbsDatingAnalysisTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-    use ApiTestProviderTrait;
-
-    private ?ParameterBagInterface $parameterBag = null;
-
     private const ABS_DATING_DATA = [
         'datingLower' => 1200,
         'datingUpper' => 1300,
@@ -65,19 +57,6 @@ class ApiResourceAbsDatingAnalysisTest extends ApiTestCase
                 'subjectEndpoint' => '/api/data/botany/seeds',
             ],
         ];
-    }
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        static::$alwaysBootKernel = false;
-        $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
     }
 
     /**

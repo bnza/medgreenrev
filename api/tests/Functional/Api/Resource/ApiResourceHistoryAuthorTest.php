@@ -2,33 +2,12 @@
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use App\Entity\Auth\User;
 use App\Entity\Vocabulary\History\Author;
-use App\Tests\Functional\Api\ApiTestProviderTrait;
-use App\Tests\Functional\ApiTestRequestTrait;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use App\Tests\Functional\AbstractApiTestCase;
 
-class ApiResourceHistoryAuthorTest extends ApiTestCase
+class ApiResourceHistoryAuthorTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-    use ApiTestProviderTrait;
-
-    private ?ParameterBagInterface $parameterBag = null;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        static::$alwaysBootKernel = false;
-        $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
-    }
-
     public function testGetCollectionIsAllowedForAnonymousUser(): void
     {
         $client = self::createClient();

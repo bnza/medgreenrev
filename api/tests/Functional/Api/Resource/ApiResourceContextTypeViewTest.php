@@ -2,13 +2,10 @@
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 
-class ApiResourceContextTypeViewTest extends ApiTestCase
+class ApiResourceContextTypeViewTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-
     public function testGetCollectionReturnsContextTypes(): void
     {
         $client = self::createClient();

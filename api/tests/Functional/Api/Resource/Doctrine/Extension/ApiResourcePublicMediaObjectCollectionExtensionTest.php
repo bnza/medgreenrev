@@ -2,29 +2,10 @@
 
 namespace App\Tests\Functional\Api\Resource\Doctrine\Extension;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
-use App\Tests\Functional\Api\ApiTestProviderTrait;
-use App\Tests\Functional\ApiTestRequestTrait;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
+use App\Tests\Functional\AbstractApiTestCase;
 
-class ApiResourcePublicMediaObjectCollectionExtensionTest extends ApiTestCase
+class ApiResourcePublicMediaObjectCollectionExtensionTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-    use ApiTestProviderTrait;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-        static::$alwaysBootKernel = false;
-        $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
-    }
-
     public function testGetCollectionReturnOnlyPublicMediaObjectForUnauthenticatedUser()
     {
         $client = self::createClient();

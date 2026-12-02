@@ -2,20 +2,14 @@
 
 namespace App\Tests\Functional\Api\Resource\Filter\Metadata;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
 use ApiPlatform\Symfony\Bundle\Test\Client;
-use App\Tests\Functional\Api\ApiTestProviderTrait;
-use App\Tests\Functional\ApiTestRequestTrait;
+use App\Tests\Functional\AbstractApiTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-class MediaObjectSubresourceFiltersTest extends ApiTestCase
+class MediaObjectSubresourceFiltersTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
-    use ApiTestProviderTrait;
-
     private Client $client;
-    private ?ParameterBagInterface $parameterBag = null;
 
     protected function setUp(): void
     {
@@ -23,12 +17,6 @@ class MediaObjectSubresourceFiltersTest extends ApiTestCase
         static::$alwaysBootKernel = false;
         $this->parameterBag = self::getContainer()->get(ParameterBagInterface::class);
         $this->client = static::createClient();
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
     }
 
     /**

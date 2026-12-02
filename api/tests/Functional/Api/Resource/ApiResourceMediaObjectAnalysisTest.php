@@ -2,14 +2,12 @@
 
 namespace App\Tests\Functional\Api\Resource;
 
-use ApiPlatform\Symfony\Bundle\Test\ApiTestCase;
+use App\Tests\Functional\AbstractApiTestCase;
 use App\Tests\Functional\ApiTestFileUploadTrait;
-use App\Tests\Functional\ApiTestRequestTrait;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
-class ApiResourceMediaObjectAnalysisTest extends ApiTestCase
+class ApiResourceMediaObjectAnalysisTest extends AbstractApiTestCase
 {
-    use ApiTestRequestTrait;
     use ApiTestFileUploadTrait;
 
     protected function setUp(): void
@@ -19,12 +17,6 @@ class ApiResourceMediaObjectAnalysisTest extends ApiTestCase
         $container = self::getContainer();
         $this->parameterBag = $container->get(ParameterBagInterface::class);
         $this->setUpTestFileUpload($container);
-    }
-
-    protected function tearDown(): void
-    {
-        $this->parameterBag = null;
-        parent::tearDown();
     }
 
     public function testCreateSucceedForTheAnalysisCreator(): void
