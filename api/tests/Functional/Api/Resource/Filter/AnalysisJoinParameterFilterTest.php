@@ -84,6 +84,37 @@ class AnalysisJoinParameterFilterTest extends AbstractApiTestCase
         $this->assertSame([], $this->getJoinIds($client, $path, 'subject.notes=not-found'));
     }
 
+    public function testAnalysisSummaryIsAccentInsensitiveOnMainAndNestedCollections(): void
+    {
+        $client = self::createClient();
+        $connection = self::getContainer()->get('doctrine')->getConnection();
+        $this->assertSame(1, $connection->executeStatement('UPDATE analyses SET summary = ? WHERE id = ?', ['Unique Baseline Café Marker', 36]));
+
+        foreach ([
+            '/api/data/analyses/zoo/bones' => [10, 11],
+            '/api/data/zoo/bones/63/analyses' => [10],
+            '/api/data/analyses/36/zoo/bones' => [10, 11],
+        ] as $path => $expected) {
+            $this->assertSame($expected, $this->getJoinIds($client, $path, 'analysis.summary=Unique%20Baseline%20Caf%C3%A9%20Marker'));
+            $this->assertSame($expected, $this->getJoinIds($client, $path, 'analysis.summary=baseline%20CAFE'));
+            $this->assertSame($expected, $this->getJoinIds($client, $path, 'analysis.summary=baseline%25caf_'));
+            $this->assertSame([], $this->getJoinIds($client, $path, 'analysis.summary=not-a-matching-summary'));
+        }
+    }
+
+    public function testPotteryNotesUseAccentInsensitiveLike(): void
+    {
+        $client = self::createClient();
+        $connection = self::getContainer()->get('doctrine')->getConnection();
+        $this->assertSame(1, $connection->executeStatement('UPDATE potteries SET notes = ? WHERE id = ?', ['Unique Baseline Café Marker', 1]));
+
+        foreach (['/api/data/analyses/potteries', '/api/data/potteries/1/analyses'] as $path) {
+            $this->assertSame([80, 82, 85, 89], $this->getJoinIds($client, $path, 'subject.notes=baseline%20CAFE'));
+            $this->assertSame([80, 82, 85, 89], $this->getJoinIds($client, $path, 'subject.notes=baseline%25caf_'));
+            $this->assertSame([], $this->getJoinIds($client, $path, 'subject.notes=not-a-matching-note'));
+        }
+    }
+
     public static function bitmapResults(): iterable
     {
         $main = '/api/data/analyses/zoo/bones';

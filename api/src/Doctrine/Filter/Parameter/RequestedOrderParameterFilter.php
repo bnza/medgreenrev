@@ -11,22 +11,26 @@ use ApiPlatform\Metadata\Operation;
 use ApiPlatform\Metadata\Parameter;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Parameter as OpenApiParameter;
-use ApiPlatform\State\ParameterNotFound;
 use Doctrine\ORM\QueryBuilder;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Preserves the requested precedence of multiple order parameters. API Platform
  * applies individual parameters in metadata order, not request order, so the
- * first supplied parameter in metadata order coordinates sorting once in the
- * order submitted. Only explicitly configured fields are considered; each
- * sort is delegated to the native SortFilter.
+ * first applicable parameter in metadata order coordinates sorting once in the
+ * order submitted. Only explicitly configured fields are considered; standard
+ * sorts are delegated to the native SortFilter.
  */
 final class RequestedOrderParameterFilter implements FilterInterface, OpenApiParameterFilterInterface
 {
     use BackwardCompatibleFilterDescriptionTrait;
 
     public function apply(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass, ?Operation $operation = null, array $context = []): void
+    {
+        self::coordinate($queryBuilder, $queryNameGenerator, $resourceClass, $operation, $context);
+    }
+
+    public static function coordinate(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator, string $resourceClass, ?Operation $operation = null, array $context = []): void
     {
         $parameter = $context['parameter'] ?? null;
         if (!$parameter instanceof QueryParameter || null === $operation) {
@@ -42,8 +46,14 @@ final class RequestedOrderParameterFilter implements FilterInterface, OpenApiPar
 
         $parameters = [];
         $firstKey = null;
+        $firstClass = null;
         foreach ($operation->getParameters() ?? [] as $key => $candidate) {
-            if (!$candidate instanceof QueryParameter || !$candidate->getFilter() instanceof self) {
+            if (!$candidate instanceof QueryParameter) {
+                continue;
+            }
+
+            $filter = $candidate->getFilter();
+            if (!$filter instanceof self && !$filter instanceof DynamicCollectionOrderParameterFilter) {
                 continue;
             }
 
@@ -52,17 +62,23 @@ final class RequestedOrderParameterFilter implements FilterInterface, OpenApiPar
                 continue;
             }
 
-            $property = $candidate->getProperty();
             $value = $candidate->getValue();
-            if (null === $property || '' === $property || null === $value || $value instanceof ParameterNotFound || !array_key_exists($matches[1], $order)) {
+            if (!array_key_exists($matches[1], $order) || !self::isDirection($order[$matches[1]]) || !self::isDirection($value)) {
                 continue;
             }
 
-            $firstKey ??= $key;
+            if ($filter instanceof self && null === ($candidate = self::isolateProperty($candidate))) {
+                continue;
+            }
+
+            if (null === $firstKey) {
+                $firstKey = $key;
+                $firstClass = $candidate::class;
+            }
             $parameters[$matches[1]] = $candidate;
         }
 
-        if (null === $firstKey || $firstKey !== $parameter->getKey()) {
+        if (null === $firstKey || $firstKey !== $parameter->getKey() || $firstClass !== $parameter::class) {
             return;
         }
 
@@ -72,12 +88,13 @@ final class RequestedOrderParameterFilter implements FilterInterface, OpenApiPar
                 continue;
             }
 
-            $candidate = $this->isolateProperty($parameters[$field]);
-            if (null === $candidate) {
-                continue;
+            $candidate = $parameters[$field];
+            $filter = $candidate->getFilter();
+            if ($filter instanceof DynamicCollectionOrderParameterFilter) {
+                $filter->applyForParameter($queryBuilder, $queryNameGenerator, $resourceClass, $operation, ['parameter' => $candidate] + $context);
+            } else {
+                $sortFilter->apply($queryBuilder, $queryNameGenerator, $resourceClass, $operation, ['parameter' => $candidate] + $context);
             }
-
-            $sortFilter->apply($queryBuilder, $queryNameGenerator, $resourceClass, $operation, ['parameter' => $candidate] + $context);
         }
     }
 
@@ -90,11 +107,16 @@ final class RequestedOrderParameterFilter implements FilterInterface, OpenApiPar
         return new OpenApiParameter(
             name: $parameter->getKey(),
             in: 'query',
-            schema: ['type' => 'string', 'default' => 'asc', 'enum' => ['asc', 'desc']],
+            schema: ['type' => 'string', 'enum' => ['asc', 'desc']],
         );
     }
 
-    private function isolateProperty(Parameter $parameter): ?Parameter
+    private static function isDirection(mixed $value): bool
+    {
+        return is_string($value) && in_array(strtoupper($value), ['ASC', 'DESC'], true);
+    }
+
+    private static function isolateProperty(Parameter $parameter): ?Parameter
     {
         $property = $parameter->getProperty();
         if (null === $property || '' === $property) {

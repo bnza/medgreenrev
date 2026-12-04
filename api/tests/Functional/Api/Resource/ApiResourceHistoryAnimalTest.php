@@ -151,4 +151,42 @@ class ApiResourceHistoryAnimalTest extends AbstractApiTestCase
         $this->assertNotNull($members[0]['taxonomyId']);
         $this->assertSame('Alectoris rufa', $members[0]['taxonomy']);
     }
+
+    public function testGetCollectionCsv(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/history/animals', [
+            'headers' => ['Accept' => 'text/csv'],
+        ]);
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('text/csv', $response->getHeaders()['content-type'][0]);
+    }
+
+    public function testGetCollectionFilteredByRangeAndArray(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/history/animals?chronologyLower[gte]=-5000&order[id]=asc');
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertArrayHasKey('member', $data);
+
+        $responseArray = $this->apiRequest($client, 'GET', '/api/data/history/animals?flat.family[]=Phasianidae');
+        $this->assertResponseIsSuccessful();
+        $dataArray = $responseArray->toArray();
+        $this->assertArrayHasKey('member', $dataArray);
+    }
+
+    public function testGetSubresourceCollection(): void
+    {
+        $client = self::createClient();
+        $locations = $this->getVocabulary('history/locations');
+        $locationId = $locations[0]['id'];
+
+        $response = $this->apiRequest($client, 'GET', "/api/data/history/locations/$locationId/animals");
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertArrayHasKey('member', $data);
+    }
 }

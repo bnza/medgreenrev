@@ -23,7 +23,6 @@ use App\Metadata\QueryParameter\IntegerExactQueryParameter;
 use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
 use App\Metadata\QueryParameter\IriQueryParameter;
 use App\Metadata\QueryParameter\PartialStringQueryParameter;
-use App\Metadata\QueryParameter\PartialUnaccentedQueryParameter;
 use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
 use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use Doctrine\ORM\Mapping as ORM;
@@ -61,7 +60,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         'analysis.responsible[]' => new ArrayQueryParameter(property: 'analysis.responsible'),
         'analysis.status' => new IntegerExactQueryParameter(property: 'analysis.status'),
         'analysis.status[]' => new ArrayQueryParameter(property: 'analysis.status', itemsSchema: ['type' => 'integer']),
-        'analysis.summary' => new PartialUnaccentedQueryParameter(property: 'analysis.summary'),
+        'analysis.summary' => new UnaccentedQueryParameter(property: 'analysis.summary'),
         'analysis.type' => new IriQueryParameter(property: 'analysis.type', targetClass: AnalysisType::class),
         'analysis.type[]' => new ArrayQueryParameter(property: 'analysis.type'),
         'analysis.type.code' => new ExactStringQueryParameter(property: 'analysis.type.code'),
@@ -116,7 +115,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         'subject.functionalForm[]' => new ArrayQueryParameter(property: 'subject.functionalForm'),
         'subject.functionalForm.functionalGroup' => new IriQueryParameter(property: 'subject.functionalForm.functionalGroup', targetClass: FunctionalGroup::class),
         'subject.functionalForm.functionalGroup[]' => new ArrayQueryParameter(property: 'subject.functionalForm.functionalGroup'),
-        'subject.notes' => new PartialUnaccentedQueryParameter(property: 'subject.notes'),
+        'subject.notes' => new UnaccentedQueryParameter(property: 'subject.notes'),
         'subject.notes[]' => new ArrayQueryParameter(property: 'subject.notes'),
         'subject.surfaceTreatment' => new IriQueryParameter(property: 'subject.surfaceTreatment', targetClass: SurfaceTreatment::class),
         'subject.surfaceTreatment[]' => new ArrayQueryParameter(property: 'subject.surfaceTreatment'),

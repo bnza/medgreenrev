@@ -344,6 +344,32 @@ class ApiResourceHistoryWrittenSourceTest extends AbstractApiTestCase
         $this->assertSame(404, $getResponse->getStatusCode());
     }
 
+    public function testGetCollectionCsv(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/history/written_sources', [
+            'headers' => ['Accept' => 'text/csv'],
+        ]);
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('text/csv', $response->getHeaders()['content-type'][0]);
+    }
+
+    public function testGetCollectionFilteredBySearchAliasAndOrder(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/history/written_sources?search=agricultura&order[title]=asc');
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertArrayHasKey('member', $data);
+
+        $responseExists = $this->apiRequest($client, 'GET', '/api/data/history/written_sources?exists[subtitle]=true');
+        $this->assertResponseIsSuccessful();
+        $dataExists = $responseExists->toArray();
+        $this->assertArrayHasKey('member', $dataExists);
+    }
+
     private function createWrittenSource(string $token): string
     {
         $client = self::createClient();

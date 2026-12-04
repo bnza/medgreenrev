@@ -2,10 +2,6 @@
 
 namespace App\Entity\Data\History;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -14,9 +10,18 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use App\Doctrine\Filter\OptionalUpperLimitRangeOverlapFilter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
+use App\Entity\Vocabulary\Century;
+use App\Entity\Vocabulary\History\Author;
 use App\Entity\Vocabulary\History\CitedWork;
+use App\Entity\Vocabulary\Region;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\IntegerExactQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\MultiPropertyUnaccentedQueryParameter;
+use App\Metadata\QueryParameter\OptionalUpperLimitRangeOverlapQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\Validator as AppAssert;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\SequenceGenerator;
@@ -36,6 +41,42 @@ use Symfony\Component\Validator\Constraints as Assert;
         new GetCollection(
             uriTemplate: '/data/history/written_sources_cited_works',
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
+            parameters: [
+                'citedWork' => new IriQueryParameter(property: 'citedWork', targetClass: CitedWork::class),
+                'citedWork[]' => new ArrayQueryParameter(property: 'citedWork'),
+                'exists[writtenSource.publicationDetails]' => new ExistsQueryParameter(property: 'writtenSource.publicationDetails'),
+                'exists[writtenSource.subtitle]' => new ExistsQueryParameter(property: 'writtenSource.subtitle'),
+                'exists[writtenSource.title]' => new ExistsQueryParameter(property: 'writtenSource.title'),
+                'exists[yearCompletedUpper]' => new ExistsQueryParameter(property: 'yearCompletedUpper'),
+                'order[citedWork.value]' => new RequestedOrderQueryParameter(property: 'citedWork.value'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[writtenSource.author.value]' => new RequestedOrderQueryParameter(property: 'writtenSource.author.value'),
+                'order[writtenSource.title]' => new RequestedOrderQueryParameter(property: 'writtenSource.title'),
+                'order[yearCompleted]' => new RequestedOrderQueryParameter(property: 'yearCompleted'),
+                'order[yearCompletedUpper]' => new RequestedOrderQueryParameter(property: 'yearCompletedUpper'),
+                'search' => new MultiPropertyUnaccentedQueryParameter(
+                    property: 'search',
+                    properties: ['writtenSource.title', 'writtenSource.author.value', 'writtenSource.author.variant'],
+                ),
+                'writtenSource' => new IriQueryParameter(property: 'writtenSource', targetClass: WrittenSource::class),
+                'writtenSource[]' => new ArrayQueryParameter(property: 'writtenSource'),
+                'writtenSource.author' => new IriQueryParameter(property: 'writtenSource.author', targetClass: Author::class),
+                'writtenSource.author[]' => new ArrayQueryParameter(property: 'writtenSource.author'),
+                'writtenSource.centuries.century' => new IriQueryParameter(property: 'writtenSource.centuries.century', targetClass: Century::class),
+                'writtenSource.centuries.century[]' => new ArrayQueryParameter(property: 'writtenSource.centuries.century'),
+                'writtenSource.publicationDetails' => new UnaccentedQueryParameter(property: 'writtenSource.publicationDetails'),
+                'writtenSource.regions.region' => new IriQueryParameter(property: 'writtenSource.regions.region', targetClass: Region::class),
+                'writtenSource.regions.region[]' => new ArrayQueryParameter(property: 'writtenSource.regions.region'),
+                'writtenSource.subtitle' => new UnaccentedQueryParameter(property: 'writtenSource.subtitle'),
+                'writtenSource.title' => new UnaccentedQueryParameter(property: 'writtenSource.title'),
+                'yearCompleted' => new OptionalUpperLimitRangeOverlapQueryParameter(
+                    property: 'yearCompleted',
+                    upperProperty: 'yearCompletedUpper',
+                ),
+                'yearCompleted[]' => new ArrayQueryParameter(property: 'yearCompleted', itemsSchema: ['type' => 'integer']),
+                'yearCompletedUpper' => new IntegerExactQueryParameter(property: 'yearCompletedUpper'),
+                'yearCompletedUpper[]' => new ArrayQueryParameter(property: 'yearCompletedUpper', itemsSchema: ['type' => 'integer']),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/data/history/written_sources/{parentId}/cited_works',
@@ -45,7 +86,43 @@ use Symfony\Component\Validator\Constraints as Assert;
                     toProperty: 'writtenSource',
                     fromClass: WrittenSource::class,
                 ),
-            ]
+            ],
+            parameters: [
+                'citedWork' => new IriQueryParameter(property: 'citedWork', targetClass: CitedWork::class),
+                'citedWork[]' => new ArrayQueryParameter(property: 'citedWork'),
+                'exists[writtenSource.publicationDetails]' => new ExistsQueryParameter(property: 'writtenSource.publicationDetails'),
+                'exists[writtenSource.subtitle]' => new ExistsQueryParameter(property: 'writtenSource.subtitle'),
+                'exists[writtenSource.title]' => new ExistsQueryParameter(property: 'writtenSource.title'),
+                'exists[yearCompletedUpper]' => new ExistsQueryParameter(property: 'yearCompletedUpper'),
+                'order[citedWork.value]' => new RequestedOrderQueryParameter(property: 'citedWork.value'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[writtenSource.author.value]' => new RequestedOrderQueryParameter(property: 'writtenSource.author.value'),
+                'order[writtenSource.title]' => new RequestedOrderQueryParameter(property: 'writtenSource.title'),
+                'order[yearCompleted]' => new RequestedOrderQueryParameter(property: 'yearCompleted'),
+                'order[yearCompletedUpper]' => new RequestedOrderQueryParameter(property: 'yearCompletedUpper'),
+                'search' => new MultiPropertyUnaccentedQueryParameter(
+                    property: 'search',
+                    properties: ['writtenSource.title', 'writtenSource.author.value', 'writtenSource.author.variant'],
+                ),
+                'writtenSource' => new IriQueryParameter(property: 'writtenSource', targetClass: WrittenSource::class),
+                'writtenSource[]' => new ArrayQueryParameter(property: 'writtenSource'),
+                'writtenSource.author' => new IriQueryParameter(property: 'writtenSource.author', targetClass: Author::class),
+                'writtenSource.author[]' => new ArrayQueryParameter(property: 'writtenSource.author'),
+                'writtenSource.centuries.century' => new IriQueryParameter(property: 'writtenSource.centuries.century', targetClass: Century::class),
+                'writtenSource.centuries.century[]' => new ArrayQueryParameter(property: 'writtenSource.centuries.century'),
+                'writtenSource.publicationDetails' => new UnaccentedQueryParameter(property: 'writtenSource.publicationDetails'),
+                'writtenSource.regions.region' => new IriQueryParameter(property: 'writtenSource.regions.region', targetClass: Region::class),
+                'writtenSource.regions.region[]' => new ArrayQueryParameter(property: 'writtenSource.regions.region'),
+                'writtenSource.subtitle' => new UnaccentedQueryParameter(property: 'writtenSource.subtitle'),
+                'writtenSource.title' => new UnaccentedQueryParameter(property: 'writtenSource.title'),
+                'yearCompleted' => new OptionalUpperLimitRangeOverlapQueryParameter(
+                    property: 'yearCompleted',
+                    upperProperty: 'yearCompletedUpper',
+                ),
+                'yearCompleted[]' => new ArrayQueryParameter(property: 'yearCompleted', itemsSchema: ['type' => 'integer']),
+                'yearCompletedUpper' => new IntegerExactQueryParameter(property: 'yearCompletedUpper'),
+                'yearCompletedUpper[]' => new ArrayQueryParameter(property: 'yearCompletedUpper', itemsSchema: ['type' => 'integer']),
+            ],
         ),
         new Post(
             uriTemplate: '/data/history/written_sources_cited_works',
@@ -64,56 +141,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     normalizationContext: ['groups' => ['history_written_sources_cited_works:acl:read']],
     denormalizationContext: ['groups' => ['history_written_sources_cited_works:create']],
     order: ['id' => 'DESC'],
-)]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: [
-        'id',
-        'writtenSource.author.value',
-        'writtenSource.title',
-        'citedWork.value',
-        'yearCompleted',
-        'yearCompletedUpper',
-    ])]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'citedWork' => 'exact',
-        'writtenSource' => 'exact',
-        'writtenSource.author' => 'exact',
-        'writtenSource.centuries.century' => 'exact',
-        'writtenSource.regions.region' => 'exact',
-        'yearCompleted' => 'exact',
-        'yearCompletedUpper' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'writtenSource.title',
-        'writtenSource.subtitle',
-        'writtenSource.publicationDetails',
-        'yearCompletedUpper',
-        //        'search' => ['writtenSource.title', 'writtenSource.author.value', 'writtenSource.author.variant'],
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'writtenSource.title',
-        'writtenSource.subtitle',
-        'writtenSource.publicationDetails',
-        'search' => ['writtenSource.title', 'writtenSource.author.value', 'writtenSource.author.variant'],
-    ]
-)]
-#[ApiFilter(
-    OptionalUpperLimitRangeOverlapFilter::class,
-    properties: [
-        'yearCompleted' => [
-            'lowerProperty' => 'yearCompleted',
-            'upperProperty' => 'yearCompletedUpper',
-        ],
-    ]
 )]
 class WrittenSourceCitedWork
 {

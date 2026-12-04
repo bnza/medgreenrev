@@ -102,14 +102,22 @@ class SearchMultiPropertyAliasFilter extends AbstractFilter
         }
 
         $relation = array_shift($segments);
-        $joinAlias = $currentAlias.'_'.$relation;
+        $joinPath = $currentAlias.'.'.$relation;
+        $joinAlias = null;
+        foreach ($queryBuilder->getDQLPart('join') as $joins) {
+            foreach ($joins as $join) {
+                if ($join->getJoin() === $joinPath && 'LEFT' === strtoupper($join->getJoinType()) && null === $join->getCondition()) {
+                    $joinAlias = $join->getAlias();
+                    break 2;
+                }
+            }
+        }
 
-        $existingAliases = array_column(
-            $queryBuilder->getDQLPart('join')[$currentAlias] ?? [],
-            'alias'
-        );
-        if (!\in_array($joinAlias, $existingAliases, true)) {
-            $queryBuilder->leftJoin(sprintf('%s.%s', $currentAlias, $relation), $joinAlias);
+        if (null === $joinAlias) {
+            do {
+                $joinAlias = $queryNameGenerator->generateJoinAlias($relation);
+            } while (\in_array($joinAlias, $queryBuilder->getAllAliases(), true));
+            $queryBuilder->leftJoin($joinPath, $joinAlias);
         }
 
         $this->buildLikeExpression($queryBuilder, $queryNameGenerator, $joinAlias, $segments, $search, $orX);

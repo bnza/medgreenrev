@@ -24484,8 +24484,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisBotanyCharcoal analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisBotanyCharcoal analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisBotanyCharcoal analysis.type */
         'analysis.type'?: string
         /** @description AnalysisBotanyCharcoal analysis.type[] */
@@ -24909,8 +24907,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisBotanyCharcoal analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisBotanyCharcoal analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisBotanyCharcoal analysis.type */
         'analysis.type'?: string
         /** @description AnalysisBotanyCharcoal analysis.type[] */
@@ -25130,8 +25126,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisBotanyCharcoal analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisBotanyCharcoal analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisBotanyCharcoal analysis.type */
         'analysis.type'?: string
         /** @description AnalysisBotanyCharcoal analysis.type[] */
@@ -25351,8 +25345,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisBotanySeed analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisBotanySeed analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisBotanySeed analysis.type */
         'analysis.type'?: string
         /** @description AnalysisBotanySeed analysis.type[] */
@@ -25780,8 +25772,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisBotanySeed analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisBotanySeed analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisBotanySeed analysis.type */
         'analysis.type'?: string
         /** @description AnalysisBotanySeed analysis.type[] */
@@ -26005,8 +25995,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisBotanySeed analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisBotanySeed analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisBotanySeed analysis.type */
         'analysis.type'?: string
         /** @description AnalysisBotanySeed analysis.type[] */
@@ -26230,8 +26218,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisContextBotany analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisContextBotany analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisContextBotany analysis.type */
         'analysis.type'?: string
         /** @description AnalysisContextBotany analysis.type[] */
@@ -26659,8 +26645,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisContextBotany analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisContextBotany analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisContextBotany analysis.type */
         'analysis.type'?: string
         /** @description AnalysisContextBotany analysis.type[] */
@@ -26884,8 +26868,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisContextBotany analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisContextBotany analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisContextBotany analysis.type */
         'analysis.type'?: string
         /** @description AnalysisContextBotany analysis.type[] */
@@ -27457,8 +27439,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisContextZoo analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisContextZoo analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisContextZoo analysis.type */
         'analysis.type'?: string
         /** @description AnalysisContextZoo analysis.type[] */
@@ -27888,8 +27868,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisContextZoo analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisContextZoo analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisContextZoo analysis.type */
         'analysis.type'?: string
         /** @description AnalysisContextZoo analysis.type[] */
@@ -28115,8 +28093,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisContextZoo analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisContextZoo analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisContextZoo analysis.type */
         'analysis.type'?: string
         /** @description AnalysisContextZoo analysis.type[] */
@@ -28403,8 +28379,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisIndividual analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisIndividual analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisIndividual analysis.type */
         'analysis.type'?: string
         /** @description AnalysisIndividual analysis.type[] */
@@ -28818,8 +28792,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisIndividual analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisIndividual analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisIndividual analysis.type */
         'analysis.type'?: string
         /** @description AnalysisIndividual analysis.type[] */
@@ -29029,8 +29001,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisIndividual analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisIndividual analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisIndividual analysis.type */
         'analysis.type'?: string
         /** @description AnalysisIndividual analysis.type[] */
@@ -29240,8 +29210,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisPottery analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisPottery analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisPottery analysis.type */
         'analysis.type'?: string
         /** @description AnalysisPottery analysis.type[] */
@@ -29729,8 +29697,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisPottery analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisPottery analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisPottery analysis.type */
         'analysis.type'?: string
         /** @description AnalysisPottery analysis.type[] */
@@ -30014,8 +29980,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisPottery analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisPottery analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisPottery analysis.type */
         'analysis.type'?: string
         /** @description AnalysisPottery analysis.type[] */
@@ -30299,8 +30263,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSample analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSample analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSample analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSample analysis.type[] */
@@ -30742,8 +30704,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSample analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSample analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSample analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSample analysis.type[] */
@@ -30981,8 +30941,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSample analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSample analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSample analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSample analysis.type[] */
@@ -31220,8 +31178,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSampleBotany analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSampleBotany analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSampleBotany analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSampleBotany analysis.type[] */
@@ -31683,8 +31639,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSampleBotany analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSampleBotany analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSampleBotany analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSampleBotany analysis.type[] */
@@ -31942,8 +31896,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSampleBotany analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSampleBotany analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSampleBotany analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSampleBotany analysis.type[] */
@@ -32549,8 +32501,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSampleMicrostratigraphy analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSampleMicrostratigraphy analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSampleMicrostratigraphy analysis.type[] */
@@ -33002,8 +32952,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSampleMicrostratigraphy analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSampleMicrostratigraphy analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSampleMicrostratigraphy analysis.type[] */
@@ -33251,8 +33199,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSampleMicrostratigraphy analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSampleMicrostratigraphy analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSampleMicrostratigraphy analysis.type[] */
@@ -33500,8 +33446,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSampleMicrostratigraphy analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSampleMicrostratigraphy analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSampleMicrostratigraphy analysis.type[] */
@@ -33749,8 +33693,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSedimentCoreDepth analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSedimentCoreDepth analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSedimentCoreDepth analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSedimentCoreDepth analysis.type[] */
@@ -34216,8 +34158,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSedimentCoreDepth analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSedimentCoreDepth analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSedimentCoreDepth analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSedimentCoreDepth analysis.type[] */
@@ -34479,8 +34419,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSedimentCoreDepth analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSedimentCoreDepth analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSedimentCoreDepth analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSedimentCoreDepth analysis.type[] */
@@ -34742,8 +34680,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSedimentCoreDepthBotany analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSedimentCoreDepthBotany analysis.type[] */
@@ -35229,8 +35165,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSedimentCoreDepthBotany analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSedimentCoreDepthBotany analysis.type[] */
@@ -35512,8 +35446,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSedimentCoreDepthBotany analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSedimentCoreDepthBotany analysis.type[] */
@@ -36143,8 +36075,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSiteAnthropology analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSiteAnthropology analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSiteAnthropology analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSiteAnthropology analysis.type[] */
@@ -36456,8 +36386,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSiteAnthropology analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSiteAnthropology analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSiteAnthropology analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSiteAnthropology analysis.type[] */
@@ -36565,8 +36493,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisSiteAnthropology analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisSiteAnthropology analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisSiteAnthropology analysis.type */
         'analysis.type'?: string
         /** @description AnalysisSiteAnthropology analysis.type[] */
@@ -36793,8 +36719,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisZooBone analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisZooBone analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisZooBone analysis.type */
         'analysis.type'?: string
         /** @description AnalysisZooBone analysis.type[] */
@@ -37238,8 +37162,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisZooBone analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisZooBone analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisZooBone analysis.type */
         'analysis.type'?: string
         /** @description AnalysisZooBone analysis.type[] */
@@ -37479,8 +37401,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisZooBone analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisZooBone analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisZooBone analysis.type */
         'analysis.type'?: string
         /** @description AnalysisZooBone analysis.type[] */
@@ -37720,8 +37640,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisZooTooth analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisZooTooth analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisZooTooth analysis.type */
         'analysis.type'?: string
         /** @description AnalysisZooTooth analysis.type[] */
@@ -38153,8 +38071,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisZooTooth analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisZooTooth analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisZooTooth analysis.type */
         'analysis.type'?: string
         /** @description AnalysisZooTooth analysis.type[] */
@@ -38382,8 +38298,6 @@ export interface operations {
         'analysis.status[]'?: number[]
         /** @description AnalysisZooTooth analysis.summary */
         'analysis.summary'?: string
-        /** @description AnalysisZooTooth analysis.summary */
-        'analysis.summary[]'?: string[]
         /** @description AnalysisZooTooth analysis.type */
         'analysis.type'?: string
         /** @description AnalysisZooTooth analysis.type[] */
@@ -42419,75 +42333,116 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[animal]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[createdBy.email]'?: 'asc' | 'desc'
-        'order[language.value]'?: 'asc' | 'desc'
-        'order[location.region.value]'?: 'asc' | 'desc'
-        'order[location.value]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[reference]'?: 'asc' | 'desc'
-        'order[flat.value]'?: 'asc' | 'desc'
-        'order[flat.englishName]'?: 'asc' | 'desc'
-        'order[flat.spanishName]'?: 'asc' | 'desc'
-        'order[flat.class]'?: 'asc' | 'desc'
-        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal animal */
         animal?: string
-        englishName?: string
-        'flat.taxonomyId'?: number
-        'flat.taxonomyId[]'?: number[]
-        'flat.class'?: string
-        'flat.class[]'?: string[]
-        'flat.family'?: string
-        'flat.family[]'?: string[]
-        'flat.englishName'?: string
+        /** @description HistoryAnimal chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'createdBy.email'?: string
-        'createdBy.email[]'?: string[]
-        language?: string
-        'language[]'?: string[]
-        location?: string
-        'location[]'?: string[]
-        'location.region'?: string
-        'location.region[]'?: string[]
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryAnimal chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description HistoryAnimal chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryAnimal chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryAnimal chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryAnimal chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryAnimal createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryAnimal createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryAnimal englishName */
+        englishName?: string
+        /** @description HistoryAnimal exists[flat.family] */
         'exists[flat.family]'?: boolean
+        /** @description HistoryAnimal exists[flat.taxonomyId] */
+        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryAnimal exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: location.region.value
-         * @example cafè
-         */
-        'location.region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
-        notes?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: reference
-         * @example cafè
-         */
-        reference?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: flat.spanishName
-         * @example cafè
-         */
+        /** @description HistoryAnimal flat.class */
+        'flat.class'?: string
+        /** @description HistoryAnimal flat.class[] */
+        'flat.class[]'?: string[]
+        /** @description HistoryAnimal flat.englishName */
+        'flat.englishName'?: string
+        /** @description HistoryAnimal flat.family */
+        'flat.family'?: string
+        /** @description HistoryAnimal flat.family[] */
+        'flat.family[]'?: string[]
+        /** @description HistoryAnimal flat.spanishName */
         'flat.spanishName'?: string
+        /** @description HistoryAnimal flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryAnimal flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryAnimal language */
+        language?: string
+        /** @description HistoryAnimal language[] */
+        'language[]'?: string[]
+        /** @description HistoryAnimal location */
+        location?: string
+        /** @description HistoryAnimal location[] */
+        'location[]'?: string[]
+        /** @description HistoryAnimal location.region */
+        'location.region'?: string
+        /** @description HistoryAnimal location.region[] */
+        'location.region[]'?: string[]
+        /** @description HistoryAnimal location.region.value */
+        'location.region.value'?: string
+        /** @description HistoryAnimal notes */
+        notes?: string
+        /** @description HistoryAnimal order[animal] */
+        'order[animal]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.class] */
+        'order[flat.class]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.family] */
+        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.spanishName] */
+        'order[flat.spanishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal reference */
+        reference?: string
       }
       header?: never
       path?: never
@@ -42723,75 +42678,116 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[animal]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[createdBy.email]'?: 'asc' | 'desc'
-        'order[language.value]'?: 'asc' | 'desc'
-        'order[location.region.value]'?: 'asc' | 'desc'
-        'order[location.value]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[reference]'?: 'asc' | 'desc'
-        'order[flat.value]'?: 'asc' | 'desc'
-        'order[flat.englishName]'?: 'asc' | 'desc'
-        'order[flat.spanishName]'?: 'asc' | 'desc'
-        'order[flat.class]'?: 'asc' | 'desc'
-        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal animal */
         animal?: string
-        englishName?: string
-        'flat.taxonomyId'?: number
-        'flat.taxonomyId[]'?: number[]
-        'flat.class'?: string
-        'flat.class[]'?: string[]
-        'flat.family'?: string
-        'flat.family[]'?: string[]
-        'flat.englishName'?: string
+        /** @description HistoryAnimal chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'createdBy.email'?: string
-        'createdBy.email[]'?: string[]
-        language?: string
-        'language[]'?: string[]
-        location?: string
-        'location[]'?: string[]
-        'location.region'?: string
-        'location.region[]'?: string[]
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryAnimal chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description HistoryAnimal chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryAnimal chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryAnimal chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryAnimal chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryAnimal createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryAnimal createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryAnimal englishName */
+        englishName?: string
+        /** @description HistoryAnimal exists[flat.family] */
         'exists[flat.family]'?: boolean
+        /** @description HistoryAnimal exists[flat.taxonomyId] */
+        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryAnimal exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: location.region.value
-         * @example cafè
-         */
-        'location.region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
-        notes?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: reference
-         * @example cafè
-         */
-        reference?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: flat.spanishName
-         * @example cafè
-         */
+        /** @description HistoryAnimal flat.class */
+        'flat.class'?: string
+        /** @description HistoryAnimal flat.class[] */
+        'flat.class[]'?: string[]
+        /** @description HistoryAnimal flat.englishName */
+        'flat.englishName'?: string
+        /** @description HistoryAnimal flat.family */
+        'flat.family'?: string
+        /** @description HistoryAnimal flat.family[] */
+        'flat.family[]'?: string[]
+        /** @description HistoryAnimal flat.spanishName */
         'flat.spanishName'?: string
+        /** @description HistoryAnimal flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryAnimal flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryAnimal language */
+        language?: string
+        /** @description HistoryAnimal language[] */
+        'language[]'?: string[]
+        /** @description HistoryAnimal location */
+        location?: string
+        /** @description HistoryAnimal location[] */
+        'location[]'?: string[]
+        /** @description HistoryAnimal location.region */
+        'location.region'?: string
+        /** @description HistoryAnimal location.region[] */
+        'location.region[]'?: string[]
+        /** @description HistoryAnimal location.region.value */
+        'location.region.value'?: string
+        /** @description HistoryAnimal notes */
+        notes?: string
+        /** @description HistoryAnimal order[animal] */
+        'order[animal]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.class] */
+        'order[flat.class]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.family] */
+        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.spanishName] */
+        'order[flat.spanishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal reference */
+        reference?: string
       }
       header?: never
       path: {
@@ -42821,75 +42817,116 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'order[id]'?: 'asc' | 'desc'
-        'order[animal]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[createdBy.email]'?: 'asc' | 'desc'
-        'order[language.value]'?: 'asc' | 'desc'
-        'order[location.region.value]'?: 'asc' | 'desc'
-        'order[location.value]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[reference]'?: 'asc' | 'desc'
-        'order[flat.value]'?: 'asc' | 'desc'
-        'order[flat.englishName]'?: 'asc' | 'desc'
-        'order[flat.spanishName]'?: 'asc' | 'desc'
-        'order[flat.class]'?: 'asc' | 'desc'
-        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal animal */
         animal?: string
-        englishName?: string
-        'flat.taxonomyId'?: number
-        'flat.taxonomyId[]'?: number[]
-        'flat.class'?: string
-        'flat.class[]'?: string[]
-        'flat.family'?: string
-        'flat.family[]'?: string[]
-        'flat.englishName'?: string
+        /** @description HistoryAnimal chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'createdBy.email'?: string
-        'createdBy.email[]'?: string[]
-        language?: string
-        'language[]'?: string[]
-        location?: string
-        'location[]'?: string[]
-        'location.region'?: string
-        'location.region[]'?: string[]
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryAnimal chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description HistoryAnimal chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryAnimal chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryAnimal chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryAnimal chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryAnimal createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryAnimal createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryAnimal englishName */
+        englishName?: string
+        /** @description HistoryAnimal exists[flat.family] */
         'exists[flat.family]'?: boolean
+        /** @description HistoryAnimal exists[flat.taxonomyId] */
+        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryAnimal exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: location.region.value
-         * @example cafè
-         */
-        'location.region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
-        notes?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: reference
-         * @example cafè
-         */
-        reference?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: flat.spanishName
-         * @example cafè
-         */
+        /** @description HistoryAnimal flat.class */
+        'flat.class'?: string
+        /** @description HistoryAnimal flat.class[] */
+        'flat.class[]'?: string[]
+        /** @description HistoryAnimal flat.englishName */
+        'flat.englishName'?: string
+        /** @description HistoryAnimal flat.family */
+        'flat.family'?: string
+        /** @description HistoryAnimal flat.family[] */
+        'flat.family[]'?: string[]
+        /** @description HistoryAnimal flat.spanishName */
         'flat.spanishName'?: string
+        /** @description HistoryAnimal flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryAnimal flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryAnimal language */
+        language?: string
+        /** @description HistoryAnimal language[] */
+        'language[]'?: string[]
+        /** @description HistoryAnimal location */
+        location?: string
+        /** @description HistoryAnimal location[] */
+        'location[]'?: string[]
+        /** @description HistoryAnimal location.region */
+        'location.region'?: string
+        /** @description HistoryAnimal location.region[] */
+        'location.region[]'?: string[]
+        /** @description HistoryAnimal location.region.value */
+        'location.region.value'?: string
+        /** @description HistoryAnimal notes */
+        notes?: string
+        /** @description HistoryAnimal order[animal] */
+        'order[animal]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.class] */
+        'order[flat.class]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.family] */
+        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.spanishName] */
+        'order[flat.spanishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal reference */
+        reference?: string
       }
       header?: never
       path?: never
@@ -42923,7 +42960,118 @@ export interface operations {
   }
   api_featuresextent_matchedhistoryanimals_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description HistoryAnimal animal */
+        animal?: string
+        /** @description HistoryAnimal chronologyLower */
+        chronologyLower?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description HistoryAnimal chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryAnimal chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description HistoryAnimal chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryAnimal createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryAnimal createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryAnimal englishName */
+        englishName?: string
+        /** @description HistoryAnimal exists[flat.family] */
+        'exists[flat.family]'?: boolean
+        /** @description HistoryAnimal exists[flat.taxonomyId] */
+        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryAnimal exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description HistoryAnimal flat.class */
+        'flat.class'?: string
+        /** @description HistoryAnimal flat.class[] */
+        'flat.class[]'?: string[]
+        /** @description HistoryAnimal flat.englishName */
+        'flat.englishName'?: string
+        /** @description HistoryAnimal flat.family */
+        'flat.family'?: string
+        /** @description HistoryAnimal flat.family[] */
+        'flat.family[]'?: string[]
+        /** @description HistoryAnimal flat.spanishName */
+        'flat.spanishName'?: string
+        /** @description HistoryAnimal flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryAnimal flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryAnimal language */
+        language?: string
+        /** @description HistoryAnimal language[] */
+        'language[]'?: string[]
+        /** @description HistoryAnimal location */
+        location?: string
+        /** @description HistoryAnimal location[] */
+        'location[]'?: string[]
+        /** @description HistoryAnimal location.region */
+        'location.region'?: string
+        /** @description HistoryAnimal location.region[] */
+        'location.region[]'?: string[]
+        /** @description HistoryAnimal location.region.value */
+        'location.region.value'?: string
+        /** @description HistoryAnimal notes */
+        notes?: string
+        /** @description HistoryAnimal order[animal] */
+        'order[animal]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.class] */
+        'order[flat.class]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.family] */
+        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.spanishName] */
+        'order[flat.spanishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal reference */
+        reference?: string
+      }
       header?: never
       path?: never
       cookie?: never
@@ -42957,75 +43105,116 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[animal]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[createdBy.email]'?: 'asc' | 'desc'
-        'order[language.value]'?: 'asc' | 'desc'
-        'order[location.region.value]'?: 'asc' | 'desc'
-        'order[location.value]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[reference]'?: 'asc' | 'desc'
-        'order[flat.value]'?: 'asc' | 'desc'
-        'order[flat.englishName]'?: 'asc' | 'desc'
-        'order[flat.spanishName]'?: 'asc' | 'desc'
-        'order[flat.class]'?: 'asc' | 'desc'
-        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal animal */
         animal?: string
-        englishName?: string
-        'flat.taxonomyId'?: number
-        'flat.taxonomyId[]'?: number[]
-        'flat.class'?: string
-        'flat.class[]'?: string[]
-        'flat.family'?: string
-        'flat.family[]'?: string[]
-        'flat.englishName'?: string
+        /** @description HistoryAnimal chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'createdBy.email'?: string
-        'createdBy.email[]'?: string[]
-        language?: string
-        'language[]'?: string[]
-        location?: string
-        'location[]'?: string[]
-        'location.region'?: string
-        'location.region[]'?: string[]
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryAnimal chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description HistoryAnimal chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryAnimal chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryAnimal chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryAnimal chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryAnimal createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryAnimal createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryAnimal englishName */
+        englishName?: string
+        /** @description HistoryAnimal exists[flat.family] */
         'exists[flat.family]'?: boolean
+        /** @description HistoryAnimal exists[flat.taxonomyId] */
+        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryAnimal exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: location.region.value
-         * @example cafè
-         */
-        'location.region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
-        notes?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: reference
-         * @example cafè
-         */
-        reference?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: flat.spanishName
-         * @example cafè
-         */
+        /** @description HistoryAnimal flat.class */
+        'flat.class'?: string
+        /** @description HistoryAnimal flat.class[] */
+        'flat.class[]'?: string[]
+        /** @description HistoryAnimal flat.englishName */
+        'flat.englishName'?: string
+        /** @description HistoryAnimal flat.family */
+        'flat.family'?: string
+        /** @description HistoryAnimal flat.family[] */
+        'flat.family[]'?: string[]
+        /** @description HistoryAnimal flat.spanishName */
         'flat.spanishName'?: string
+        /** @description HistoryAnimal flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryAnimal flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryAnimal language */
+        language?: string
+        /** @description HistoryAnimal language[] */
+        'language[]'?: string[]
+        /** @description HistoryAnimal location */
+        location?: string
+        /** @description HistoryAnimal location[] */
+        'location[]'?: string[]
+        /** @description HistoryAnimal location.region */
+        'location.region'?: string
+        /** @description HistoryAnimal location.region[] */
+        'location.region[]'?: string[]
+        /** @description HistoryAnimal location.region.value */
+        'location.region.value'?: string
+        /** @description HistoryAnimal notes */
+        notes?: string
+        /** @description HistoryAnimal order[animal] */
+        'order[animal]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.class] */
+        'order[flat.class]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.family] */
+        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.spanishName] */
+        'order[flat.spanishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal reference */
+        reference?: string
       }
       header?: never
       path?: never
@@ -43047,7 +43236,118 @@ export interface operations {
   }
   api_featuresnumber_matchedhistoryanimals_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description HistoryAnimal animal */
+        animal?: string
+        /** @description HistoryAnimal chronologyLower */
+        chronologyLower?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryAnimal chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description HistoryAnimal chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryAnimal chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryAnimal chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description HistoryAnimal chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryAnimal createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryAnimal createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryAnimal englishName */
+        englishName?: string
+        /** @description HistoryAnimal exists[flat.family] */
+        'exists[flat.family]'?: boolean
+        /** @description HistoryAnimal exists[flat.taxonomyId] */
+        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryAnimal exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description HistoryAnimal flat.class */
+        'flat.class'?: string
+        /** @description HistoryAnimal flat.class[] */
+        'flat.class[]'?: string[]
+        /** @description HistoryAnimal flat.englishName */
+        'flat.englishName'?: string
+        /** @description HistoryAnimal flat.family */
+        'flat.family'?: string
+        /** @description HistoryAnimal flat.family[] */
+        'flat.family[]'?: string[]
+        /** @description HistoryAnimal flat.spanishName */
+        'flat.spanishName'?: string
+        /** @description HistoryAnimal flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryAnimal flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryAnimal language */
+        language?: string
+        /** @description HistoryAnimal language[] */
+        'language[]'?: string[]
+        /** @description HistoryAnimal location */
+        location?: string
+        /** @description HistoryAnimal location[] */
+        'location[]'?: string[]
+        /** @description HistoryAnimal location.region */
+        'location.region'?: string
+        /** @description HistoryAnimal location.region[] */
+        'location.region[]'?: string[]
+        /** @description HistoryAnimal location.region.value */
+        'location.region.value'?: string
+        /** @description HistoryAnimal notes */
+        notes?: string
+        /** @description HistoryAnimal order[animal] */
+        'order[animal]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.class] */
+        'order[flat.class]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.family] */
+        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.spanishName] */
+        'order[flat.spanishName]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryAnimal reference */
+        reference?: string
+      }
       header?: never
       path?: never
       cookie?: never
@@ -43083,64 +43383,103 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[createdBy.email]'?: 'asc' | 'desc'
-        'order[plant]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[flat.englishName]'?: 'asc' | 'desc'
-        'order[flat.value]'?: 'asc' | 'desc'
-        'order[language.value]'?: 'asc' | 'desc'
-        'order[location.region.value]'?: 'asc' | 'desc'
-        'order[location.value]'?: 'asc' | 'desc'
-        'order[reference]'?: 'asc' | 'desc'
-        plant?: string
-        englishName?: string
-        'flat.taxonomyId'?: number
-        'flat.taxonomyId[]'?: number[]
-        'flat.classId'?: number
-        'flat.classId[]'?: number[]
-        'flat.familyId'?: number
-        'flat.familyId[]'?: number[]
-        'flat.genusId'?: number
-        'flat.genusId[]'?: number[]
-        language?: string
-        'language[]'?: string[]
-        location?: string
-        'location[]'?: string[]
+        /** @description HistoryPlant chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'createdBy.email'?: string
-        'createdBy.email[]'?: string[]
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryPlant chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description HistoryPlant chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryPlant chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryPlant chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
+        /** @description HistoryPlant chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryPlant createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryPlant createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryPlant englishName */
+        englishName?: string
+        /** @description HistoryPlant exists[flat.taxonomyId] */
         'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryPlant exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: location.region.value
-         * @example cafè
-         */
+        /** @description HistoryPlant flat.classId */
+        'flat.classId'?: number
+        /** @description HistoryPlant flat.classId[] */
+        'flat.classId[]'?: number[]
+        /** @description HistoryPlant flat.familyId */
+        'flat.familyId'?: number
+        /** @description HistoryPlant flat.familyId[] */
+        'flat.familyId[]'?: number[]
+        /** @description HistoryPlant flat.genusId */
+        'flat.genusId'?: number
+        /** @description HistoryPlant flat.genusId[] */
+        'flat.genusId[]'?: number[]
+        /** @description HistoryPlant flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryPlant flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryPlant language */
+        language?: string
+        /** @description HistoryPlant language[] */
+        'language[]'?: string[]
+        /** @description HistoryPlant location */
+        location?: string
+        /** @description HistoryPlant location[] */
+        'location[]'?: string[]
+        /** @description HistoryPlant location.region.value */
         'location.region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
+        /** @description HistoryPlant notes */
         notes?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: reference
-         * @example cafè
-         */
+        /** @description HistoryPlant order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[plant] */
+        'order[plant]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryPlant plant */
+        plant?: string
+        /** @description HistoryPlant reference */
         reference?: string
       }
       header?: never
@@ -43173,64 +43512,103 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[createdBy.email]'?: 'asc' | 'desc'
-        'order[plant]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[flat.englishName]'?: 'asc' | 'desc'
-        'order[flat.value]'?: 'asc' | 'desc'
-        'order[language.value]'?: 'asc' | 'desc'
-        'order[location.region.value]'?: 'asc' | 'desc'
-        'order[location.value]'?: 'asc' | 'desc'
-        'order[reference]'?: 'asc' | 'desc'
-        plant?: string
-        englishName?: string
-        'flat.taxonomyId'?: number
-        'flat.taxonomyId[]'?: number[]
-        'flat.classId'?: number
-        'flat.classId[]'?: number[]
-        'flat.familyId'?: number
-        'flat.familyId[]'?: number[]
-        'flat.genusId'?: number
-        'flat.genusId[]'?: number[]
-        language?: string
-        'language[]'?: string[]
-        location?: string
-        'location[]'?: string[]
+        /** @description HistoryPlant chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'createdBy.email'?: string
-        'createdBy.email[]'?: string[]
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryPlant chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description HistoryPlant chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryPlant chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryPlant chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
+        /** @description HistoryPlant chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryPlant createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryPlant createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryPlant englishName */
+        englishName?: string
+        /** @description HistoryPlant exists[flat.taxonomyId] */
         'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryPlant exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: location.region.value
-         * @example cafè
-         */
+        /** @description HistoryPlant flat.classId */
+        'flat.classId'?: number
+        /** @description HistoryPlant flat.classId[] */
+        'flat.classId[]'?: number[]
+        /** @description HistoryPlant flat.familyId */
+        'flat.familyId'?: number
+        /** @description HistoryPlant flat.familyId[] */
+        'flat.familyId[]'?: number[]
+        /** @description HistoryPlant flat.genusId */
+        'flat.genusId'?: number
+        /** @description HistoryPlant flat.genusId[] */
+        'flat.genusId[]'?: number[]
+        /** @description HistoryPlant flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryPlant flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryPlant language */
+        language?: string
+        /** @description HistoryPlant language[] */
+        'language[]'?: string[]
+        /** @description HistoryPlant location */
+        location?: string
+        /** @description HistoryPlant location[] */
+        'location[]'?: string[]
+        /** @description HistoryPlant location.region.value */
         'location.region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
+        /** @description HistoryPlant notes */
         notes?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: reference
-         * @example cafè
-         */
+        /** @description HistoryPlant order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[plant] */
+        'order[plant]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryPlant plant */
+        plant?: string
+        /** @description HistoryPlant reference */
         reference?: string
       }
       header?: never
@@ -43467,64 +43845,103 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'order[id]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[createdBy.email]'?: 'asc' | 'desc'
-        'order[plant]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[flat.englishName]'?: 'asc' | 'desc'
-        'order[flat.value]'?: 'asc' | 'desc'
-        'order[language.value]'?: 'asc' | 'desc'
-        'order[location.region.value]'?: 'asc' | 'desc'
-        'order[location.value]'?: 'asc' | 'desc'
-        'order[reference]'?: 'asc' | 'desc'
-        plant?: string
-        englishName?: string
-        'flat.taxonomyId'?: number
-        'flat.taxonomyId[]'?: number[]
-        'flat.classId'?: number
-        'flat.classId[]'?: number[]
-        'flat.familyId'?: number
-        'flat.familyId[]'?: number[]
-        'flat.genusId'?: number
-        'flat.genusId[]'?: number[]
-        language?: string
-        'language[]'?: string[]
-        location?: string
-        'location[]'?: string[]
+        /** @description HistoryPlant chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'createdBy.email'?: string
-        'createdBy.email[]'?: string[]
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryPlant chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description HistoryPlant chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryPlant chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryPlant chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
+        /** @description HistoryPlant chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryPlant createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryPlant createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryPlant englishName */
+        englishName?: string
+        /** @description HistoryPlant exists[flat.taxonomyId] */
         'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryPlant exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: location.region.value
-         * @example cafè
-         */
+        /** @description HistoryPlant flat.classId */
+        'flat.classId'?: number
+        /** @description HistoryPlant flat.classId[] */
+        'flat.classId[]'?: number[]
+        /** @description HistoryPlant flat.familyId */
+        'flat.familyId'?: number
+        /** @description HistoryPlant flat.familyId[] */
+        'flat.familyId[]'?: number[]
+        /** @description HistoryPlant flat.genusId */
+        'flat.genusId'?: number
+        /** @description HistoryPlant flat.genusId[] */
+        'flat.genusId[]'?: number[]
+        /** @description HistoryPlant flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryPlant flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryPlant language */
+        language?: string
+        /** @description HistoryPlant language[] */
+        'language[]'?: string[]
+        /** @description HistoryPlant location */
+        location?: string
+        /** @description HistoryPlant location[] */
+        'location[]'?: string[]
+        /** @description HistoryPlant location.region.value */
         'location.region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
+        /** @description HistoryPlant notes */
         notes?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: reference
-         * @example cafè
-         */
+        /** @description HistoryPlant order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[plant] */
+        'order[plant]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryPlant plant */
+        plant?: string
+        /** @description HistoryPlant reference */
         reference?: string
       }
       header?: never
@@ -43559,7 +43976,106 @@ export interface operations {
   }
   api_featuresextent_matchedhistoryplants_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description HistoryPlant chronologyLower */
+        chronologyLower?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description HistoryPlant chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryPlant chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description HistoryPlant chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryPlant createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryPlant createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryPlant englishName */
+        englishName?: string
+        /** @description HistoryPlant exists[flat.taxonomyId] */
+        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryPlant exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description HistoryPlant flat.classId */
+        'flat.classId'?: number
+        /** @description HistoryPlant flat.classId[] */
+        'flat.classId[]'?: number[]
+        /** @description HistoryPlant flat.familyId */
+        'flat.familyId'?: number
+        /** @description HistoryPlant flat.familyId[] */
+        'flat.familyId[]'?: number[]
+        /** @description HistoryPlant flat.genusId */
+        'flat.genusId'?: number
+        /** @description HistoryPlant flat.genusId[] */
+        'flat.genusId[]'?: number[]
+        /** @description HistoryPlant flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryPlant flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryPlant language */
+        language?: string
+        /** @description HistoryPlant language[] */
+        'language[]'?: string[]
+        /** @description HistoryPlant location */
+        location?: string
+        /** @description HistoryPlant location[] */
+        'location[]'?: string[]
+        /** @description HistoryPlant location.region.value */
+        'location.region.value'?: string
+        /** @description HistoryPlant notes */
+        notes?: string
+        /** @description HistoryPlant order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[plant] */
+        'order[plant]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryPlant plant */
+        plant?: string
+        /** @description HistoryPlant reference */
+        reference?: string
+      }
       header?: never
       path?: never
       cookie?: never
@@ -43593,64 +44109,103 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[createdBy.email]'?: 'asc' | 'desc'
-        'order[plant]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[flat.englishName]'?: 'asc' | 'desc'
-        'order[flat.value]'?: 'asc' | 'desc'
-        'order[language.value]'?: 'asc' | 'desc'
-        'order[location.region.value]'?: 'asc' | 'desc'
-        'order[location.value]'?: 'asc' | 'desc'
-        'order[reference]'?: 'asc' | 'desc'
-        plant?: string
-        englishName?: string
-        'flat.taxonomyId'?: number
-        'flat.taxonomyId[]'?: number[]
-        'flat.classId'?: number
-        'flat.classId[]'?: number[]
-        'flat.familyId'?: number
-        'flat.familyId[]'?: number[]
-        'flat.genusId'?: number
-        'flat.genusId[]'?: number[]
-        language?: string
-        'language[]'?: string[]
-        location?: string
-        'location[]'?: string[]
+        /** @description HistoryPlant chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'createdBy.email'?: string
-        'createdBy.email[]'?: string[]
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryPlant chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description HistoryPlant chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryPlant chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryPlant chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
+        /** @description HistoryPlant chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryPlant createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryPlant createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryPlant englishName */
+        englishName?: string
+        /** @description HistoryPlant exists[flat.taxonomyId] */
         'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryPlant exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: location.region.value
-         * @example cafè
-         */
+        /** @description HistoryPlant flat.classId */
+        'flat.classId'?: number
+        /** @description HistoryPlant flat.classId[] */
+        'flat.classId[]'?: number[]
+        /** @description HistoryPlant flat.familyId */
+        'flat.familyId'?: number
+        /** @description HistoryPlant flat.familyId[] */
+        'flat.familyId[]'?: number[]
+        /** @description HistoryPlant flat.genusId */
+        'flat.genusId'?: number
+        /** @description HistoryPlant flat.genusId[] */
+        'flat.genusId[]'?: number[]
+        /** @description HistoryPlant flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryPlant flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryPlant language */
+        language?: string
+        /** @description HistoryPlant language[] */
+        'language[]'?: string[]
+        /** @description HistoryPlant location */
+        location?: string
+        /** @description HistoryPlant location[] */
+        'location[]'?: string[]
+        /** @description HistoryPlant location.region.value */
         'location.region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
+        /** @description HistoryPlant notes */
         notes?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: reference
-         * @example cafè
-         */
+        /** @description HistoryPlant order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[plant] */
+        'order[plant]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryPlant plant */
+        plant?: string
+        /** @description HistoryPlant reference */
         reference?: string
       }
       header?: never
@@ -43673,7 +44228,106 @@ export interface operations {
   }
   api_featuresnumber_matchedhistoryplants_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description HistoryPlant chronologyLower */
+        chronologyLower?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description HistoryPlant chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description HistoryPlant chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description HistoryPlant chronologyUpper */
+        chronologyUpper?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description HistoryPlant chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description HistoryPlant chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description HistoryPlant createdBy.email */
+        'createdBy.email'?: string
+        /** @description HistoryPlant createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description HistoryPlant englishName */
+        englishName?: string
+        /** @description HistoryPlant exists[flat.taxonomyId] */
+        'exists[flat.taxonomyId]'?: boolean
+        /** @description HistoryPlant exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description HistoryPlant flat.classId */
+        'flat.classId'?: number
+        /** @description HistoryPlant flat.classId[] */
+        'flat.classId[]'?: number[]
+        /** @description HistoryPlant flat.familyId */
+        'flat.familyId'?: number
+        /** @description HistoryPlant flat.familyId[] */
+        'flat.familyId[]'?: number[]
+        /** @description HistoryPlant flat.genusId */
+        'flat.genusId'?: number
+        /** @description HistoryPlant flat.genusId[] */
+        'flat.genusId[]'?: number[]
+        /** @description HistoryPlant flat.taxonomyId */
+        'flat.taxonomyId'?: number
+        /** @description HistoryPlant flat.taxonomyId[] */
+        'flat.taxonomyId[]'?: number[]
+        /** @description HistoryPlant language */
+        language?: string
+        /** @description HistoryPlant language[] */
+        'language[]'?: string[]
+        /** @description HistoryPlant location */
+        location?: string
+        /** @description HistoryPlant location[] */
+        'location[]'?: string[]
+        /** @description HistoryPlant location.region.value */
+        'location.region.value'?: string
+        /** @description HistoryPlant notes */
+        notes?: string
+        /** @description HistoryPlant order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.englishName] */
+        'order[flat.englishName]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[flat.value] */
+        'order[flat.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[language.value] */
+        'order[language.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.region.value] */
+        'order[location.region.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[location.value] */
+        'order[location.value]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[plant] */
+        'order[plant]'?: 'asc' | 'desc'
+        /** @description HistoryPlant order[reference] */
+        'order[reference]'?: 'asc' | 'desc'
+        /** @description HistoryPlant plant */
+        plant?: string
+        /** @description HistoryPlant reference */
+        reference?: string
+      }
       header?: never
       path?: never
       cookie?: never
@@ -43709,55 +44363,58 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[author.value]'?: 'asc' | 'desc'
-        'order[title]'?: 'asc' | 'desc'
-        'order[writtenSourceType.value]'?: 'asc' | 'desc'
-        'order[publicationDetails]'?: 'asc' | 'desc'
-        'order[centuries.century.chronologyLower]'?: 'asc' | 'desc'
-        'order[centuries.century.chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSource author */
         author?: string
+        /** @description HistoryWrittenSource author[] */
         'author[]'?: string[]
-        writtenSourceType?: string
-        'writtenSourceType[]'?: string[]
-        'centuries.century'?: string
-        'centuries.century[]'?: string[]
-        'citedWorks.citedWork'?: string
-        'citedWorks.citedWork[]'?: string[]
-        'regions.region'?: string
-        'regions.region[]'?: string[]
-        'exists[subtitle]'?: boolean
-        'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
-        notes?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: title
-         * @example cafè
-         */
-        title?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subtitle
-         * @example cafè
-         */
-        subtitle?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: publicationDetails
-         * @example cafè
-         */
-        publicationDetails?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: author.value
-         * @example cafè
-         */
+        /** @description HistoryWrittenSource author.value */
         'author.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Searches across: title, author.value, author.variant
-         * @example cafè
-         */
+        /** @description HistoryWrittenSource centuries.century */
+        'centuries.century'?: string
+        /** @description HistoryWrittenSource centuries.century[] */
+        'centuries.century[]'?: string[]
+        /** @description HistoryWrittenSource citedWorks.citedWork */
+        'citedWorks.citedWork'?: string
+        /** @description HistoryWrittenSource citedWorks.citedWork[] */
+        'citedWorks.citedWork[]'?: string[]
+        /** @description HistoryWrittenSource exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description HistoryWrittenSource exists[subtitle] */
+        'exists[subtitle]'?: boolean
+        /** @description HistoryWrittenSource notes */
+        notes?: string
+        /** @description HistoryWrittenSource order[author.value] */
+        'order[author.value]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSource order[centuries.century.chronologyLower] */
+        'order[centuries.century.chronologyLower]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSource order[centuries.century.chronologyUpper] */
+        'order[centuries.century.chronologyUpper]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSource order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSource order[publicationDetails] */
+        'order[publicationDetails]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSource order[subtitle] */
+        'order[subtitle]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSource order[title] */
+        'order[title]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSource order[writtenSourceType.value] */
+        'order[writtenSourceType.value]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSource publicationDetails */
+        publicationDetails?: string
+        /** @description HistoryWrittenSource regions.region */
+        'regions.region'?: string
+        /** @description HistoryWrittenSource regions.region[] */
+        'regions.region[]'?: string[]
+        /** @description Case-insensitive, accent-insensitive contains search across the configured properties. */
         search?: string
+        /** @description HistoryWrittenSource subtitle */
+        subtitle?: string
+        /** @description HistoryWrittenSource title */
+        title?: string
+        /** @description HistoryWrittenSource writtenSourceType */
+        writtenSourceType?: string
+        /** @description HistoryWrittenSource writtenSourceType[] */
+        'writtenSourceType[]'?: string[]
       }
       header?: never
       path?: never
@@ -43993,53 +44650,72 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[writtenSource.author.value]'?: 'asc' | 'desc'
-        'order[writtenSource.title]'?: 'asc' | 'desc'
-        'order[citedWork.value]'?: 'asc' | 'desc'
-        'order[yearCompleted]'?: 'asc' | 'desc'
-        'order[yearCompletedUpper]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork citedWork */
         citedWork?: string
+        /** @description HistoryWrittenSourceCitedWork citedWork[] */
         'citedWork[]'?: string[]
-        writtenSource?: string
-        'writtenSource[]'?: string[]
-        'writtenSource.author'?: string
-        'writtenSource.author[]'?: string[]
-        'writtenSource.centuries.century'?: string
-        'writtenSource.centuries.century[]'?: string[]
-        'writtenSource.regions.region'?: string
-        'writtenSource.regions.region[]'?: string[]
-        yearCompleted?: number
-        'yearCompleted[]'?: number[]
-        yearCompletedUpper?: number
-        'yearCompletedUpper[]'?: number[]
+        /** @description HistoryWrittenSourceCitedWork exists[writtenSource.publicationDetails] */
+        'exists[writtenSource.publicationDetails]'?: boolean
+        /** @description HistoryWrittenSourceCitedWork exists[writtenSource.subtitle] */
         'exists[writtenSource.subtitle]'?: boolean
+        /** @description HistoryWrittenSourceCitedWork exists[writtenSource.title] */
+        'exists[writtenSource.title]'?: boolean
+        /** @description HistoryWrittenSourceCitedWork exists[yearCompletedUpper] */
         'exists[yearCompletedUpper]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: writtenSource.title
-         * @example cafè
-         */
-        'writtenSource.title'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: writtenSource.subtitle
-         * @example cafè
-         */
-        'writtenSource.subtitle'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: writtenSource.publicationDetails
-         * @example cafè
-         */
-        'writtenSource.publicationDetails'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Searches across: writtenSource.title, writtenSource.author.value, writtenSource.author.variant
-         * @example cafè
-         */
+        /** @description HistoryWrittenSourceCitedWork order[citedWork.value] */
+        'order[citedWork.value]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork order[writtenSource.author.value] */
+        'order[writtenSource.author.value]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork order[writtenSource.title] */
+        'order[writtenSource.title]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork order[yearCompleted] */
+        'order[yearCompleted]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork order[yearCompletedUpper] */
+        'order[yearCompletedUpper]'?: 'asc' | 'desc'
+        /** @description Case-insensitive, accent-insensitive contains search across the configured properties. */
         search?: string
-        'yearCompleted[gt]'?: string
-        'yearCompleted[gte]'?: string
-        'yearCompleted[lt]'?: string
-        'yearCompleted[lte]'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource */
+        writtenSource?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource[] */
+        'writtenSource[]'?: string[]
+        /** @description HistoryWrittenSourceCitedWork writtenSource.author */
+        'writtenSource.author'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource.author[] */
+        'writtenSource.author[]'?: string[]
+        /** @description HistoryWrittenSourceCitedWork writtenSource.centuries.century */
+        'writtenSource.centuries.century'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource.centuries.century[] */
+        'writtenSource.centuries.century[]'?: string[]
+        /** @description HistoryWrittenSourceCitedWork writtenSource.publicationDetails */
+        'writtenSource.publicationDetails'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource.regions.region */
+        'writtenSource.regions.region'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource.regions.region[] */
+        'writtenSource.regions.region[]'?: string[]
+        /** @description HistoryWrittenSourceCitedWork writtenSource.subtitle */
+        'writtenSource.subtitle'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource.title */
+        'writtenSource.title'?: string
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
+        yearCompleted?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
+        'yearCompleted[gt]'?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
+        'yearCompleted[gte]'?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
+        'yearCompleted[lt]'?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
+        'yearCompleted[lte]'?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
         'yearCompleted[between]'?: string
+        /** @description HistoryWrittenSourceCitedWork yearCompleted[] */
+        'yearCompleted[]'?: number[]
+        /** @description HistoryWrittenSourceCitedWork yearCompletedUpper */
+        yearCompletedUpper?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompletedUpper[] */
+        'yearCompletedUpper[]'?: number[]
       }
       header?: never
       path: {
@@ -44071,53 +44747,72 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[writtenSource.author.value]'?: 'asc' | 'desc'
-        'order[writtenSource.title]'?: 'asc' | 'desc'
-        'order[citedWork.value]'?: 'asc' | 'desc'
-        'order[yearCompleted]'?: 'asc' | 'desc'
-        'order[yearCompletedUpper]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork citedWork */
         citedWork?: string
+        /** @description HistoryWrittenSourceCitedWork citedWork[] */
         'citedWork[]'?: string[]
-        writtenSource?: string
-        'writtenSource[]'?: string[]
-        'writtenSource.author'?: string
-        'writtenSource.author[]'?: string[]
-        'writtenSource.centuries.century'?: string
-        'writtenSource.centuries.century[]'?: string[]
-        'writtenSource.regions.region'?: string
-        'writtenSource.regions.region[]'?: string[]
-        yearCompleted?: number
-        'yearCompleted[]'?: number[]
-        yearCompletedUpper?: number
-        'yearCompletedUpper[]'?: number[]
+        /** @description HistoryWrittenSourceCitedWork exists[writtenSource.publicationDetails] */
+        'exists[writtenSource.publicationDetails]'?: boolean
+        /** @description HistoryWrittenSourceCitedWork exists[writtenSource.subtitle] */
         'exists[writtenSource.subtitle]'?: boolean
+        /** @description HistoryWrittenSourceCitedWork exists[writtenSource.title] */
+        'exists[writtenSource.title]'?: boolean
+        /** @description HistoryWrittenSourceCitedWork exists[yearCompletedUpper] */
         'exists[yearCompletedUpper]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: writtenSource.title
-         * @example cafè
-         */
-        'writtenSource.title'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: writtenSource.subtitle
-         * @example cafè
-         */
-        'writtenSource.subtitle'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: writtenSource.publicationDetails
-         * @example cafè
-         */
-        'writtenSource.publicationDetails'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Searches across: writtenSource.title, writtenSource.author.value, writtenSource.author.variant
-         * @example cafè
-         */
+        /** @description HistoryWrittenSourceCitedWork order[citedWork.value] */
+        'order[citedWork.value]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork order[writtenSource.author.value] */
+        'order[writtenSource.author.value]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork order[writtenSource.title] */
+        'order[writtenSource.title]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork order[yearCompleted] */
+        'order[yearCompleted]'?: 'asc' | 'desc'
+        /** @description HistoryWrittenSourceCitedWork order[yearCompletedUpper] */
+        'order[yearCompletedUpper]'?: 'asc' | 'desc'
+        /** @description Case-insensitive, accent-insensitive contains search across the configured properties. */
         search?: string
-        'yearCompleted[gt]'?: string
-        'yearCompleted[gte]'?: string
-        'yearCompleted[lt]'?: string
-        'yearCompleted[lte]'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource */
+        writtenSource?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource[] */
+        'writtenSource[]'?: string[]
+        /** @description HistoryWrittenSourceCitedWork writtenSource.author */
+        'writtenSource.author'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource.author[] */
+        'writtenSource.author[]'?: string[]
+        /** @description HistoryWrittenSourceCitedWork writtenSource.centuries.century */
+        'writtenSource.centuries.century'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource.centuries.century[] */
+        'writtenSource.centuries.century[]'?: string[]
+        /** @description HistoryWrittenSourceCitedWork writtenSource.publicationDetails */
+        'writtenSource.publicationDetails'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource.regions.region */
+        'writtenSource.regions.region'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource.regions.region[] */
+        'writtenSource.regions.region[]'?: string[]
+        /** @description HistoryWrittenSourceCitedWork writtenSource.subtitle */
+        'writtenSource.subtitle'?: string
+        /** @description HistoryWrittenSourceCitedWork writtenSource.title */
+        'writtenSource.title'?: string
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
+        yearCompleted?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
+        'yearCompleted[gt]'?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
+        'yearCompleted[gte]'?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
+        'yearCompleted[lt]'?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
+        'yearCompleted[lte]'?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompleted */
         'yearCompleted[between]'?: string
+        /** @description HistoryWrittenSourceCitedWork yearCompleted[] */
+        'yearCompleted[]'?: number[]
+        /** @description HistoryWrittenSourceCitedWork yearCompletedUpper */
+        yearCompletedUpper?: number
+        /** @description HistoryWrittenSourceCitedWork yearCompletedUpper[] */
+        'yearCompletedUpper[]'?: number[]
       }
       header?: never
       path?: never

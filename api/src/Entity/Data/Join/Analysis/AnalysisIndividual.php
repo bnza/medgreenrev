@@ -19,7 +19,6 @@ use App\Metadata\QueryParameter\IntegerExactQueryParameter;
 use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
 use App\Metadata\QueryParameter\IriQueryParameter;
 use App\Metadata\QueryParameter\PartialStringQueryParameter;
-use App\Metadata\QueryParameter\PartialUnaccentedQueryParameter;
 use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
 use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use Doctrine\ORM\Mapping as ORM;
@@ -57,7 +56,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         'analysis.responsible[]' => new ArrayQueryParameter(property: 'analysis.responsible'),
         'analysis.status' => new IntegerExactQueryParameter(property: 'analysis.status'),
         'analysis.status[]' => new ArrayQueryParameter(property: 'analysis.status', itemsSchema: ['type' => 'integer']),
-        'analysis.summary' => new PartialUnaccentedQueryParameter(property: 'analysis.summary'),
+        'analysis.summary' => new UnaccentedQueryParameter(property: 'analysis.summary'),
         'analysis.type' => new IriQueryParameter(property: 'analysis.type', targetClass: AnalysisType::class),
         'analysis.type[]' => new ArrayQueryParameter(property: 'analysis.type'),
         'analysis.type.code' => new ExactStringQueryParameter(property: 'analysis.type.code'),

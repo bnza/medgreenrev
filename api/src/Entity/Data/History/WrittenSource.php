@@ -2,10 +2,6 @@
 
 namespace App\Entity\Data\History;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -13,14 +9,20 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use App\Doctrine\Filter\DynamicCollectionOrderFilter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Entity\Data\Join\WrittenSourceCentury;
 use App\Entity\Data\Join\WrittenSourceRegion;
 use App\Entity\Vocabulary\Century;
 use App\Entity\Vocabulary\History\Author;
+use App\Entity\Vocabulary\History\CitedWork;
 use App\Entity\Vocabulary\History\WrittenSourceType;
 use App\Entity\Vocabulary\Region;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\DynamicCollectionOrderQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\MultiPropertyUnaccentedQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\Repository\HistoryWrittenSourceRepository;
 use App\Util\EntityOneToManyRelationshipSynchronizer;
 use App\Validator as AppAssert;
@@ -45,6 +47,45 @@ use Symfony\Component\Validator\Constraints as Assert;
         new GetCollection(
             uriTemplate: '/data/history/written_sources',
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
+            parameters: [
+                'author' => new IriQueryParameter(property: 'author', targetClass: Author::class),
+                'author[]' => new ArrayQueryParameter(property: 'author'),
+                'author.value' => new UnaccentedQueryParameter(property: 'author.value'),
+                'centuries.century' => new IriQueryParameter(property: 'centuries.century', targetClass: Century::class),
+                'centuries.century[]' => new ArrayQueryParameter(property: 'centuries.century'),
+                'citedWorks.citedWork' => new IriQueryParameter(property: 'citedWorks.citedWork', targetClass: CitedWork::class),
+                'citedWorks.citedWork[]' => new ArrayQueryParameter(property: 'citedWorks.citedWork'),
+                'exists[notes]' => new ExistsQueryParameter(property: 'notes'),
+                'exists[subtitle]' => new ExistsQueryParameter(property: 'subtitle'),
+                'notes' => new UnaccentedQueryParameter(property: 'notes'),
+                'order[author.value]' => new RequestedOrderQueryParameter(property: 'author.value'),
+                'order[centuries.century.chronologyLower]' => new DynamicCollectionOrderQueryParameter(
+                    property: 'centuries.century.chronologyLower',
+                    lowerProperty: 'centuries.century.chronologyLower',
+                    upperProperty: 'centuries.century.chronologyUpper',
+                ),
+                'order[centuries.century.chronologyUpper]' => new DynamicCollectionOrderQueryParameter(
+                    property: 'centuries.century.chronologyUpper',
+                    lowerProperty: 'centuries.century.chronologyLower',
+                    upperProperty: 'centuries.century.chronologyUpper',
+                ),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[publicationDetails]' => new RequestedOrderQueryParameter(property: 'publicationDetails'),
+                'order[subtitle]' => new RequestedOrderQueryParameter(property: 'subtitle'),
+                'order[title]' => new RequestedOrderQueryParameter(property: 'title'),
+                'order[writtenSourceType.value]' => new RequestedOrderQueryParameter(property: 'writtenSourceType.value'),
+                'publicationDetails' => new UnaccentedQueryParameter(property: 'publicationDetails'),
+                'regions.region' => new IriQueryParameter(property: 'regions.region', targetClass: Region::class),
+                'regions.region[]' => new ArrayQueryParameter(property: 'regions.region'),
+                'search' => new MultiPropertyUnaccentedQueryParameter(
+                    property: 'search',
+                    properties: ['title', 'author.value', 'author.variant'],
+                ),
+                'subtitle' => new UnaccentedQueryParameter(property: 'subtitle'),
+                'title' => new UnaccentedQueryParameter(property: 'title'),
+                'writtenSourceType' => new IriQueryParameter(property: 'writtenSourceType', targetClass: WrittenSourceType::class),
+                'writtenSourceType[]' => new ArrayQueryParameter(property: 'writtenSourceType'),
+            ],
         ),
         new Post(
             uriTemplate: '/data/history/written_sources',
@@ -65,55 +106,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     normalizationContext: ['groups' => ['history_written_source:acl:read']],
     denormalizationContext: ['groups' => ['history_written_source:create']],
     order: ['id' => 'DESC'],
-)]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: [
-        'id',
-        'author.value',
-        'subTitle',
-        'title',
-        'writtenSourceType.value',
-        'publicationDetails',
-    ])]
-#[ApiFilter(
-    DynamicCollectionOrderFilter::class,
-    properties: [
-        'centuries.century.chronologyLower' => [
-            'centuries.century.chronologyLower',
-            'centuries.century.chronologyUpper',
-        ],
-        'centuries.century.chronologyUpper' => [
-            'centuries.century.chronologyLower',
-            'centuries.century.chronologyUpper',
-        ],
-    ])]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'author' => 'exact',
-        'writtenSourceType' => 'exact',
-        'centuries.century' => 'exact',
-        'citedWorks.citedWork' => 'exact',
-        'regions.region' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'subtitle',
-        'notes',
-    ])]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'notes',
-        'title',
-        'subtitle',
-        'publicationDetails',
-        'author.value',
-        'search' => ['title', 'author.value', 'author.variant'],
-    ]
 )]
 #[AppAssert\NotReferenced(self::class, message: 'Cannot delete the written source because it is referenced by: {{ classes }}.', groups: ['validation:written_sources:delete'])]
 class WrittenSource

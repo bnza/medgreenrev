@@ -2,11 +2,6 @@
 
 namespace App\Entity\Data\History;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -15,7 +10,6 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Dto\Output\WfsGetFeatureCollectionExtentMatched;
 use App\Dto\Output\WfsGetFeatureCollectionNumberMatched;
 use App\Entity\Auth\User;
@@ -25,6 +19,14 @@ use App\Entity\Vocabulary\History\Language;
 use App\Entity\Vocabulary\History\Location;
 use App\Metadata\ExportFeatureCollection;
 use App\Metadata\GetAggregatedFeatureCollection;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\IntegerExactQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\State\GeoserverAggregatedExtentMatchedProvider;
 use App\State\GeoserverAggregatedNumberMatchedProvider;
 use App\Validator as AppAssert;
@@ -46,6 +48,45 @@ use Symfony\Component\Validator\Constraints as Assert;
         new GetCollection(
             uriTemplate: '/data/history/plants',
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
+            parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'createdBy.email' => new ExactStringQueryParameter(property: 'createdBy.email'),
+                'createdBy.email[]' => new ArrayQueryParameter(property: 'createdBy.email'),
+                'englishName' => new UnaccentedQueryParameter(property: 'englishName'),
+                'exists[flat.taxonomyId]' => new ExistsQueryParameter(property: 'flat.taxonomyId'),
+                'exists[notes]' => new ExistsQueryParameter(property: 'notes'),
+                'flat.classId' => new IntegerExactQueryParameter(property: 'flat.classId'),
+                'flat.classId[]' => new ArrayQueryParameter(property: 'flat.classId', itemsSchema: ['type' => 'integer']),
+                'flat.familyId' => new IntegerExactQueryParameter(property: 'flat.familyId'),
+                'flat.familyId[]' => new ArrayQueryParameter(property: 'flat.familyId', itemsSchema: ['type' => 'integer']),
+                'flat.genusId' => new IntegerExactQueryParameter(property: 'flat.genusId'),
+                'flat.genusId[]' => new ArrayQueryParameter(property: 'flat.genusId', itemsSchema: ['type' => 'integer']),
+                'flat.taxonomyId' => new IntegerExactQueryParameter(property: 'flat.taxonomyId'),
+                'flat.taxonomyId[]' => new ArrayQueryParameter(property: 'flat.taxonomyId', itemsSchema: ['type' => 'integer']),
+                'language' => new IriQueryParameter(property: 'language', targetClass: Language::class),
+                'language[]' => new ArrayQueryParameter(property: 'language'),
+                'location' => new IriQueryParameter(property: 'location', targetClass: Location::class),
+                'location[]' => new ArrayQueryParameter(property: 'location'),
+                'location.region.value' => new UnaccentedQueryParameter(property: 'location.region.value'),
+                'notes' => new UnaccentedQueryParameter(property: 'notes'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[createdBy.email]' => new RequestedOrderQueryParameter(property: 'createdBy.email'),
+                'order[englishName]' => new RequestedOrderQueryParameter(property: 'englishName'),
+                'order[flat.englishName]' => new RequestedOrderQueryParameter(property: 'flat.englishName'),
+                'order[flat.value]' => new RequestedOrderQueryParameter(property: 'flat.value'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[language.value]' => new RequestedOrderQueryParameter(property: 'language.value'),
+                'order[location.region.value]' => new RequestedOrderQueryParameter(property: 'location.region.value'),
+                'order[location.value]' => new RequestedOrderQueryParameter(property: 'location.value'),
+                'order[plant]' => new RequestedOrderQueryParameter(property: 'plant'),
+                'order[reference]' => new RequestedOrderQueryParameter(property: 'reference'),
+                'plant' => new UnaccentedQueryParameter(property: 'plant'),
+                'reference' => new UnaccentedQueryParameter(property: 'reference'),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/data/history/locations/{parentId}/plants',
@@ -55,7 +96,46 @@ use Symfony\Component\Validator\Constraints as Assert;
                     toProperty: 'location',
                     fromClass: Location::class,
                 ),
-            ]
+            ],
+            parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'createdBy.email' => new ExactStringQueryParameter(property: 'createdBy.email'),
+                'createdBy.email[]' => new ArrayQueryParameter(property: 'createdBy.email'),
+                'englishName' => new UnaccentedQueryParameter(property: 'englishName'),
+                'exists[flat.taxonomyId]' => new ExistsQueryParameter(property: 'flat.taxonomyId'),
+                'exists[notes]' => new ExistsQueryParameter(property: 'notes'),
+                'flat.classId' => new IntegerExactQueryParameter(property: 'flat.classId'),
+                'flat.classId[]' => new ArrayQueryParameter(property: 'flat.classId', itemsSchema: ['type' => 'integer']),
+                'flat.familyId' => new IntegerExactQueryParameter(property: 'flat.familyId'),
+                'flat.familyId[]' => new ArrayQueryParameter(property: 'flat.familyId', itemsSchema: ['type' => 'integer']),
+                'flat.genusId' => new IntegerExactQueryParameter(property: 'flat.genusId'),
+                'flat.genusId[]' => new ArrayQueryParameter(property: 'flat.genusId', itemsSchema: ['type' => 'integer']),
+                'flat.taxonomyId' => new IntegerExactQueryParameter(property: 'flat.taxonomyId'),
+                'flat.taxonomyId[]' => new ArrayQueryParameter(property: 'flat.taxonomyId', itemsSchema: ['type' => 'integer']),
+                'language' => new IriQueryParameter(property: 'language', targetClass: Language::class),
+                'language[]' => new ArrayQueryParameter(property: 'language'),
+                'location' => new IriQueryParameter(property: 'location', targetClass: Location::class),
+                'location[]' => new ArrayQueryParameter(property: 'location'),
+                'location.region.value' => new UnaccentedQueryParameter(property: 'location.region.value'),
+                'notes' => new UnaccentedQueryParameter(property: 'notes'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[createdBy.email]' => new RequestedOrderQueryParameter(property: 'createdBy.email'),
+                'order[englishName]' => new RequestedOrderQueryParameter(property: 'englishName'),
+                'order[flat.englishName]' => new RequestedOrderQueryParameter(property: 'flat.englishName'),
+                'order[flat.value]' => new RequestedOrderQueryParameter(property: 'flat.value'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[language.value]' => new RequestedOrderQueryParameter(property: 'language.value'),
+                'order[location.region.value]' => new RequestedOrderQueryParameter(property: 'location.region.value'),
+                'order[location.value]' => new RequestedOrderQueryParameter(property: 'location.value'),
+                'order[plant]' => new RequestedOrderQueryParameter(property: 'plant'),
+                'order[reference]' => new RequestedOrderQueryParameter(property: 'reference'),
+                'plant' => new UnaccentedQueryParameter(property: 'plant'),
+                'reference' => new UnaccentedQueryParameter(property: 'reference'),
+            ],
         ),
         new Post(
             uriTemplate: '/data/history/plants',
@@ -77,6 +157,45 @@ use Symfony\Component\Validator\Constraints as Assert;
             parentAccessor: 'location',
             entityTypeName: 'mgr:history_plants',
             propertyNames: ['id', 'value'],
+            parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'createdBy.email' => new ExactStringQueryParameter(property: 'createdBy.email', hydra: false),
+                'createdBy.email[]' => new ArrayQueryParameter(property: 'createdBy.email'),
+                'englishName' => new UnaccentedQueryParameter(property: 'englishName', hydra: false),
+                'exists[flat.taxonomyId]' => new ExistsQueryParameter(property: 'flat.taxonomyId', hydra: false),
+                'exists[notes]' => new ExistsQueryParameter(property: 'notes', hydra: false),
+                'flat.classId' => new IntegerExactQueryParameter(property: 'flat.classId', hydra: false),
+                'flat.classId[]' => new ArrayQueryParameter(property: 'flat.classId', itemsSchema: ['type' => 'integer']),
+                'flat.familyId' => new IntegerExactQueryParameter(property: 'flat.familyId', hydra: false),
+                'flat.familyId[]' => new ArrayQueryParameter(property: 'flat.familyId', itemsSchema: ['type' => 'integer']),
+                'flat.genusId' => new IntegerExactQueryParameter(property: 'flat.genusId', hydra: false),
+                'flat.genusId[]' => new ArrayQueryParameter(property: 'flat.genusId', itemsSchema: ['type' => 'integer']),
+                'flat.taxonomyId' => new IntegerExactQueryParameter(property: 'flat.taxonomyId', hydra: false),
+                'flat.taxonomyId[]' => new ArrayQueryParameter(property: 'flat.taxonomyId', itemsSchema: ['type' => 'integer']),
+                'language' => new IriQueryParameter(property: 'language', targetClass: Language::class, hydra: false),
+                'language[]' => new ArrayQueryParameter(property: 'language'),
+                'location' => new IriQueryParameter(property: 'location', targetClass: Location::class, hydra: false),
+                'location[]' => new ArrayQueryParameter(property: 'location'),
+                'location.region.value' => new UnaccentedQueryParameter(property: 'location.region.value', hydra: false),
+                'notes' => new UnaccentedQueryParameter(property: 'notes', hydra: false),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[createdBy.email]' => new RequestedOrderQueryParameter(property: 'createdBy.email'),
+                'order[englishName]' => new RequestedOrderQueryParameter(property: 'englishName'),
+                'order[flat.englishName]' => new RequestedOrderQueryParameter(property: 'flat.englishName'),
+                'order[flat.value]' => new RequestedOrderQueryParameter(property: 'flat.value'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[language.value]' => new RequestedOrderQueryParameter(property: 'language.value'),
+                'order[location.region.value]' => new RequestedOrderQueryParameter(property: 'location.region.value'),
+                'order[location.value]' => new RequestedOrderQueryParameter(property: 'location.value'),
+                'order[plant]' => new RequestedOrderQueryParameter(property: 'plant'),
+                'order[reference]' => new RequestedOrderQueryParameter(property: 'reference'),
+                'plant' => new UnaccentedQueryParameter(property: 'plant', hydra: false),
+                'reference' => new UnaccentedQueryParameter(property: 'reference', hydra: false),
+            ],
         ),
         new Get(
             uriTemplate: '/features/number_matched/history/plants',
@@ -84,6 +203,45 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_number_matched:read']],
             output: WfsGetFeatureCollectionNumberMatched::class,
             provider: GeoserverAggregatedNumberMatchedProvider::class,
+            parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'createdBy.email' => new ExactStringQueryParameter(property: 'createdBy.email', hydra: false),
+                'createdBy.email[]' => new ArrayQueryParameter(property: 'createdBy.email'),
+                'englishName' => new UnaccentedQueryParameter(property: 'englishName', hydra: false),
+                'exists[flat.taxonomyId]' => new ExistsQueryParameter(property: 'flat.taxonomyId', hydra: false),
+                'exists[notes]' => new ExistsQueryParameter(property: 'notes', hydra: false),
+                'flat.classId' => new IntegerExactQueryParameter(property: 'flat.classId', hydra: false),
+                'flat.classId[]' => new ArrayQueryParameter(property: 'flat.classId', itemsSchema: ['type' => 'integer']),
+                'flat.familyId' => new IntegerExactQueryParameter(property: 'flat.familyId', hydra: false),
+                'flat.familyId[]' => new ArrayQueryParameter(property: 'flat.familyId', itemsSchema: ['type' => 'integer']),
+                'flat.genusId' => new IntegerExactQueryParameter(property: 'flat.genusId', hydra: false),
+                'flat.genusId[]' => new ArrayQueryParameter(property: 'flat.genusId', itemsSchema: ['type' => 'integer']),
+                'flat.taxonomyId' => new IntegerExactQueryParameter(property: 'flat.taxonomyId', hydra: false),
+                'flat.taxonomyId[]' => new ArrayQueryParameter(property: 'flat.taxonomyId', itemsSchema: ['type' => 'integer']),
+                'language' => new IriQueryParameter(property: 'language', targetClass: Language::class, hydra: false),
+                'language[]' => new ArrayQueryParameter(property: 'language'),
+                'location' => new IriQueryParameter(property: 'location', targetClass: Location::class, hydra: false),
+                'location[]' => new ArrayQueryParameter(property: 'location'),
+                'location.region.value' => new UnaccentedQueryParameter(property: 'location.region.value', hydra: false),
+                'notes' => new UnaccentedQueryParameter(property: 'notes', hydra: false),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[createdBy.email]' => new RequestedOrderQueryParameter(property: 'createdBy.email'),
+                'order[englishName]' => new RequestedOrderQueryParameter(property: 'englishName'),
+                'order[flat.englishName]' => new RequestedOrderQueryParameter(property: 'flat.englishName'),
+                'order[flat.value]' => new RequestedOrderQueryParameter(property: 'flat.value'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[language.value]' => new RequestedOrderQueryParameter(property: 'language.value'),
+                'order[location.region.value]' => new RequestedOrderQueryParameter(property: 'location.region.value'),
+                'order[location.value]' => new RequestedOrderQueryParameter(property: 'location.value'),
+                'order[plant]' => new RequestedOrderQueryParameter(property: 'plant'),
+                'order[reference]' => new RequestedOrderQueryParameter(property: 'reference'),
+                'plant' => new UnaccentedQueryParameter(property: 'plant', hydra: false),
+                'reference' => new UnaccentedQueryParameter(property: 'reference', hydra: false),
+            ],
         ),
         new Get(
             uriTemplate: '/features/extent_matched/history/plants',
@@ -91,68 +249,93 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_extent_matched:read']],
             output: WfsGetFeatureCollectionExtentMatched::class,
             provider: GeoserverAggregatedExtentMatchedProvider::class,
+            parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'createdBy.email' => new ExactStringQueryParameter(property: 'createdBy.email', hydra: false),
+                'createdBy.email[]' => new ArrayQueryParameter(property: 'createdBy.email'),
+                'englishName' => new UnaccentedQueryParameter(property: 'englishName', hydra: false),
+                'exists[flat.taxonomyId]' => new ExistsQueryParameter(property: 'flat.taxonomyId', hydra: false),
+                'exists[notes]' => new ExistsQueryParameter(property: 'notes', hydra: false),
+                'flat.classId' => new IntegerExactQueryParameter(property: 'flat.classId', hydra: false),
+                'flat.classId[]' => new ArrayQueryParameter(property: 'flat.classId', itemsSchema: ['type' => 'integer']),
+                'flat.familyId' => new IntegerExactQueryParameter(property: 'flat.familyId', hydra: false),
+                'flat.familyId[]' => new ArrayQueryParameter(property: 'flat.familyId', itemsSchema: ['type' => 'integer']),
+                'flat.genusId' => new IntegerExactQueryParameter(property: 'flat.genusId', hydra: false),
+                'flat.genusId[]' => new ArrayQueryParameter(property: 'flat.genusId', itemsSchema: ['type' => 'integer']),
+                'flat.taxonomyId' => new IntegerExactQueryParameter(property: 'flat.taxonomyId', hydra: false),
+                'flat.taxonomyId[]' => new ArrayQueryParameter(property: 'flat.taxonomyId', itemsSchema: ['type' => 'integer']),
+                'language' => new IriQueryParameter(property: 'language', targetClass: Language::class, hydra: false),
+                'language[]' => new ArrayQueryParameter(property: 'language'),
+                'location' => new IriQueryParameter(property: 'location', targetClass: Location::class, hydra: false),
+                'location[]' => new ArrayQueryParameter(property: 'location'),
+                'location.region.value' => new UnaccentedQueryParameter(property: 'location.region.value', hydra: false),
+                'notes' => new UnaccentedQueryParameter(property: 'notes', hydra: false),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[createdBy.email]' => new RequestedOrderQueryParameter(property: 'createdBy.email'),
+                'order[englishName]' => new RequestedOrderQueryParameter(property: 'englishName'),
+                'order[flat.englishName]' => new RequestedOrderQueryParameter(property: 'flat.englishName'),
+                'order[flat.value]' => new RequestedOrderQueryParameter(property: 'flat.value'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[language.value]' => new RequestedOrderQueryParameter(property: 'language.value'),
+                'order[location.region.value]' => new RequestedOrderQueryParameter(property: 'location.region.value'),
+                'order[location.value]' => new RequestedOrderQueryParameter(property: 'location.value'),
+                'order[plant]' => new RequestedOrderQueryParameter(property: 'plant'),
+                'order[reference]' => new RequestedOrderQueryParameter(property: 'reference'),
+                'plant' => new UnaccentedQueryParameter(property: 'plant', hydra: false),
+                'reference' => new UnaccentedQueryParameter(property: 'reference', hydra: false),
+            ],
         ),
         new ExportFeatureCollection(
             uriTemplate: '/features/export/history/plants',
             typeName: 'mgr:history_plants',
+            parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'createdBy.email' => new ExactStringQueryParameter(property: 'createdBy.email', hydra: false),
+                'createdBy.email[]' => new ArrayQueryParameter(property: 'createdBy.email'),
+                'englishName' => new UnaccentedQueryParameter(property: 'englishName', hydra: false),
+                'exists[flat.taxonomyId]' => new ExistsQueryParameter(property: 'flat.taxonomyId', hydra: false),
+                'exists[notes]' => new ExistsQueryParameter(property: 'notes', hydra: false),
+                'flat.classId' => new IntegerExactQueryParameter(property: 'flat.classId', hydra: false),
+                'flat.classId[]' => new ArrayQueryParameter(property: 'flat.classId', itemsSchema: ['type' => 'integer']),
+                'flat.familyId' => new IntegerExactQueryParameter(property: 'flat.familyId', hydra: false),
+                'flat.familyId[]' => new ArrayQueryParameter(property: 'flat.familyId', itemsSchema: ['type' => 'integer']),
+                'flat.genusId' => new IntegerExactQueryParameter(property: 'flat.genusId', hydra: false),
+                'flat.genusId[]' => new ArrayQueryParameter(property: 'flat.genusId', itemsSchema: ['type' => 'integer']),
+                'flat.taxonomyId' => new IntegerExactQueryParameter(property: 'flat.taxonomyId', hydra: false),
+                'flat.taxonomyId[]' => new ArrayQueryParameter(property: 'flat.taxonomyId', itemsSchema: ['type' => 'integer']),
+                'language' => new IriQueryParameter(property: 'language', targetClass: Language::class, hydra: false),
+                'language[]' => new ArrayQueryParameter(property: 'language'),
+                'location' => new IriQueryParameter(property: 'location', targetClass: Location::class, hydra: false),
+                'location[]' => new ArrayQueryParameter(property: 'location'),
+                'location.region.value' => new UnaccentedQueryParameter(property: 'location.region.value', hydra: false),
+                'notes' => new UnaccentedQueryParameter(property: 'notes', hydra: false),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[createdBy.email]' => new RequestedOrderQueryParameter(property: 'createdBy.email'),
+                'order[englishName]' => new RequestedOrderQueryParameter(property: 'englishName'),
+                'order[flat.englishName]' => new RequestedOrderQueryParameter(property: 'flat.englishName'),
+                'order[flat.value]' => new RequestedOrderQueryParameter(property: 'flat.value'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[language.value]' => new RequestedOrderQueryParameter(property: 'language.value'),
+                'order[location.region.value]' => new RequestedOrderQueryParameter(property: 'location.region.value'),
+                'order[location.value]' => new RequestedOrderQueryParameter(property: 'location.value'),
+                'order[plant]' => new RequestedOrderQueryParameter(property: 'plant'),
+                'order[reference]' => new RequestedOrderQueryParameter(property: 'reference'),
+                'plant' => new UnaccentedQueryParameter(property: 'plant', hydra: false),
+                'reference' => new UnaccentedQueryParameter(property: 'reference', hydra: false),
+            ],
         ),
     ],
     normalizationContext: ['groups' => ['history_plant:acl:read']],
     denormalizationContext: ['groups' => ['history_plant:create']],
     order: ['id' => 'DESC'],
-)]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: [
-        'id',
-        'chronologyLower',
-        'chronologyUpper',
-        'createdBy.email',
-        'plant',
-        'englishName',
-        'flat.englishName',
-        'flat.value',
-        'language.value',
-        'location.region.value',
-        'location.value',
-        'reference',
-    ])]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'plant' => 'ipartial',
-        'englishName' => 'ipartial',
-        'flat.taxonomyId' => 'exact',
-        'flat.classId' => 'exact',
-        'flat.familyId' => 'exact',
-        'flat.genusId' => 'exact',
-        'language' => 'exact',
-        'location' => 'exact',
-        'chronologyLower' => 'exact',
-        'chronologyUpper' => 'exact',
-        'createdBy.email' => 'exact']
-)]
-#[ApiFilter(
-    RangeFilter::class,
-    properties: [
-        'chronologyLower',
-        'chronologyUpper']
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'flat.taxonomyId',
-        'notes',
-    ])]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'plant',
-        'englishName',
-        'location.region.value',
-        'notes',
-        'reference',
-    ]
 )]
 class Plant
 {

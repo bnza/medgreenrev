@@ -87,6 +87,46 @@ class ApiResourceHistoryWrittenSourceCitedWorkTest extends AbstractApiTestCase
         $this->assertSame(204, $response->getStatusCode());
     }
 
+    public function testGetCollectionCsv(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/history/written_sources_cited_works', [
+            'headers' => ['Accept' => 'text/csv'],
+        ]);
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('text/csv', $response->getHeaders()['content-type'][0]);
+    }
+
+    public function testGetCollectionFilteredByRangeOverlapAndOrder(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/history/written_sources_cited_works?yearCompleted[gte]=-5000&order[id]=asc');
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertArrayHasKey('member', $data);
+
+        $responseSearch = $this->apiRequest($client, 'GET', '/api/data/history/written_sources_cited_works?search=agricultura');
+        $this->assertResponseIsSuccessful();
+        $dataSearch = $responseSearch->toArray();
+        $this->assertArrayHasKey('member', $dataSearch);
+    }
+
+    public function testGetSubresourceCollection(): void
+    {
+        $client = self::createClient();
+        $token = $this->getUserToken($client, 'user_his');
+        $citedWorkRelIri = $this->createWrittenSourceCitedWork($token);
+        $writtenSourceIri = $this->apiRequest($client, 'GET', $citedWorkRelIri)->toArray()['writtenSource']['@id'];
+        $writtenSourceId = $this->getIdFromIri($writtenSourceIri);
+
+        $response = $this->apiRequest($client, 'GET', "/api/data/history/written_sources/$writtenSourceId/cited_works");
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertArrayHasKey('member', $data);
+    }
+
     private function createWrittenSource(string $token): string
     {
         $client = self::createClient();
