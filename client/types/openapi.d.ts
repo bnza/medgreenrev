@@ -24454,116 +24454,195 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'subject.taxonomy'?: string
-        'subject.taxonomy[]'?: string[]
-        'subject.part'?: string
-        'subject.part[]'?: string[]
-        'subject.taxonomy.flat.classId'?: number
-        'subject.taxonomy.flat.classId[]'?: number[]
-        'subject.taxonomy.flat.familyId'?: number
-        'subject.taxonomy.flat.familyId[]'?: number[]
-        'subject.taxonomy.flat.genusId'?: number
-        'subject.taxonomy.flat.genusId[]'?: number[]
-        'subject.cf'?: boolean
-        'subject.sp'?: boolean
-        'subject.type'?: boolean
+        /** @description AnalysisBotanyCharcoal order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisBotanyCharcoal analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisBotanyCharcoal analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisBotanyCharcoal analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisBotanyCharcoal analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisBotanyCharcoal analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisBotanyCharcoal analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisBotanyCharcoal analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisBotanyCharcoal analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisBotanyCharcoal analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisBotanyCharcoal analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisBotanyCharcoal analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisBotanyCharcoal exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanyCharcoal summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
+        /** @description AnalysisBotanyCharcoal subject.notes */
         'subject.notes'?: string
-        /**
-         * @description Filter entries to only those from subjets belonging to SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.part */
+        'subject.part'?: string
+        /** @description AnalysisBotanyCharcoal subject.part[] */
+        'subject.part[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy */
+        'subject.taxonomy'?: string
+        /** @description AnalysisBotanyCharcoal subject.taxonomy[] */
+        'subject.taxonomy[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.classId */
+        'subject.taxonomy.flat.classId'?: number
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.classId[] */
+        'subject.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.familyId */
+        'subject.taxonomy.flat.familyId'?: number
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.familyId[] */
+        'subject.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.genusId */
+        'subject.taxonomy.flat.genusId'?: number
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.genusId[] */
+        'subject.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.cf */
+        'subject.cf'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanyCharcoal subject.sp */
+        'subject.sp'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanyCharcoal subject.type */
+        'subject.type'?: ('true' | 'false') | (0 | 1)
+        /** @description When enabled, filters botany charcoal and seed analyses to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
       }
       header?: never
@@ -24800,116 +24879,195 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'subject.taxonomy'?: string
-        'subject.taxonomy[]'?: string[]
-        'subject.part'?: string
-        'subject.part[]'?: string[]
-        'subject.taxonomy.flat.classId'?: number
-        'subject.taxonomy.flat.classId[]'?: number[]
-        'subject.taxonomy.flat.familyId'?: number
-        'subject.taxonomy.flat.familyId[]'?: number[]
-        'subject.taxonomy.flat.genusId'?: number
-        'subject.taxonomy.flat.genusId[]'?: number[]
-        'subject.cf'?: boolean
-        'subject.sp'?: boolean
-        'subject.type'?: boolean
+        /** @description AnalysisBotanyCharcoal order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisBotanyCharcoal analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisBotanyCharcoal analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisBotanyCharcoal analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisBotanyCharcoal analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisBotanyCharcoal analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisBotanyCharcoal analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisBotanyCharcoal analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisBotanyCharcoal analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisBotanyCharcoal analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisBotanyCharcoal analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisBotanyCharcoal analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisBotanyCharcoal exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanyCharcoal summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
+        /** @description AnalysisBotanyCharcoal subject.notes */
         'subject.notes'?: string
-        /**
-         * @description Filter entries to only those from subjets belonging to SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.part */
+        'subject.part'?: string
+        /** @description AnalysisBotanyCharcoal subject.part[] */
+        'subject.part[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy */
+        'subject.taxonomy'?: string
+        /** @description AnalysisBotanyCharcoal subject.taxonomy[] */
+        'subject.taxonomy[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.classId */
+        'subject.taxonomy.flat.classId'?: number
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.classId[] */
+        'subject.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.familyId */
+        'subject.taxonomy.flat.familyId'?: number
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.familyId[] */
+        'subject.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.genusId */
+        'subject.taxonomy.flat.genusId'?: number
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.genusId[] */
+        'subject.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.cf */
+        'subject.cf'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanyCharcoal subject.sp */
+        'subject.sp'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanyCharcoal subject.type */
+        'subject.type'?: ('true' | 'false') | (0 | 1)
+        /** @description When enabled, filters botany charcoal and seed analyses to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
       }
       header?: never
@@ -24942,116 +25100,195 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'subject.taxonomy'?: string
-        'subject.taxonomy[]'?: string[]
-        'subject.part'?: string
-        'subject.part[]'?: string[]
-        'subject.taxonomy.flat.classId'?: number
-        'subject.taxonomy.flat.classId[]'?: number[]
-        'subject.taxonomy.flat.familyId'?: number
-        'subject.taxonomy.flat.familyId[]'?: number[]
-        'subject.taxonomy.flat.genusId'?: number
-        'subject.taxonomy.flat.genusId[]'?: number[]
-        'subject.cf'?: boolean
-        'subject.sp'?: boolean
-        'subject.type'?: boolean
+        /** @description AnalysisBotanyCharcoal order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanyCharcoal analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisBotanyCharcoal analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisBotanyCharcoal analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisBotanyCharcoal analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisBotanyCharcoal analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisBotanyCharcoal analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisBotanyCharcoal analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisBotanyCharcoal analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisBotanyCharcoal analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisBotanyCharcoal analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisBotanyCharcoal analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisBotanyCharcoal analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisBotanyCharcoal analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisBotanyCharcoal analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisBotanyCharcoal exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanyCharcoal summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
+        /** @description AnalysisBotanyCharcoal subject.notes */
         'subject.notes'?: string
-        /**
-         * @description Filter entries to only those from subjets belonging to SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisBotanyCharcoal exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisBotanyCharcoal subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.part */
+        'subject.part'?: string
+        /** @description AnalysisBotanyCharcoal subject.part[] */
+        'subject.part[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy */
+        'subject.taxonomy'?: string
+        /** @description AnalysisBotanyCharcoal subject.taxonomy[] */
+        'subject.taxonomy[]'?: string[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.classId */
+        'subject.taxonomy.flat.classId'?: number
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.classId[] */
+        'subject.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.familyId */
+        'subject.taxonomy.flat.familyId'?: number
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.familyId[] */
+        'subject.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.genusId */
+        'subject.taxonomy.flat.genusId'?: number
+        /** @description AnalysisBotanyCharcoal subject.taxonomy.flat.genusId[] */
+        'subject.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisBotanyCharcoal subject.cf */
+        'subject.cf'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanyCharcoal subject.sp */
+        'subject.sp'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanyCharcoal subject.type */
+        'subject.type'?: ('true' | 'false') | (0 | 1)
+        /** @description When enabled, filters botany charcoal and seed analyses to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
       }
       header?: never
@@ -25084,118 +25321,199 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'subject.taxonomy'?: string
-        'subject.taxonomy[]'?: string[]
-        'subject.element'?: string
-        'subject.element[]'?: string[]
-        'subject.part'?: string
-        'subject.part[]'?: string[]
-        'subject.taxonomy.flat.classId'?: number
-        'subject.taxonomy.flat.classId[]'?: number[]
-        'subject.taxonomy.flat.familyId'?: number
-        'subject.taxonomy.flat.familyId[]'?: number[]
-        'subject.taxonomy.flat.genusId'?: number
-        'subject.taxonomy.flat.genusId[]'?: number[]
-        'subject.cf'?: boolean
-        'subject.sp'?: boolean
-        'subject.type'?: boolean
+        /** @description AnalysisBotanySeed order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisBotanySeed analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisBotanySeed analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisBotanySeed analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisBotanySeed analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisBotanySeed analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisBotanySeed analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisBotanySeed analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisBotanySeed analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisBotanySeed analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisBotanySeed analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisBotanySeed analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisBotanySeed exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisBotanySeed exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisBotanySeed exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisBotanySeed exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanySeed summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
+        /** @description AnalysisBotanySeed subject.notes */
         'subject.notes'?: string
-        /**
-         * @description Filter entries to only those from subjets belonging to SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisBotanySeed subject.element */
+        'subject.element'?: string
+        /** @description AnalysisBotanySeed subject.element[] */
+        'subject.element[]'?: string[]
+        /** @description AnalysisBotanySeed subject.part */
+        'subject.part'?: string
+        /** @description AnalysisBotanySeed subject.part[] */
+        'subject.part[]'?: string[]
+        /** @description AnalysisBotanySeed subject.taxonomy */
+        'subject.taxonomy'?: string
+        /** @description AnalysisBotanySeed subject.taxonomy[] */
+        'subject.taxonomy[]'?: string[]
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.classId */
+        'subject.taxonomy.flat.classId'?: number
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.classId[] */
+        'subject.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.familyId */
+        'subject.taxonomy.flat.familyId'?: number
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.familyId[] */
+        'subject.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.genusId */
+        'subject.taxonomy.flat.genusId'?: number
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.genusId[] */
+        'subject.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisBotanySeed subject.cf */
+        'subject.cf'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanySeed subject.sp */
+        'subject.sp'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanySeed subject.type */
+        'subject.type'?: ('true' | 'false') | (0 | 1)
+        /** @description When enabled, filters botany charcoal and seed analyses to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
       }
       header?: never
@@ -25432,118 +25750,199 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'subject.taxonomy'?: string
-        'subject.taxonomy[]'?: string[]
-        'subject.element'?: string
-        'subject.element[]'?: string[]
-        'subject.part'?: string
-        'subject.part[]'?: string[]
-        'subject.taxonomy.flat.classId'?: number
-        'subject.taxonomy.flat.classId[]'?: number[]
-        'subject.taxonomy.flat.familyId'?: number
-        'subject.taxonomy.flat.familyId[]'?: number[]
-        'subject.taxonomy.flat.genusId'?: number
-        'subject.taxonomy.flat.genusId[]'?: number[]
-        'subject.cf'?: boolean
-        'subject.sp'?: boolean
-        'subject.type'?: boolean
+        /** @description AnalysisBotanySeed order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisBotanySeed analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisBotanySeed analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisBotanySeed analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisBotanySeed analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisBotanySeed analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisBotanySeed analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisBotanySeed analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisBotanySeed analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisBotanySeed analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisBotanySeed analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisBotanySeed analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisBotanySeed exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisBotanySeed exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisBotanySeed exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisBotanySeed exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanySeed summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
+        /** @description AnalysisBotanySeed subject.notes */
         'subject.notes'?: string
-        /**
-         * @description Filter entries to only those from subjets belonging to SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisBotanySeed subject.element */
+        'subject.element'?: string
+        /** @description AnalysisBotanySeed subject.element[] */
+        'subject.element[]'?: string[]
+        /** @description AnalysisBotanySeed subject.part */
+        'subject.part'?: string
+        /** @description AnalysisBotanySeed subject.part[] */
+        'subject.part[]'?: string[]
+        /** @description AnalysisBotanySeed subject.taxonomy */
+        'subject.taxonomy'?: string
+        /** @description AnalysisBotanySeed subject.taxonomy[] */
+        'subject.taxonomy[]'?: string[]
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.classId */
+        'subject.taxonomy.flat.classId'?: number
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.classId[] */
+        'subject.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.familyId */
+        'subject.taxonomy.flat.familyId'?: number
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.familyId[] */
+        'subject.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.genusId */
+        'subject.taxonomy.flat.genusId'?: number
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.genusId[] */
+        'subject.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisBotanySeed subject.cf */
+        'subject.cf'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanySeed subject.sp */
+        'subject.sp'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanySeed subject.type */
+        'subject.type'?: ('true' | 'false') | (0 | 1)
+        /** @description When enabled, filters botany charcoal and seed analyses to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
       }
       header?: never
@@ -25576,118 +25975,199 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'subject.taxonomy'?: string
-        'subject.taxonomy[]'?: string[]
-        'subject.element'?: string
-        'subject.element[]'?: string[]
-        'subject.part'?: string
-        'subject.part[]'?: string[]
-        'subject.taxonomy.flat.classId'?: number
-        'subject.taxonomy.flat.classId[]'?: number[]
-        'subject.taxonomy.flat.familyId'?: number
-        'subject.taxonomy.flat.familyId[]'?: number[]
-        'subject.taxonomy.flat.genusId'?: number
-        'subject.taxonomy.flat.genusId[]'?: number[]
-        'subject.cf'?: boolean
-        'subject.sp'?: boolean
-        'subject.type'?: boolean
+        /** @description AnalysisBotanySeed order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisBotanySeed analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisBotanySeed analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisBotanySeed analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisBotanySeed analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisBotanySeed analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisBotanySeed analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisBotanySeed analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisBotanySeed analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisBotanySeed analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisBotanySeed analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisBotanySeed analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisBotanySeed analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisBotanySeed analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisBotanySeed analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisBotanySeed exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisBotanySeed exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisBotanySeed exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisBotanySeed exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisBotanySeed summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
+        /** @description AnalysisBotanySeed subject.notes */
         'subject.notes'?: string
-        /**
-         * @description Filter entries to only those from subjets belonging to SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisBotanySeed exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisBotanySeed subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisBotanySeed subject.element */
+        'subject.element'?: string
+        /** @description AnalysisBotanySeed subject.element[] */
+        'subject.element[]'?: string[]
+        /** @description AnalysisBotanySeed subject.part */
+        'subject.part'?: string
+        /** @description AnalysisBotanySeed subject.part[] */
+        'subject.part[]'?: string[]
+        /** @description AnalysisBotanySeed subject.taxonomy */
+        'subject.taxonomy'?: string
+        /** @description AnalysisBotanySeed subject.taxonomy[] */
+        'subject.taxonomy[]'?: string[]
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.classId */
+        'subject.taxonomy.flat.classId'?: number
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.classId[] */
+        'subject.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.familyId */
+        'subject.taxonomy.flat.familyId'?: number
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.familyId[] */
+        'subject.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.genusId */
+        'subject.taxonomy.flat.genusId'?: number
+        /** @description AnalysisBotanySeed subject.taxonomy.flat.genusId[] */
+        'subject.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisBotanySeed subject.cf */
+        'subject.cf'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanySeed subject.sp */
+        'subject.sp'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisBotanySeed subject.type */
+        'subject.type'?: ('true' | 'false') | (0 | 1)
+        /** @description When enabled, filters botany charcoal and seed analyses to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
       }
       header?: never
@@ -25720,124 +26200,200 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.site.code]'?: 'asc' | 'desc'
-        'order[subject.name]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.flat.classId'?: number
-        'taxonomies.taxonomy.flat.classId[]'?: number[]
-        'taxonomies.taxonomy.flat.familyId'?: number
-        'taxonomies.taxonomy.flat.familyId[]'?: number[]
-        'taxonomies.taxonomy.flat.genusId'?: number
-        'taxonomies.taxonomy.flat.genusId[]'?: number[]
-        'exists[taxonomies]'?: boolean
-        'exists[subject.description]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.name
-         * @example cafè
-         */
-        'subject.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
+        /** @description AnalysisContextBotany order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisContextBotany analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisContextBotany analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisContextBotany analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisContextBotany analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisContextBotany analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisContextBotany analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisContextBotany analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisContextBotany analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisContextBotany analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisContextBotany analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisContextBotany analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisContextBotany analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisContextBotany analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisContextBotany analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisContextBotany analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisContextBotany analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisContextBotany analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisContextBotany analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisContextBotany analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisContextBotany analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisContextBotany exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisContextBotany exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisContextBotany exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextBotany exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisContextBotany summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.area */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.building */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.description */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.site */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisContextBotany order[subject.site.code] */
+        'order[subject.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[subject.name] */
+        'order[subject.name]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany subject.site */
+        'subject.site'?: string
+        /** @description AnalysisContextBotany subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisContextBotany subject.type */
+        'subject.type'?: string
+        /** @description AnalysisContextBotany subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisContextBotany taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.classId */
+        'taxonomies.taxonomy.flat.classId'?: number
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.classId[] */
+        'taxonomies.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.familyId */
+        'taxonomies.taxonomy.flat.familyId'?: number
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.familyId[] */
+        'taxonomies.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.genusId */
+        'taxonomies.taxonomy.flat.genusId'?: number
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.genusId[] */
+        'taxonomies.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisContextBotany exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisContextBotany subject.name */
+        'subject.name'?: string
+        /** @description AnalysisContextBotany subject.description */
+        'subject.description'?: string
       }
       header?: never
       path?: never
@@ -26073,124 +26629,200 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.site.code]'?: 'asc' | 'desc'
-        'order[subject.name]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.flat.classId'?: number
-        'taxonomies.taxonomy.flat.classId[]'?: number[]
-        'taxonomies.taxonomy.flat.familyId'?: number
-        'taxonomies.taxonomy.flat.familyId[]'?: number[]
-        'taxonomies.taxonomy.flat.genusId'?: number
-        'taxonomies.taxonomy.flat.genusId[]'?: number[]
-        'exists[taxonomies]'?: boolean
-        'exists[subject.description]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.name
-         * @example cafè
-         */
-        'subject.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
+        /** @description AnalysisContextBotany order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisContextBotany analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisContextBotany analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisContextBotany analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisContextBotany analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisContextBotany analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisContextBotany analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisContextBotany analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisContextBotany analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisContextBotany analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisContextBotany analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisContextBotany analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisContextBotany analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisContextBotany analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisContextBotany analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisContextBotany analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisContextBotany analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisContextBotany analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisContextBotany analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisContextBotany analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisContextBotany analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisContextBotany exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisContextBotany exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisContextBotany exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextBotany exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisContextBotany summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.area */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.building */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.description */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.site */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisContextBotany order[subject.site.code] */
+        'order[subject.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[subject.name] */
+        'order[subject.name]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany subject.site */
+        'subject.site'?: string
+        /** @description AnalysisContextBotany subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisContextBotany subject.type */
+        'subject.type'?: string
+        /** @description AnalysisContextBotany subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisContextBotany taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.classId */
+        'taxonomies.taxonomy.flat.classId'?: number
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.classId[] */
+        'taxonomies.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.familyId */
+        'taxonomies.taxonomy.flat.familyId'?: number
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.familyId[] */
+        'taxonomies.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.genusId */
+        'taxonomies.taxonomy.flat.genusId'?: number
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.genusId[] */
+        'taxonomies.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisContextBotany exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisContextBotany subject.name */
+        'subject.name'?: string
+        /** @description AnalysisContextBotany subject.description */
+        'subject.description'?: string
       }
       header?: never
       path: {
@@ -26222,124 +26854,200 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.site.code]'?: 'asc' | 'desc'
-        'order[subject.name]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.flat.classId'?: number
-        'taxonomies.taxonomy.flat.classId[]'?: number[]
-        'taxonomies.taxonomy.flat.familyId'?: number
-        'taxonomies.taxonomy.flat.familyId[]'?: number[]
-        'taxonomies.taxonomy.flat.genusId'?: number
-        'taxonomies.taxonomy.flat.genusId[]'?: number[]
-        'exists[taxonomies]'?: boolean
-        'exists[subject.description]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.name
-         * @example cafè
-         */
-        'subject.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
+        /** @description AnalysisContextBotany order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisContextBotany analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisContextBotany analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisContextBotany analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisContextBotany analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisContextBotany analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisContextBotany analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisContextBotany analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisContextBotany analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisContextBotany analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisContextBotany analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisContextBotany analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisContextBotany analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisContextBotany analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisContextBotany analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisContextBotany analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisContextBotany analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisContextBotany analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisContextBotany analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisContextBotany analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisContextBotany analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisContextBotany analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisContextBotany exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisContextBotany exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisContextBotany exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextBotany exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisContextBotany summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.area */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.building */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.description */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.site */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisContextBotany subject.contextStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisContextBotany order[subject.site.code] */
+        'order[subject.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany order[subject.name] */
+        'order[subject.name]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotany subject.site */
+        'subject.site'?: string
+        /** @description AnalysisContextBotany subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisContextBotany subject.type */
+        'subject.type'?: string
+        /** @description AnalysisContextBotany subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisContextBotany taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.classId */
+        'taxonomies.taxonomy.flat.classId'?: number
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.classId[] */
+        'taxonomies.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.familyId */
+        'taxonomies.taxonomy.flat.familyId'?: number
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.familyId[] */
+        'taxonomies.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.genusId */
+        'taxonomies.taxonomy.flat.genusId'?: number
+        /** @description AnalysisContextBotany taxonomies.taxonomy.flat.genusId[] */
+        'taxonomies.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisContextBotany exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisContextBotany exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisContextBotany subject.name */
+        'subject.name'?: string
+        /** @description AnalysisContextBotany subject.description */
+        'subject.description'?: string
       }
       header?: never
       path: {
@@ -26371,27 +27079,48 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description AnalysisContextBotanyTaxonomy order[id] */
         'order[id]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[cf] */
         'order[cf]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[sp] */
         'order[sp]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[type] */
         'order[type]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[flat.value] */
         'order[flat.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[taxonomy.flat.species] */
         'order[taxonomy.flat.species]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[taxonomy.flat.genus] */
         'order[taxonomy.flat.genus]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[taxonomy.flat.family] */
         'order[taxonomy.flat.family]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[taxonomy.flat.class] */
         'order[taxonomy.flat.class]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.classId */
         'taxonomy.flat.classId'?: number
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.classId[] */
         'taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.familyId */
         'taxonomy.flat.familyId'?: number
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.familyId[] */
         'taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.genusId */
         'taxonomy.flat.genusId'?: number
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.genusId[] */
         'taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisContextBotanyTaxonomy exists[taxonomy.flat.class] */
         'exists[taxonomy.flat.class]'?: boolean
+        /** @description AnalysisContextBotanyTaxonomy exists[taxonomy.flat.genus] */
         'exists[taxonomy.flat.genus]'?: boolean
+        /** @description AnalysisContextBotanyTaxonomy exists[taxonomy.flat.species] */
         'exists[taxonomy.flat.species]'?: boolean
-        cf?: boolean
-        sp?: boolean
-        type?: boolean
+        /** @description AnalysisContextBotanyTaxonomy cf */
+        cf?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisContextBotanyTaxonomy sp */
+        sp?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisContextBotanyTaxonomy type */
+        type?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path?: never
@@ -26626,27 +27355,48 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description AnalysisContextBotanyTaxonomy order[id] */
         'order[id]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[cf] */
         'order[cf]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[sp] */
         'order[sp]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[type] */
         'order[type]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[flat.value] */
         'order[flat.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[taxonomy.flat.species] */
         'order[taxonomy.flat.species]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[taxonomy.flat.genus] */
         'order[taxonomy.flat.genus]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[taxonomy.flat.family] */
         'order[taxonomy.flat.family]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy order[taxonomy.flat.class] */
         'order[taxonomy.flat.class]'?: 'asc' | 'desc'
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.classId */
         'taxonomy.flat.classId'?: number
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.classId[] */
         'taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.familyId */
         'taxonomy.flat.familyId'?: number
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.familyId[] */
         'taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.genusId */
         'taxonomy.flat.genusId'?: number
+        /** @description AnalysisContextBotanyTaxonomy taxonomy.flat.genusId[] */
         'taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisContextBotanyTaxonomy exists[taxonomy.flat.class] */
         'exists[taxonomy.flat.class]'?: boolean
+        /** @description AnalysisContextBotanyTaxonomy exists[taxonomy.flat.genus] */
         'exists[taxonomy.flat.genus]'?: boolean
+        /** @description AnalysisContextBotanyTaxonomy exists[taxonomy.flat.species] */
         'exists[taxonomy.flat.species]'?: boolean
-        cf?: boolean
-        sp?: boolean
-        type?: boolean
+        /** @description AnalysisContextBotanyTaxonomy cf */
+        cf?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisContextBotanyTaxonomy sp */
+        sp?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisContextBotanyTaxonomy type */
+        type?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path: {
@@ -26677,129 +27427,202 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.site.code]'?: 'asc' | 'desc'
-        'order[subject.name]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.family'?: string
-        'taxonomies.taxonomy.family[]'?: string[]
-        'taxonomies.taxonomy.class'?: string
-        'taxonomies.taxonomy.class[]'?: string[]
-        'taxonomies.taxonomy.englishName'?: string
-        'exists[subject.description]'?: boolean
-        'exists[taxonomies]'?: boolean
-        'exists[taxonomies.taxonomy.family]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.name
-         * @example cafè
-         */
-        'subject.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: taxonomies.taxonomy.spanishName
-         * @example cafè
-         */
-        'taxonomies.taxonomy.spanishName'?: string
+        /** @description AnalysisContextZoo order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisContextZoo analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisContextZoo analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisContextZoo analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisContextZoo analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisContextZoo analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisContextZoo analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisContextZoo analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisContextZoo analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisContextZoo analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisContextZoo analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisContextZoo analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisContextZoo analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisContextZoo analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisContextZoo analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisContextZoo analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisContextZoo analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisContextZoo analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisContextZoo analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisContextZoo analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisContextZoo analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisContextZoo exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisContextZoo exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisContextZoo exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextZoo exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisContextZoo summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.area */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.building */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.description */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.site */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisContextZoo order[subject.site.code] */
+        'order[subject.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[subject.name] */
+        'order[subject.name]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo subject.site */
+        'subject.site'?: string
+        /** @description AnalysisContextZoo subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisContextZoo subject.type */
+        'subject.type'?: string
+        /** @description AnalysisContextZoo subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy.family */
+        'taxonomies.taxonomy.family'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy.family[] */
+        'taxonomies.taxonomy.family[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy.class */
+        'taxonomies.taxonomy.class'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy.class[] */
+        'taxonomies.taxonomy.class[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy.englishName */
+        'taxonomies.taxonomy.englishName'?: string
+        /** @description AnalysisContextZoo exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisContextZoo exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisContextZoo exists[taxonomies.taxonomy.family] */
+        'exists[taxonomies.taxonomy.family]'?: boolean
+        /** @description AnalysisContextZoo subject.name */
+        'subject.name'?: string
+        /** @description AnalysisContextZoo subject.description */
+        'subject.description'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy.spanishName */
+        'taxonomies.taxonomy.spanishName'?: string
       }
       header?: never
       path?: never
@@ -27035,129 +27858,202 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.site.code]'?: 'asc' | 'desc'
-        'order[subject.name]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.family'?: string
-        'taxonomies.taxonomy.family[]'?: string[]
-        'taxonomies.taxonomy.class'?: string
-        'taxonomies.taxonomy.class[]'?: string[]
-        'taxonomies.taxonomy.englishName'?: string
-        'exists[subject.description]'?: boolean
-        'exists[taxonomies]'?: boolean
-        'exists[taxonomies.taxonomy.family]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.name
-         * @example cafè
-         */
-        'subject.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: taxonomies.taxonomy.spanishName
-         * @example cafè
-         */
-        'taxonomies.taxonomy.spanishName'?: string
+        /** @description AnalysisContextZoo order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisContextZoo analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisContextZoo analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisContextZoo analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisContextZoo analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisContextZoo analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisContextZoo analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisContextZoo analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisContextZoo analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisContextZoo analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisContextZoo analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisContextZoo analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisContextZoo analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisContextZoo analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisContextZoo analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisContextZoo analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisContextZoo analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisContextZoo analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisContextZoo analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisContextZoo analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisContextZoo analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisContextZoo exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisContextZoo exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisContextZoo exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextZoo exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisContextZoo summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.area */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.building */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.description */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.site */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisContextZoo order[subject.site.code] */
+        'order[subject.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[subject.name] */
+        'order[subject.name]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo subject.site */
+        'subject.site'?: string
+        /** @description AnalysisContextZoo subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisContextZoo subject.type */
+        'subject.type'?: string
+        /** @description AnalysisContextZoo subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy.family */
+        'taxonomies.taxonomy.family'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy.family[] */
+        'taxonomies.taxonomy.family[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy.class */
+        'taxonomies.taxonomy.class'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy.class[] */
+        'taxonomies.taxonomy.class[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy.englishName */
+        'taxonomies.taxonomy.englishName'?: string
+        /** @description AnalysisContextZoo exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisContextZoo exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisContextZoo exists[taxonomies.taxonomy.family] */
+        'exists[taxonomies.taxonomy.family]'?: boolean
+        /** @description AnalysisContextZoo subject.name */
+        'subject.name'?: string
+        /** @description AnalysisContextZoo subject.description */
+        'subject.description'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy.spanishName */
+        'taxonomies.taxonomy.spanishName'?: string
       }
       header?: never
       path: {
@@ -27189,129 +28085,202 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.site.code]'?: 'asc' | 'desc'
-        'order[subject.name]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.family'?: string
-        'taxonomies.taxonomy.family[]'?: string[]
-        'taxonomies.taxonomy.class'?: string
-        'taxonomies.taxonomy.class[]'?: string[]
-        'taxonomies.taxonomy.englishName'?: string
-        'exists[subject.description]'?: boolean
-        'exists[taxonomies]'?: boolean
-        'exists[taxonomies.taxonomy.family]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.name
-         * @example cafè
-         */
-        'subject.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: taxonomies.taxonomy.spanishName
-         * @example cafè
-         */
-        'taxonomies.taxonomy.spanishName'?: string
+        /** @description AnalysisContextZoo order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisContextZoo analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisContextZoo analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisContextZoo analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisContextZoo analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisContextZoo analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisContextZoo analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisContextZoo analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisContextZoo analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisContextZoo analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisContextZoo analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisContextZoo analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisContextZoo analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisContextZoo analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisContextZoo analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisContextZoo analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisContextZoo analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisContextZoo analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisContextZoo analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisContextZoo analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisContextZoo analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisContextZoo analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisContextZoo exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisContextZoo exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisContextZoo exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisContextZoo exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisContextZoo summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisContextZoo exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.area */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.building */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.description */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.site */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisContextZoo subject.contextStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisContextZoo order[subject.site.code] */
+        'order[subject.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo order[subject.name] */
+        'order[subject.name]'?: 'asc' | 'desc'
+        /** @description AnalysisContextZoo subject.site */
+        'subject.site'?: string
+        /** @description AnalysisContextZoo subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisContextZoo subject.type */
+        'subject.type'?: string
+        /** @description AnalysisContextZoo subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy.family */
+        'taxonomies.taxonomy.family'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy.family[] */
+        'taxonomies.taxonomy.family[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy.class */
+        'taxonomies.taxonomy.class'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy.class[] */
+        'taxonomies.taxonomy.class[]'?: string[]
+        /** @description AnalysisContextZoo taxonomies.taxonomy.englishName */
+        'taxonomies.taxonomy.englishName'?: string
+        /** @description AnalysisContextZoo exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisContextZoo exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisContextZoo exists[taxonomies.taxonomy.family] */
+        'exists[taxonomies.taxonomy.family]'?: boolean
+        /** @description AnalysisContextZoo subject.name */
+        'subject.name'?: string
+        /** @description AnalysisContextZoo subject.description */
+        'subject.description'?: string
+        /** @description AnalysisContextZoo taxonomies.taxonomy.spanishName */
+        'taxonomies.taxonomy.spanishName'?: string
       }
       header?: never
       path: {
@@ -27404,107 +28373,186 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.identifier]'?: 'asc' | 'desc'
-        'subject.sex'?: string
-        'subject.sex[]'?: string[]
-        'subject.identifier'?: string
-        'subject.age'?: string
-        'subject.age[]'?: string[]
-        'exists[subject.notes]'?: boolean
-        'exists[subject.age]'?: boolean
-        'exists[subject.sex]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisIndividual order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisIndividual analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisIndividual analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisIndividual analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisIndividual analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisIndividual analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisIndividual analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisIndividual analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisIndividual analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisIndividual analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisIndividual analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisIndividual analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisIndividual analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisIndividual analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisIndividual analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisIndividual analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisIndividual analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisIndividual analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisIndividual analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisIndividual analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisIndividual analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisIndividual exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisIndividual exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisIndividual exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisIndividual exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisIndividual exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisIndividual summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisIndividual subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisIndividual order[subject.identifier] */
+        'order[subject.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual subject.sex */
+        'subject.sex'?: string
+        /** @description AnalysisIndividual subject.identifier */
+        'subject.identifier'?: string
+        /** @description AnalysisIndividual subject.sex[] */
+        'subject.sex[]'?: string[]
+        /** @description AnalysisIndividual subject.identifier[] */
+        'subject.identifier[]'?: string[]
+        /** @description AnalysisIndividual subject.age */
+        'subject.age'?: string
+        /** @description AnalysisIndividual subject.age[] */
+        'subject.age[]'?: string[]
+        /** @description AnalysisIndividual exists[subject.age] */
+        'exists[subject.age]'?: boolean
+        /** @description AnalysisIndividual exists[subject.sex] */
+        'exists[subject.sex]'?: boolean
+        /** @description AnalysisIndividual subject.notes */
+        'subject.notes'?: string
       }
       header?: never
       path?: never
@@ -27740,107 +28788,186 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.identifier]'?: 'asc' | 'desc'
-        'subject.sex'?: string
-        'subject.sex[]'?: string[]
-        'subject.identifier'?: string
-        'subject.age'?: string
-        'subject.age[]'?: string[]
-        'exists[subject.notes]'?: boolean
-        'exists[subject.age]'?: boolean
-        'exists[subject.sex]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisIndividual order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisIndividual analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisIndividual analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisIndividual analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisIndividual analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisIndividual analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisIndividual analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisIndividual analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisIndividual analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisIndividual analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisIndividual analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisIndividual analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisIndividual analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisIndividual analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisIndividual analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisIndividual analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisIndividual analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisIndividual analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisIndividual analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisIndividual analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisIndividual analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisIndividual exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisIndividual exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisIndividual exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisIndividual exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisIndividual exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisIndividual summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisIndividual subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisIndividual order[subject.identifier] */
+        'order[subject.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual subject.sex */
+        'subject.sex'?: string
+        /** @description AnalysisIndividual subject.identifier */
+        'subject.identifier'?: string
+        /** @description AnalysisIndividual subject.sex[] */
+        'subject.sex[]'?: string[]
+        /** @description AnalysisIndividual subject.identifier[] */
+        'subject.identifier[]'?: string[]
+        /** @description AnalysisIndividual subject.age */
+        'subject.age'?: string
+        /** @description AnalysisIndividual subject.age[] */
+        'subject.age[]'?: string[]
+        /** @description AnalysisIndividual exists[subject.age] */
+        'exists[subject.age]'?: boolean
+        /** @description AnalysisIndividual exists[subject.sex] */
+        'exists[subject.sex]'?: boolean
+        /** @description AnalysisIndividual subject.notes */
+        'subject.notes'?: string
       }
       header?: never
       path: {
@@ -27872,107 +28999,186 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.identifier]'?: 'asc' | 'desc'
-        'subject.sex'?: string
-        'subject.sex[]'?: string[]
-        'subject.identifier'?: string
-        'subject.age'?: string
-        'subject.age[]'?: string[]
-        'exists[subject.notes]'?: boolean
-        'exists[subject.age]'?: boolean
-        'exists[subject.sex]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisIndividual order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisIndividual analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisIndividual analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisIndividual analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisIndividual analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisIndividual analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisIndividual analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisIndividual analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisIndividual analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisIndividual analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisIndividual analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisIndividual analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisIndividual analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisIndividual analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisIndividual analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisIndividual analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisIndividual analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisIndividual analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisIndividual analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisIndividual analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisIndividual analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisIndividual analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisIndividual exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisIndividual exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisIndividual exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisIndividual exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisIndividual exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisIndividual summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisIndividual exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisIndividual subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisIndividual subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisIndividual order[subject.identifier] */
+        'order[subject.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisIndividual subject.sex */
+        'subject.sex'?: string
+        /** @description AnalysisIndividual subject.identifier */
+        'subject.identifier'?: string
+        /** @description AnalysisIndividual subject.sex[] */
+        'subject.sex[]'?: string[]
+        /** @description AnalysisIndividual subject.identifier[] */
+        'subject.identifier[]'?: string[]
+        /** @description AnalysisIndividual subject.age */
+        'subject.age'?: string
+        /** @description AnalysisIndividual subject.age[] */
+        'subject.age[]'?: string[]
+        /** @description AnalysisIndividual exists[subject.age] */
+        'exists[subject.age]'?: boolean
+        /** @description AnalysisIndividual exists[subject.sex] */
+        'exists[subject.sex]'?: boolean
+        /** @description AnalysisIndividual subject.notes */
+        'subject.notes'?: string
       }
       header?: never
       path: {
@@ -28004,134 +29210,260 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.inventory]'?: 'asc' | 'desc'
-        'subject.decorations.decoration'?: string
-        'subject.decorations.decoration[]'?: string[]
-        'subject.inventory'?: string
-        'subject.culturalContext'?: string
-        'subject.culturalContext[]'?: string[]
-        'subject.chronologyLower'?: number
-        'subject.chronologyLower[]'?: number[]
-        'subject.chronologyUpper'?: number
-        'subject.chronologyUpper[]'?: number[]
-        'subject.shape'?: string
-        'subject.shape[]'?: string[]
-        'subject.functionalForm'?: string
-        'subject.functionalForm[]'?: string[]
-        'subject.functionalForm.functionalGroup'?: string
-        'subject.functionalForm.functionalGroup[]'?: string[]
-        'subject.notes'?: string
-        'subject.surfaceTreatment'?: string
-        'subject.surfaceTreatment[]'?: string[]
-        'subject.innerColor'?: string
-        'subject.outerColor'?: string
-        'subject.decorationMotif'?: string
-        'subject.chronologyLower[between]'?: string
-        'subject.chronologyLower[gt]'?: string
-        'subject.chronologyLower[gte]'?: string
-        'subject.chronologyLower[lt]'?: string
-        'subject.chronologyLower[lte]'?: string
-        'subject.chronologyUpper[between]'?: string
-        'subject.chronologyUpper[gt]'?: string
-        'subject.chronologyUpper[gte]'?: string
-        'subject.chronologyUpper[lt]'?: string
-        'subject.chronologyUpper[lte]'?: string
-        'exists[subject.notes]'?: boolean
-        'exists[subject.culturalContext]'?: boolean
-        'exists[subject.chronologyLower]'?: boolean
-        'exists[subject.chronologyUpper]'?: boolean
-        'exists[subject.innerColor]'?: boolean
-        'exists[subject.outerColor]'?: boolean
-        'exists[subject.decorationMotif]'?: boolean
-        'exists[subject.shape]'?: boolean
-        'exists[subject.surfaceTreatment]'?: boolean
+        /** @description AnalysisPottery order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisPottery analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisPottery analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisPottery analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisPottery analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisPottery analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisPottery analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisPottery analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisPottery analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisPottery analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisPottery analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisPottery analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisPottery analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisPottery analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisPottery analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisPottery analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisPottery analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisPottery analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisPottery analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisPottery analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisPottery analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisPottery exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisPottery exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisPottery exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisPottery exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisPottery exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisPottery summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisPottery subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisPottery order[subject.inventory] */
+        'order[subject.inventory]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery subject.decorations.decoration */
+        'subject.decorations.decoration'?: string
+        /** @description AnalysisPottery subject.decorations.decoration[] */
+        'subject.decorations.decoration[]'?: string[]
+        /** @description AnalysisPottery subject.inventory */
+        'subject.inventory'?: string
+        /** @description AnalysisPottery subject.inventory[] */
+        'subject.inventory[]'?: string[]
+        /** @description AnalysisPottery subject.culturalContext */
+        'subject.culturalContext'?: string
+        /** @description AnalysisPottery subject.culturalContext[] */
+        'subject.culturalContext[]'?: string[]
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[gt]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[gte]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[lt]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[lte]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[ne]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[between]'?: string
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[gt]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[gte]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[lt]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[lte]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[ne]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[between]'?: string
+        /** @description AnalysisPottery subject.chronologyLower[] */
+        'subject.chronologyLower[]'?: number[]
+        /** @description AnalysisPottery subject.chronologyUpper[] */
+        'subject.chronologyUpper[]'?: number[]
+        /** @description AnalysisPottery subject.shape */
+        'subject.shape'?: string
+        /** @description AnalysisPottery subject.shape[] */
+        'subject.shape[]'?: string[]
+        /** @description AnalysisPottery subject.functionalForm */
+        'subject.functionalForm'?: string
+        /** @description AnalysisPottery subject.functionalForm[] */
+        'subject.functionalForm[]'?: string[]
+        /** @description AnalysisPottery subject.functionalForm.functionalGroup */
+        'subject.functionalForm.functionalGroup'?: string
+        /** @description AnalysisPottery subject.functionalForm.functionalGroup[] */
+        'subject.functionalForm.functionalGroup[]'?: string[]
+        /** @description AnalysisPottery subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisPottery subject.notes[] */
+        'subject.notes[]'?: string[]
+        /** @description AnalysisPottery subject.surfaceTreatment */
+        'subject.surfaceTreatment'?: string
+        /** @description AnalysisPottery subject.surfaceTreatment[] */
+        'subject.surfaceTreatment[]'?: string[]
+        /** @description AnalysisPottery subject.innerColor */
+        'subject.innerColor'?: string
+        /** @description AnalysisPottery subject.innerColor[] */
+        'subject.innerColor[]'?: string[]
+        /** @description AnalysisPottery subject.outerColor */
+        'subject.outerColor'?: string
+        /** @description AnalysisPottery subject.outerColor[] */
+        'subject.outerColor[]'?: string[]
+        /** @description AnalysisPottery subject.decorationMotif */
+        'subject.decorationMotif'?: string
+        /** @description AnalysisPottery subject.decorationMotif[] */
+        'subject.decorationMotif[]'?: string[]
+        /** @description AnalysisPottery exists[subject.culturalContext] */
+        'exists[subject.culturalContext]'?: boolean
+        /** @description AnalysisPottery exists[subject.chronologyLower] */
+        'exists[subject.chronologyLower]'?: boolean
+        /** @description AnalysisPottery exists[subject.chronologyUpper] */
+        'exists[subject.chronologyUpper]'?: boolean
+        /** @description AnalysisPottery exists[subject.innerColor] */
+        'exists[subject.innerColor]'?: boolean
+        /** @description AnalysisPottery exists[subject.outerColor] */
+        'exists[subject.outerColor]'?: boolean
+        /** @description AnalysisPottery exists[subject.decorationMotif] */
+        'exists[subject.decorationMotif]'?: boolean
+        /** @description AnalysisPottery exists[subject.shape] */
+        'exists[subject.shape]'?: boolean
+        /** @description AnalysisPottery exists[subject.surfaceTreatment] */
+        'exists[subject.surfaceTreatment]'?: boolean
       }
       header?: never
       path?: never
@@ -28367,134 +29699,260 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.inventory]'?: 'asc' | 'desc'
-        'subject.decorations.decoration'?: string
-        'subject.decorations.decoration[]'?: string[]
-        'subject.inventory'?: string
-        'subject.culturalContext'?: string
-        'subject.culturalContext[]'?: string[]
-        'subject.chronologyLower'?: number
-        'subject.chronologyLower[]'?: number[]
-        'subject.chronologyUpper'?: number
-        'subject.chronologyUpper[]'?: number[]
-        'subject.shape'?: string
-        'subject.shape[]'?: string[]
-        'subject.functionalForm'?: string
-        'subject.functionalForm[]'?: string[]
-        'subject.functionalForm.functionalGroup'?: string
-        'subject.functionalForm.functionalGroup[]'?: string[]
-        'subject.notes'?: string
-        'subject.surfaceTreatment'?: string
-        'subject.surfaceTreatment[]'?: string[]
-        'subject.innerColor'?: string
-        'subject.outerColor'?: string
-        'subject.decorationMotif'?: string
-        'subject.chronologyLower[between]'?: string
-        'subject.chronologyLower[gt]'?: string
-        'subject.chronologyLower[gte]'?: string
-        'subject.chronologyLower[lt]'?: string
-        'subject.chronologyLower[lte]'?: string
-        'subject.chronologyUpper[between]'?: string
-        'subject.chronologyUpper[gt]'?: string
-        'subject.chronologyUpper[gte]'?: string
-        'subject.chronologyUpper[lt]'?: string
-        'subject.chronologyUpper[lte]'?: string
-        'exists[subject.notes]'?: boolean
-        'exists[subject.culturalContext]'?: boolean
-        'exists[subject.chronologyLower]'?: boolean
-        'exists[subject.chronologyUpper]'?: boolean
-        'exists[subject.innerColor]'?: boolean
-        'exists[subject.outerColor]'?: boolean
-        'exists[subject.decorationMotif]'?: boolean
-        'exists[subject.shape]'?: boolean
-        'exists[subject.surfaceTreatment]'?: boolean
+        /** @description AnalysisPottery order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisPottery analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisPottery analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisPottery analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisPottery analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisPottery analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisPottery analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisPottery analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisPottery analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisPottery analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisPottery analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisPottery analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisPottery analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisPottery analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisPottery analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisPottery analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisPottery analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisPottery analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisPottery analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisPottery analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisPottery analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisPottery exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisPottery exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisPottery exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisPottery exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisPottery exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisPottery summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisPottery subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisPottery order[subject.inventory] */
+        'order[subject.inventory]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery subject.decorations.decoration */
+        'subject.decorations.decoration'?: string
+        /** @description AnalysisPottery subject.decorations.decoration[] */
+        'subject.decorations.decoration[]'?: string[]
+        /** @description AnalysisPottery subject.inventory */
+        'subject.inventory'?: string
+        /** @description AnalysisPottery subject.inventory[] */
+        'subject.inventory[]'?: string[]
+        /** @description AnalysisPottery subject.culturalContext */
+        'subject.culturalContext'?: string
+        /** @description AnalysisPottery subject.culturalContext[] */
+        'subject.culturalContext[]'?: string[]
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[gt]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[gte]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[lt]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[lte]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[ne]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[between]'?: string
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[gt]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[gte]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[lt]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[lte]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[ne]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[between]'?: string
+        /** @description AnalysisPottery subject.chronologyLower[] */
+        'subject.chronologyLower[]'?: number[]
+        /** @description AnalysisPottery subject.chronologyUpper[] */
+        'subject.chronologyUpper[]'?: number[]
+        /** @description AnalysisPottery subject.shape */
+        'subject.shape'?: string
+        /** @description AnalysisPottery subject.shape[] */
+        'subject.shape[]'?: string[]
+        /** @description AnalysisPottery subject.functionalForm */
+        'subject.functionalForm'?: string
+        /** @description AnalysisPottery subject.functionalForm[] */
+        'subject.functionalForm[]'?: string[]
+        /** @description AnalysisPottery subject.functionalForm.functionalGroup */
+        'subject.functionalForm.functionalGroup'?: string
+        /** @description AnalysisPottery subject.functionalForm.functionalGroup[] */
+        'subject.functionalForm.functionalGroup[]'?: string[]
+        /** @description AnalysisPottery subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisPottery subject.notes[] */
+        'subject.notes[]'?: string[]
+        /** @description AnalysisPottery subject.surfaceTreatment */
+        'subject.surfaceTreatment'?: string
+        /** @description AnalysisPottery subject.surfaceTreatment[] */
+        'subject.surfaceTreatment[]'?: string[]
+        /** @description AnalysisPottery subject.innerColor */
+        'subject.innerColor'?: string
+        /** @description AnalysisPottery subject.innerColor[] */
+        'subject.innerColor[]'?: string[]
+        /** @description AnalysisPottery subject.outerColor */
+        'subject.outerColor'?: string
+        /** @description AnalysisPottery subject.outerColor[] */
+        'subject.outerColor[]'?: string[]
+        /** @description AnalysisPottery subject.decorationMotif */
+        'subject.decorationMotif'?: string
+        /** @description AnalysisPottery subject.decorationMotif[] */
+        'subject.decorationMotif[]'?: string[]
+        /** @description AnalysisPottery exists[subject.culturalContext] */
+        'exists[subject.culturalContext]'?: boolean
+        /** @description AnalysisPottery exists[subject.chronologyLower] */
+        'exists[subject.chronologyLower]'?: boolean
+        /** @description AnalysisPottery exists[subject.chronologyUpper] */
+        'exists[subject.chronologyUpper]'?: boolean
+        /** @description AnalysisPottery exists[subject.innerColor] */
+        'exists[subject.innerColor]'?: boolean
+        /** @description AnalysisPottery exists[subject.outerColor] */
+        'exists[subject.outerColor]'?: boolean
+        /** @description AnalysisPottery exists[subject.decorationMotif] */
+        'exists[subject.decorationMotif]'?: boolean
+        /** @description AnalysisPottery exists[subject.shape] */
+        'exists[subject.shape]'?: boolean
+        /** @description AnalysisPottery exists[subject.surfaceTreatment] */
+        'exists[subject.surfaceTreatment]'?: boolean
       }
       header?: never
       path: {
@@ -28526,134 +29984,260 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.inventory]'?: 'asc' | 'desc'
-        'subject.decorations.decoration'?: string
-        'subject.decorations.decoration[]'?: string[]
-        'subject.inventory'?: string
-        'subject.culturalContext'?: string
-        'subject.culturalContext[]'?: string[]
-        'subject.chronologyLower'?: number
-        'subject.chronologyLower[]'?: number[]
-        'subject.chronologyUpper'?: number
-        'subject.chronologyUpper[]'?: number[]
-        'subject.shape'?: string
-        'subject.shape[]'?: string[]
-        'subject.functionalForm'?: string
-        'subject.functionalForm[]'?: string[]
-        'subject.functionalForm.functionalGroup'?: string
-        'subject.functionalForm.functionalGroup[]'?: string[]
-        'subject.notes'?: string
-        'subject.surfaceTreatment'?: string
-        'subject.surfaceTreatment[]'?: string[]
-        'subject.innerColor'?: string
-        'subject.outerColor'?: string
-        'subject.decorationMotif'?: string
-        'subject.chronologyLower[between]'?: string
-        'subject.chronologyLower[gt]'?: string
-        'subject.chronologyLower[gte]'?: string
-        'subject.chronologyLower[lt]'?: string
-        'subject.chronologyLower[lte]'?: string
-        'subject.chronologyUpper[between]'?: string
-        'subject.chronologyUpper[gt]'?: string
-        'subject.chronologyUpper[gte]'?: string
-        'subject.chronologyUpper[lt]'?: string
-        'subject.chronologyUpper[lte]'?: string
-        'exists[subject.notes]'?: boolean
-        'exists[subject.culturalContext]'?: boolean
-        'exists[subject.chronologyLower]'?: boolean
-        'exists[subject.chronologyUpper]'?: boolean
-        'exists[subject.innerColor]'?: boolean
-        'exists[subject.outerColor]'?: boolean
-        'exists[subject.decorationMotif]'?: boolean
-        'exists[subject.shape]'?: boolean
-        'exists[subject.surfaceTreatment]'?: boolean
+        /** @description AnalysisPottery order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisPottery analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisPottery analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisPottery analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisPottery analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisPottery analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisPottery analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisPottery analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisPottery analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisPottery analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisPottery analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisPottery analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisPottery analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisPottery analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisPottery analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisPottery analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisPottery analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisPottery analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisPottery analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisPottery analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisPottery analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisPottery analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisPottery exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisPottery exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisPottery exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisPottery exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisPottery exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisPottery summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisPottery exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisPottery subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisPottery subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisPottery subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisPottery order[subject.inventory] */
+        'order[subject.inventory]'?: 'asc' | 'desc'
+        /** @description AnalysisPottery subject.decorations.decoration */
+        'subject.decorations.decoration'?: string
+        /** @description AnalysisPottery subject.decorations.decoration[] */
+        'subject.decorations.decoration[]'?: string[]
+        /** @description AnalysisPottery subject.inventory */
+        'subject.inventory'?: string
+        /** @description AnalysisPottery subject.inventory[] */
+        'subject.inventory[]'?: string[]
+        /** @description AnalysisPottery subject.culturalContext */
+        'subject.culturalContext'?: string
+        /** @description AnalysisPottery subject.culturalContext[] */
+        'subject.culturalContext[]'?: string[]
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[gt]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[gte]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[lt]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[lte]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[ne]'?: number
+        /** @description AnalysisPottery subject.chronologyLower */
+        'subject.chronologyLower[between]'?: string
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[gt]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[gte]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[lt]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[lte]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[ne]'?: number
+        /** @description AnalysisPottery subject.chronologyUpper */
+        'subject.chronologyUpper[between]'?: string
+        /** @description AnalysisPottery subject.chronologyLower[] */
+        'subject.chronologyLower[]'?: number[]
+        /** @description AnalysisPottery subject.chronologyUpper[] */
+        'subject.chronologyUpper[]'?: number[]
+        /** @description AnalysisPottery subject.shape */
+        'subject.shape'?: string
+        /** @description AnalysisPottery subject.shape[] */
+        'subject.shape[]'?: string[]
+        /** @description AnalysisPottery subject.functionalForm */
+        'subject.functionalForm'?: string
+        /** @description AnalysisPottery subject.functionalForm[] */
+        'subject.functionalForm[]'?: string[]
+        /** @description AnalysisPottery subject.functionalForm.functionalGroup */
+        'subject.functionalForm.functionalGroup'?: string
+        /** @description AnalysisPottery subject.functionalForm.functionalGroup[] */
+        'subject.functionalForm.functionalGroup[]'?: string[]
+        /** @description AnalysisPottery subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisPottery subject.notes[] */
+        'subject.notes[]'?: string[]
+        /** @description AnalysisPottery subject.surfaceTreatment */
+        'subject.surfaceTreatment'?: string
+        /** @description AnalysisPottery subject.surfaceTreatment[] */
+        'subject.surfaceTreatment[]'?: string[]
+        /** @description AnalysisPottery subject.innerColor */
+        'subject.innerColor'?: string
+        /** @description AnalysisPottery subject.innerColor[] */
+        'subject.innerColor[]'?: string[]
+        /** @description AnalysisPottery subject.outerColor */
+        'subject.outerColor'?: string
+        /** @description AnalysisPottery subject.outerColor[] */
+        'subject.outerColor[]'?: string[]
+        /** @description AnalysisPottery subject.decorationMotif */
+        'subject.decorationMotif'?: string
+        /** @description AnalysisPottery subject.decorationMotif[] */
+        'subject.decorationMotif[]'?: string[]
+        /** @description AnalysisPottery exists[subject.culturalContext] */
+        'exists[subject.culturalContext]'?: boolean
+        /** @description AnalysisPottery exists[subject.chronologyLower] */
+        'exists[subject.chronologyLower]'?: boolean
+        /** @description AnalysisPottery exists[subject.chronologyUpper] */
+        'exists[subject.chronologyUpper]'?: boolean
+        /** @description AnalysisPottery exists[subject.innerColor] */
+        'exists[subject.innerColor]'?: boolean
+        /** @description AnalysisPottery exists[subject.outerColor] */
+        'exists[subject.outerColor]'?: boolean
+        /** @description AnalysisPottery exists[subject.decorationMotif] */
+        'exists[subject.decorationMotif]'?: boolean
+        /** @description AnalysisPottery exists[subject.shape] */
+        'exists[subject.shape]'?: boolean
+        /** @description AnalysisPottery exists[subject.surfaceTreatment] */
+        'exists[subject.surfaceTreatment]'?: boolean
       }
       header?: never
       path: {
@@ -28685,125 +30269,214 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'subject.year'?: number
-        'subject.year[]'?: number[]
-        'subject.number'?: number
-        'subject.number[]'?: number[]
-        'subject.year[between]'?: string
-        'subject.year[gt]'?: string
-        'subject.year[gte]'?: string
-        'subject.year[lt]'?: string
-        'subject.year[lte]'?: string
-        'subject.number[between]'?: string
-        'subject.number[gt]'?: string
-        'subject.number[gte]'?: string
-        'subject.number[lt]'?: string
-        'subject.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        'exists[subject.description]'?: boolean
+        /** @description AnalysisSample order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSample order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSample order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSample order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSample analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSample analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSample analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSample analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSample analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSample analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSample analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSample analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSample analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSample analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSample analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSample analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSample analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSample analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSample analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSample analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSample analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSample analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSample analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSample analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSample analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSample exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSample exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSample exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSample exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSample summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.area */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.building */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.description */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.site */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisSample order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSample subject.site */
+        'subject.site'?: string
+        /** @description AnalysisSample subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSample subject.type */
+        'subject.type'?: string
+        /** @description AnalysisSample subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisSample subject.year */
+        'subject.year'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[gt]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[gte]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[lt]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[lte]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[ne]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[between]'?: string
+        /** @description AnalysisSample subject.number */
+        'subject.number'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[gt]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[gte]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[lt]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[lte]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[ne]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[between]'?: string
+        /** @description AnalysisSample subject.year[] */
+        'subject.year[]'?: number[]
+        /** @description AnalysisSample subject.number[] */
+        'subject.number[]'?: number[]
+        /** @description AnalysisSample subject.description */
+        'subject.description'?: string
+        /** @description AnalysisSample exists[subject.description] */
+        'exists[subject.description]'?: boolean
       }
       header?: never
       path?: never
@@ -29039,125 +30712,214 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'subject.year'?: number
-        'subject.year[]'?: number[]
-        'subject.number'?: number
-        'subject.number[]'?: number[]
-        'subject.year[between]'?: string
-        'subject.year[gt]'?: string
-        'subject.year[gte]'?: string
-        'subject.year[lt]'?: string
-        'subject.year[lte]'?: string
-        'subject.number[between]'?: string
-        'subject.number[gt]'?: string
-        'subject.number[gte]'?: string
-        'subject.number[lt]'?: string
-        'subject.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        'exists[subject.description]'?: boolean
+        /** @description AnalysisSample order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSample order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSample order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSample order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSample analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSample analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSample analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSample analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSample analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSample analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSample analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSample analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSample analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSample analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSample analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSample analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSample analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSample analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSample analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSample analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSample analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSample analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSample analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSample analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSample analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSample exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSample exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSample exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSample exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSample summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.area */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.building */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.description */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.site */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisSample order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSample subject.site */
+        'subject.site'?: string
+        /** @description AnalysisSample subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSample subject.type */
+        'subject.type'?: string
+        /** @description AnalysisSample subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisSample subject.year */
+        'subject.year'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[gt]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[gte]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[lt]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[lte]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[ne]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[between]'?: string
+        /** @description AnalysisSample subject.number */
+        'subject.number'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[gt]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[gte]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[lt]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[lte]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[ne]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[between]'?: string
+        /** @description AnalysisSample subject.year[] */
+        'subject.year[]'?: number[]
+        /** @description AnalysisSample subject.number[] */
+        'subject.number[]'?: number[]
+        /** @description AnalysisSample subject.description */
+        'subject.description'?: string
+        /** @description AnalysisSample exists[subject.description] */
+        'exists[subject.description]'?: boolean
       }
       header?: never
       path: {
@@ -29189,125 +30951,214 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'subject.year'?: number
-        'subject.year[]'?: number[]
-        'subject.number'?: number
-        'subject.number[]'?: number[]
-        'subject.year[between]'?: string
-        'subject.year[gt]'?: string
-        'subject.year[gte]'?: string
-        'subject.year[lt]'?: string
-        'subject.year[lte]'?: string
-        'subject.number[between]'?: string
-        'subject.number[gt]'?: string
-        'subject.number[gte]'?: string
-        'subject.number[lt]'?: string
-        'subject.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        'exists[subject.description]'?: boolean
+        /** @description AnalysisSample order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSample order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSample order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSample order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSample analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSample analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSample analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSample analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSample analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSample analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSample analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSample analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSample analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSample analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSample analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSample analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSample analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSample analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSample analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSample analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSample analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSample analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSample analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSample analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSample analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSample analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSample exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSample exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSample exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSample exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSample summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSample exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.area */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.building */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.description */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.site */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisSample order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSample subject.site */
+        'subject.site'?: string
+        /** @description AnalysisSample subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description AnalysisSample subject.sampleStratigraphicUnits.stratigraphicUnit[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSample subject.type */
+        'subject.type'?: string
+        /** @description AnalysisSample subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisSample subject.year */
+        'subject.year'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[gt]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[gte]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[lt]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[lte]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[ne]'?: number
+        /** @description AnalysisSample subject.year */
+        'subject.year[between]'?: string
+        /** @description AnalysisSample subject.number */
+        'subject.number'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[gt]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[gte]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[lt]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[lte]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[ne]'?: number
+        /** @description AnalysisSample subject.number */
+        'subject.number[between]'?: string
+        /** @description AnalysisSample subject.year[] */
+        'subject.year[]'?: number[]
+        /** @description AnalysisSample subject.number[] */
+        'subject.number[]'?: number[]
+        /** @description AnalysisSample subject.description */
+        'subject.description'?: string
+        /** @description AnalysisSample exists[subject.description] */
+        'exists[subject.description]'?: boolean
       }
       header?: never
       path: {
@@ -29339,135 +31190,234 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'order[subject.site.code]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'subject.year'?: number
-        'subject.year[]'?: number[]
-        'subject.number'?: number
-        'subject.number[]'?: number[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.flat.classId'?: number
-        'taxonomies.taxonomy.flat.classId[]'?: number[]
-        'taxonomies.taxonomy.flat.familyId'?: number
-        'taxonomies.taxonomy.flat.familyId[]'?: number[]
-        'taxonomies.taxonomy.flat.genusId'?: number
-        'taxonomies.taxonomy.flat.genusId[]'?: number[]
-        'subject.year[between]'?: string
-        'subject.year[gt]'?: string
-        'subject.year[gte]'?: string
-        'subject.year[lt]'?: string
-        'subject.year[lte]'?: string
-        'subject.number[between]'?: string
-        'subject.number[gt]'?: string
-        'subject.number[gte]'?: string
-        'subject.number[lt]'?: string
-        'subject.number[lte]'?: string
-        'exists[taxonomies]'?: boolean
-        'exists[subject.description]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
+        /** @description AnalysisSampleBotany order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSampleBotany analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSampleBotany analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSampleBotany analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSampleBotany analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSampleBotany analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSampleBotany analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSampleBotany analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSampleBotany analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSampleBotany analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSampleBotany analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSampleBotany analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSampleBotany exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSampleBotany exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSampleBotany exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleBotany exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSampleBotany summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.area */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.building */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.description */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.site */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisSampleBotany order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[subject.site.code] */
+        'order[subject.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany subject.site */
+        'subject.site'?: string
+        /** @description AnalysisSampleBotany subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisSampleBotany subject.type */
+        'subject.type'?: string
+        /** @description AnalysisSampleBotany subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[gt]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[gte]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[lt]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[lte]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[ne]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[between]'?: string
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[gt]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[gte]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[lt]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[lte]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[ne]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[between]'?: string
+        /** @description AnalysisSampleBotany subject.year[] */
+        'subject.year[]'?: number[]
+        /** @description AnalysisSampleBotany subject.number[] */
+        'subject.number[]'?: number[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisSampleBotany taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.classId */
+        'taxonomies.taxonomy.flat.classId'?: number
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.classId[] */
+        'taxonomies.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.familyId */
+        'taxonomies.taxonomy.flat.familyId'?: number
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.familyId[] */
+        'taxonomies.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.genusId */
+        'taxonomies.taxonomy.flat.genusId'?: number
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.genusId[] */
+        'taxonomies.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisSampleBotany exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisSampleBotany subject.description */
+        'subject.description'?: string
       }
       header?: never
       path?: never
@@ -29703,135 +31653,234 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'order[subject.site.code]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'subject.year'?: number
-        'subject.year[]'?: number[]
-        'subject.number'?: number
-        'subject.number[]'?: number[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.flat.classId'?: number
-        'taxonomies.taxonomy.flat.classId[]'?: number[]
-        'taxonomies.taxonomy.flat.familyId'?: number
-        'taxonomies.taxonomy.flat.familyId[]'?: number[]
-        'taxonomies.taxonomy.flat.genusId'?: number
-        'taxonomies.taxonomy.flat.genusId[]'?: number[]
-        'subject.year[between]'?: string
-        'subject.year[gt]'?: string
-        'subject.year[gte]'?: string
-        'subject.year[lt]'?: string
-        'subject.year[lte]'?: string
-        'subject.number[between]'?: string
-        'subject.number[gt]'?: string
-        'subject.number[gte]'?: string
-        'subject.number[lt]'?: string
-        'subject.number[lte]'?: string
-        'exists[taxonomies]'?: boolean
-        'exists[subject.description]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
+        /** @description AnalysisSampleBotany order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSampleBotany analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSampleBotany analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSampleBotany analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSampleBotany analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSampleBotany analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSampleBotany analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSampleBotany analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSampleBotany analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSampleBotany analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSampleBotany analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSampleBotany analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSampleBotany exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSampleBotany exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSampleBotany exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleBotany exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSampleBotany summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.area */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.building */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.description */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.site */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisSampleBotany order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[subject.site.code] */
+        'order[subject.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany subject.site */
+        'subject.site'?: string
+        /** @description AnalysisSampleBotany subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisSampleBotany subject.type */
+        'subject.type'?: string
+        /** @description AnalysisSampleBotany subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[gt]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[gte]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[lt]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[lte]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[ne]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[between]'?: string
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[gt]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[gte]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[lt]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[lte]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[ne]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[between]'?: string
+        /** @description AnalysisSampleBotany subject.year[] */
+        'subject.year[]'?: number[]
+        /** @description AnalysisSampleBotany subject.number[] */
+        'subject.number[]'?: number[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisSampleBotany taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.classId */
+        'taxonomies.taxonomy.flat.classId'?: number
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.classId[] */
+        'taxonomies.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.familyId */
+        'taxonomies.taxonomy.flat.familyId'?: number
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.familyId[] */
+        'taxonomies.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.genusId */
+        'taxonomies.taxonomy.flat.genusId'?: number
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.genusId[] */
+        'taxonomies.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisSampleBotany exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisSampleBotany subject.description */
+        'subject.description'?: string
       }
       header?: never
       path: {
@@ -29863,135 +31912,234 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'order[subject.site.code]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'subject.year'?: number
-        'subject.year[]'?: number[]
-        'subject.number'?: number
-        'subject.number[]'?: number[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.flat.classId'?: number
-        'taxonomies.taxonomy.flat.classId[]'?: number[]
-        'taxonomies.taxonomy.flat.familyId'?: number
-        'taxonomies.taxonomy.flat.familyId[]'?: number[]
-        'taxonomies.taxonomy.flat.genusId'?: number
-        'taxonomies.taxonomy.flat.genusId[]'?: number[]
-        'subject.year[between]'?: string
-        'subject.year[gt]'?: string
-        'subject.year[gte]'?: string
-        'subject.year[lt]'?: string
-        'subject.year[lte]'?: string
-        'subject.number[between]'?: string
-        'subject.number[gt]'?: string
-        'subject.number[gte]'?: string
-        'subject.number[lt]'?: string
-        'subject.number[lte]'?: string
-        'exists[taxonomies]'?: boolean
-        'exists[subject.description]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
+        /** @description AnalysisSampleBotany order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSampleBotany analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSampleBotany analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSampleBotany analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSampleBotany analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSampleBotany analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSampleBotany analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSampleBotany analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSampleBotany analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSampleBotany analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSampleBotany analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSampleBotany analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSampleBotany analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSampleBotany analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSampleBotany exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSampleBotany exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSampleBotany exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleBotany exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSampleBotany summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.area */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.building */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.description */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.site */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisSampleBotany order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany order[subject.site.code] */
+        'order[subject.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotany subject.site */
+        'subject.site'?: string
+        /** @description AnalysisSampleBotany subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisSampleBotany subject.type */
+        'subject.type'?: string
+        /** @description AnalysisSampleBotany subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description AnalysisSampleBotany subject.sampleStratigraphicUnits.stratigraphicUnit[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[gt]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[gte]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[lt]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[lte]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[ne]'?: number
+        /** @description AnalysisSampleBotany subject.year */
+        'subject.year[between]'?: string
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[gt]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[gte]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[lt]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[lte]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[ne]'?: number
+        /** @description AnalysisSampleBotany subject.number */
+        'subject.number[between]'?: string
+        /** @description AnalysisSampleBotany subject.year[] */
+        'subject.year[]'?: number[]
+        /** @description AnalysisSampleBotany subject.number[] */
+        'subject.number[]'?: number[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisSampleBotany taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.classId */
+        'taxonomies.taxonomy.flat.classId'?: number
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.classId[] */
+        'taxonomies.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.familyId */
+        'taxonomies.taxonomy.flat.familyId'?: number
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.familyId[] */
+        'taxonomies.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.genusId */
+        'taxonomies.taxonomy.flat.genusId'?: number
+        /** @description AnalysisSampleBotany taxonomies.taxonomy.flat.genusId[] */
+        'taxonomies.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisSampleBotany exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisSampleBotany exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisSampleBotany subject.description */
+        'subject.description'?: string
       }
       header?: never
       path: {
@@ -30023,27 +32171,48 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description AnalysisSampleBotanyTaxonomy order[id] */
         'order[id]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[cf] */
         'order[cf]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[sp] */
         'order[sp]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[type] */
         'order[type]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[flat.value] */
         'order[flat.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[taxonomy.flat.species] */
         'order[taxonomy.flat.species]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[taxonomy.flat.genus] */
         'order[taxonomy.flat.genus]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[taxonomy.flat.family] */
         'order[taxonomy.flat.family]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[taxonomy.flat.class] */
         'order[taxonomy.flat.class]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.classId */
         'taxonomy.flat.classId'?: number
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.classId[] */
         'taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.familyId */
         'taxonomy.flat.familyId'?: number
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.familyId[] */
         'taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.genusId */
         'taxonomy.flat.genusId'?: number
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.genusId[] */
         'taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisSampleBotanyTaxonomy exists[taxonomy.flat.class] */
         'exists[taxonomy.flat.class]'?: boolean
+        /** @description AnalysisSampleBotanyTaxonomy exists[taxonomy.flat.genus] */
         'exists[taxonomy.flat.genus]'?: boolean
+        /** @description AnalysisSampleBotanyTaxonomy exists[taxonomy.flat.species] */
         'exists[taxonomy.flat.species]'?: boolean
-        cf?: boolean
-        sp?: boolean
-        type?: boolean
+        /** @description AnalysisSampleBotanyTaxonomy cf */
+        cf?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSampleBotanyTaxonomy sp */
+        sp?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSampleBotanyTaxonomy type */
+        type?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path?: never
@@ -30278,27 +32447,48 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description AnalysisSampleBotanyTaxonomy order[id] */
         'order[id]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[cf] */
         'order[cf]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[sp] */
         'order[sp]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[type] */
         'order[type]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[flat.value] */
         'order[flat.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[taxonomy.flat.species] */
         'order[taxonomy.flat.species]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[taxonomy.flat.genus] */
         'order[taxonomy.flat.genus]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[taxonomy.flat.family] */
         'order[taxonomy.flat.family]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy order[taxonomy.flat.class] */
         'order[taxonomy.flat.class]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.classId */
         'taxonomy.flat.classId'?: number
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.classId[] */
         'taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.familyId */
         'taxonomy.flat.familyId'?: number
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.familyId[] */
         'taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.genusId */
         'taxonomy.flat.genusId'?: number
+        /** @description AnalysisSampleBotanyTaxonomy taxonomy.flat.genusId[] */
         'taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisSampleBotanyTaxonomy exists[taxonomy.flat.class] */
         'exists[taxonomy.flat.class]'?: boolean
+        /** @description AnalysisSampleBotanyTaxonomy exists[taxonomy.flat.genus] */
         'exists[taxonomy.flat.genus]'?: boolean
+        /** @description AnalysisSampleBotanyTaxonomy exists[taxonomy.flat.species] */
         'exists[taxonomy.flat.species]'?: boolean
-        cf?: boolean
-        sp?: boolean
-        type?: boolean
+        /** @description AnalysisSampleBotanyTaxonomy cf */
+        cf?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSampleBotanyTaxonomy sp */
+        sp?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSampleBotanyTaxonomy type */
+        type?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path: {
@@ -30329,129 +32519,224 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes'?: string
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'subject.year'?: number
-        'subject.year[]'?: number[]
-        'subject.number'?: number
-        'subject.number[]'?: number[]
-        'subject.year[between]'?: string
-        'subject.year[gt]'?: string
-        'subject.year[gte]'?: string
-        'subject.year[lt]'?: string
-        'subject.year[lte]'?: string
-        'subject.number[between]'?: string
-        'subject.number[gt]'?: string
-        'subject.number[gte]'?: string
-        'subject.number[lt]'?: string
-        'subject.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        'exists[subject.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSampleMicrostratigraphy analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.area */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.building */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.description */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.site */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy subject.site */
+        'subject.site'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.type */
+        'subject.type'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.year[] */
+        'subject.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.number[] */
+        'subject.number[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy subject.description */
+        'subject.description'?: string
       }
       header?: never
       path?: never
@@ -30687,129 +32972,224 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes'?: string
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'subject.year'?: number
-        'subject.year[]'?: number[]
-        'subject.number'?: number
-        'subject.number[]'?: number[]
-        'subject.year[between]'?: string
-        'subject.year[gt]'?: string
-        'subject.year[gte]'?: string
-        'subject.year[lt]'?: string
-        'subject.year[lte]'?: string
-        'subject.number[between]'?: string
-        'subject.number[gt]'?: string
-        'subject.number[gte]'?: string
-        'subject.number[lt]'?: string
-        'subject.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        'exists[subject.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSampleMicrostratigraphy analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.area */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.building */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.description */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.site */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy subject.site */
+        'subject.site'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.type */
+        'subject.type'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.year[] */
+        'subject.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.number[] */
+        'subject.number[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy subject.description */
+        'subject.description'?: string
       }
       header?: never
       path: {
@@ -30841,129 +33221,224 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes'?: string
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'subject.year'?: number
-        'subject.year[]'?: number[]
-        'subject.number'?: number
-        'subject.number[]'?: number[]
-        'subject.year[between]'?: string
-        'subject.year[gt]'?: string
-        'subject.year[gte]'?: string
-        'subject.year[lt]'?: string
-        'subject.year[lte]'?: string
-        'subject.number[between]'?: string
-        'subject.number[gt]'?: string
-        'subject.number[gte]'?: string
-        'subject.number[lt]'?: string
-        'subject.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        'exists[subject.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSampleMicrostratigraphy analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.area */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.building */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.description */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.site */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy subject.site */
+        'subject.site'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.type */
+        'subject.type'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.year[] */
+        'subject.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.number[] */
+        'subject.number[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy subject.description */
+        'subject.description'?: string
       }
       header?: never
       path: {
@@ -30995,129 +33470,224 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'subject.site'?: string
-        'subject.site[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier'?: string
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[]'?: string[]
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes'?: string
-        'subject.type'?: string
-        'subject.type[]'?: string[]
-        'subject.year'?: number
-        'subject.year[]'?: number[]
-        'subject.number'?: number
-        'subject.number[]'?: number[]
-        'subject.year[between]'?: string
-        'subject.year[gt]'?: string
-        'subject.year[gte]'?: string
-        'subject.year[lt]'?: string
-        'subject.year[lte]'?: string
-        'subject.number[between]'?: string
-        'subject.number[gt]'?: string
-        'subject.number[gte]'?: string
-        'subject.number[lt]'?: string
-        'subject.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        'exists[subject.description]'?: boolean
-        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSampleMicrostratigraphy analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSampleMicrostratigraphy analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.area */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.area[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.building */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.building[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.description */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.description'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.site */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSampleMicrostratigraphy subject.site */
+        'subject.site'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.site[] */
+        'subject.site[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.identifier[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes[] */
+        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.type */
+        'subject.type'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.type[] */
+        'subject.type[]'?: string[]
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.year */
+        'subject.year[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[gt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[gte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[lt]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[lte]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[ne]'?: number
+        /** @description AnalysisSampleMicrostratigraphy subject.number */
+        'subject.number[between]'?: string
+        /** @description AnalysisSampleMicrostratigraphy subject.year[] */
+        'subject.year[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy subject.number[] */
+        'subject.number[]'?: number[]
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.description] */
+        'exists[subject.description]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes] */
+        'exists[subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnits.notes]'?: boolean
+        /** @description AnalysisSampleMicrostratigraphy subject.description */
+        'subject.description'?: string
       }
       header?: never
       path: {
@@ -31149,131 +33719,238 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'subject.depthMin'?: string
-        'subject.depthMin[]'?: string[]
-        'subject.depthMax'?: string
-        'subject.depthMax[]'?: string[]
-        'subject.sedimentCore'?: string
-        'subject.sedimentCore[]'?: string[]
-        'subject.sedimentCore.number'?: number
-        'subject.sedimentCore.number[]'?: number[]
-        'subject.sedimentCore.site'?: string
-        'subject.sedimentCore.site[]'?: string[]
-        'subject.stratigraphicUnit'?: string
-        'subject.stratigraphicUnit[]'?: string[]
-        'subject.sedimentCore.year'?: number
-        'subject.sedimentCore.year[]'?: number[]
-        'subject.depthMin[between]'?: string
-        'subject.depthMin[gt]'?: string
-        'subject.depthMin[gte]'?: string
-        'subject.depthMin[lt]'?: string
-        'subject.depthMin[lte]'?: string
-        'subject.depthMax[between]'?: string
-        'subject.depthMax[gt]'?: string
-        'subject.depthMax[gte]'?: string
-        'subject.depthMax[lt]'?: string
-        'subject.depthMax[lte]'?: string
-        'subject.sedimentCore.number[between]'?: string
-        'subject.sedimentCore.number[gt]'?: string
-        'subject.sedimentCore.number[gte]'?: string
-        'subject.sedimentCore.number[lt]'?: string
-        'subject.sedimentCore.number[lte]'?: string
-        'subject.sedimentCore.year[between]'?: string
-        'subject.sedimentCore.year[gt]'?: string
-        'subject.sedimentCore.year[gte]'?: string
-        'subject.sedimentCore.year[lt]'?: string
-        'subject.sedimentCore.year[lte]'?: string
-        'exists[subject.notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
-        'subject.pollen'?: boolean
-        'subject.geochemistry'?: boolean
-        'subject.sedimentaryDna'?: boolean
-        'subject.phytoliths'?: boolean
-        'subject.organicChemistry'?: boolean
-        'subject.plantMacroRemains'?: boolean
-        'subject.oslDating'?: boolean
-        'subject.microCharcoal'?: boolean
+        /** @description AnalysisSedimentCoreDepth order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSedimentCoreDepth analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisSedimentCoreDepth summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin[] */
+        'subject.depthMin[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[gt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[gte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[lt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[lte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[ne]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax[] */
+        'subject.depthMax[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[gt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[gte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[lt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[lte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[ne]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore */
+        'subject.sedimentCore'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore[] */
+        'subject.sedimentCore[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number[] */
+        'subject.sedimentCore.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.site */
+        'subject.sedimentCore.site'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.site[] */
+        'subject.sedimentCore.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit */
+        'subject.stratigraphicUnit'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit[] */
+        'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year[] */
+        'subject.sedimentCore.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisSedimentCoreDepth subject.pollen */
+        'subject.pollen'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.geochemistry */
+        'subject.geochemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.sedimentaryDna */
+        'subject.sedimentaryDna'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.phytoliths */
+        'subject.phytoliths'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.organicChemistry */
+        'subject.organicChemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.plantMacroRemains */
+        'subject.plantMacroRemains'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.oslDating */
+        'subject.oslDating'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.microCharcoal */
+        'subject.microCharcoal'?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path?: never
@@ -31509,131 +34186,238 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'subject.depthMin'?: string
-        'subject.depthMin[]'?: string[]
-        'subject.depthMax'?: string
-        'subject.depthMax[]'?: string[]
-        'subject.sedimentCore'?: string
-        'subject.sedimentCore[]'?: string[]
-        'subject.sedimentCore.number'?: number
-        'subject.sedimentCore.number[]'?: number[]
-        'subject.sedimentCore.site'?: string
-        'subject.sedimentCore.site[]'?: string[]
-        'subject.stratigraphicUnit'?: string
-        'subject.stratigraphicUnit[]'?: string[]
-        'subject.sedimentCore.year'?: number
-        'subject.sedimentCore.year[]'?: number[]
-        'subject.depthMin[between]'?: string
-        'subject.depthMin[gt]'?: string
-        'subject.depthMin[gte]'?: string
-        'subject.depthMin[lt]'?: string
-        'subject.depthMin[lte]'?: string
-        'subject.depthMax[between]'?: string
-        'subject.depthMax[gt]'?: string
-        'subject.depthMax[gte]'?: string
-        'subject.depthMax[lt]'?: string
-        'subject.depthMax[lte]'?: string
-        'subject.sedimentCore.number[between]'?: string
-        'subject.sedimentCore.number[gt]'?: string
-        'subject.sedimentCore.number[gte]'?: string
-        'subject.sedimentCore.number[lt]'?: string
-        'subject.sedimentCore.number[lte]'?: string
-        'subject.sedimentCore.year[between]'?: string
-        'subject.sedimentCore.year[gt]'?: string
-        'subject.sedimentCore.year[gte]'?: string
-        'subject.sedimentCore.year[lt]'?: string
-        'subject.sedimentCore.year[lte]'?: string
-        'exists[subject.notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
-        'subject.pollen'?: boolean
-        'subject.geochemistry'?: boolean
-        'subject.sedimentaryDna'?: boolean
-        'subject.phytoliths'?: boolean
-        'subject.organicChemistry'?: boolean
-        'subject.plantMacroRemains'?: boolean
-        'subject.oslDating'?: boolean
-        'subject.microCharcoal'?: boolean
+        /** @description AnalysisSedimentCoreDepth order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSedimentCoreDepth analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisSedimentCoreDepth summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin[] */
+        'subject.depthMin[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[gt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[gte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[lt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[lte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[ne]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax[] */
+        'subject.depthMax[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[gt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[gte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[lt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[lte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[ne]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore */
+        'subject.sedimentCore'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore[] */
+        'subject.sedimentCore[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number[] */
+        'subject.sedimentCore.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.site */
+        'subject.sedimentCore.site'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.site[] */
+        'subject.sedimentCore.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit */
+        'subject.stratigraphicUnit'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit[] */
+        'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year[] */
+        'subject.sedimentCore.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisSedimentCoreDepth subject.pollen */
+        'subject.pollen'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.geochemistry */
+        'subject.geochemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.sedimentaryDna */
+        'subject.sedimentaryDna'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.phytoliths */
+        'subject.phytoliths'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.organicChemistry */
+        'subject.organicChemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.plantMacroRemains */
+        'subject.plantMacroRemains'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.oslDating */
+        'subject.oslDating'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.microCharcoal */
+        'subject.microCharcoal'?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path: {
@@ -31665,131 +34449,238 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'subject.depthMin'?: string
-        'subject.depthMin[]'?: string[]
-        'subject.depthMax'?: string
-        'subject.depthMax[]'?: string[]
-        'subject.sedimentCore'?: string
-        'subject.sedimentCore[]'?: string[]
-        'subject.sedimentCore.number'?: number
-        'subject.sedimentCore.number[]'?: number[]
-        'subject.sedimentCore.site'?: string
-        'subject.sedimentCore.site[]'?: string[]
-        'subject.stratigraphicUnit'?: string
-        'subject.stratigraphicUnit[]'?: string[]
-        'subject.sedimentCore.year'?: number
-        'subject.sedimentCore.year[]'?: number[]
-        'subject.depthMin[between]'?: string
-        'subject.depthMin[gt]'?: string
-        'subject.depthMin[gte]'?: string
-        'subject.depthMin[lt]'?: string
-        'subject.depthMin[lte]'?: string
-        'subject.depthMax[between]'?: string
-        'subject.depthMax[gt]'?: string
-        'subject.depthMax[gte]'?: string
-        'subject.depthMax[lt]'?: string
-        'subject.depthMax[lte]'?: string
-        'subject.sedimentCore.number[between]'?: string
-        'subject.sedimentCore.number[gt]'?: string
-        'subject.sedimentCore.number[gte]'?: string
-        'subject.sedimentCore.number[lt]'?: string
-        'subject.sedimentCore.number[lte]'?: string
-        'subject.sedimentCore.year[between]'?: string
-        'subject.sedimentCore.year[gt]'?: string
-        'subject.sedimentCore.year[gte]'?: string
-        'subject.sedimentCore.year[lt]'?: string
-        'subject.sedimentCore.year[lte]'?: string
-        'exists[subject.notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
-        'subject.pollen'?: boolean
-        'subject.geochemistry'?: boolean
-        'subject.sedimentaryDna'?: boolean
-        'subject.phytoliths'?: boolean
-        'subject.organicChemistry'?: boolean
-        'subject.plantMacroRemains'?: boolean
-        'subject.oslDating'?: boolean
-        'subject.microCharcoal'?: boolean
+        /** @description AnalysisSedimentCoreDepth order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSedimentCoreDepth analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSedimentCoreDepth analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisSedimentCoreDepth summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSedimentCoreDepth exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin[] */
+        'subject.depthMin[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[gt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[gte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[lt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[lte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[ne]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMin */
+        'subject.depthMin[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax[] */
+        'subject.depthMax[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[gt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[gte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[lt]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[lte]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[ne]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.depthMax */
+        'subject.depthMax[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore */
+        'subject.sedimentCore'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore[] */
+        'subject.sedimentCore[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number */
+        'subject.sedimentCore.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.number[] */
+        'subject.sedimentCore.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.site */
+        'subject.sedimentCore.site'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.site[] */
+        'subject.sedimentCore.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit */
+        'subject.stratigraphicUnit'?: string
+        /** @description AnalysisSedimentCoreDepth subject.stratigraphicUnit[] */
+        'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year */
+        'subject.sedimentCore.year[between]'?: string
+        /** @description AnalysisSedimentCoreDepth subject.sedimentCore.year[] */
+        'subject.sedimentCore.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepth subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisSedimentCoreDepth subject.pollen */
+        'subject.pollen'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.geochemistry */
+        'subject.geochemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.sedimentaryDna */
+        'subject.sedimentaryDna'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.phytoliths */
+        'subject.phytoliths'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.organicChemistry */
+        'subject.organicChemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.plantMacroRemains */
+        'subject.plantMacroRemains'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.oslDating */
+        'subject.oslDating'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepth subject.microCharcoal */
+        'subject.microCharcoal'?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path: {
@@ -31821,141 +34712,258 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'order[subject.stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'subject.sedimentCore'?: string
-        'subject.sedimentCore[]'?: string[]
-        'subject.sedimentCore.site'?: string
-        'subject.sedimentCore.site[]'?: string[]
-        'subject.stratigraphicUnit'?: string
-        'subject.stratigraphicUnit[]'?: string[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.flat.classId'?: number
-        'taxonomies.taxonomy.flat.classId[]'?: number[]
-        'taxonomies.taxonomy.flat.familyId'?: number
-        'taxonomies.taxonomy.flat.familyId[]'?: number[]
-        'taxonomies.taxonomy.flat.genusId'?: number
-        'taxonomies.taxonomy.flat.genusId[]'?: number[]
-        'subject.depthMin'?: string
-        'subject.depthMin[]'?: string[]
-        'subject.depthMax'?: string
-        'subject.depthMax[]'?: string[]
-        'subject.sedimentCore.number'?: number
-        'subject.sedimentCore.number[]'?: number[]
-        'subject.sedimentCore.year'?: number
-        'subject.sedimentCore.year[]'?: number[]
-        'subject.depthMin[between]'?: string
-        'subject.depthMin[gt]'?: string
-        'subject.depthMin[gte]'?: string
-        'subject.depthMin[lt]'?: string
-        'subject.depthMin[lte]'?: string
-        'subject.depthMax[between]'?: string
-        'subject.depthMax[gt]'?: string
-        'subject.depthMax[gte]'?: string
-        'subject.depthMax[lt]'?: string
-        'subject.depthMax[lte]'?: string
-        'subject.sedimentCore.number[between]'?: string
-        'subject.sedimentCore.number[gt]'?: string
-        'subject.sedimentCore.number[gte]'?: string
-        'subject.sedimentCore.number[lt]'?: string
-        'subject.sedimentCore.number[lte]'?: string
-        'subject.sedimentCore.year[between]'?: string
-        'subject.sedimentCore.year[gt]'?: string
-        'subject.sedimentCore.year[gte]'?: string
-        'subject.sedimentCore.year[lt]'?: string
-        'subject.sedimentCore.year[lte]'?: string
-        'exists[taxonomies]'?: boolean
-        'exists[subject.notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
-        'subject.pollen'?: boolean
-        'subject.geochemistry'?: boolean
-        'subject.sedimentaryDna'?: boolean
-        'subject.phytoliths'?: boolean
-        'subject.organicChemistry'?: boolean
-        'subject.plantMacroRemains'?: boolean
-        'subject.oslDating'?: boolean
-        'subject.microCharcoal'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[subject.stratigraphicUnit.site.code] */
+        'order[subject.stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore */
+        'subject.sedimentCore'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore[] */
+        'subject.sedimentCore[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.site */
+        'subject.sedimentCore.site'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.site[] */
+        'subject.sedimentCore.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit */
+        'subject.stratigraphicUnit'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit[] */
+        'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.classId */
+        'taxonomies.taxonomy.flat.classId'?: number
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.classId[] */
+        'taxonomies.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.familyId */
+        'taxonomies.taxonomy.flat.familyId'?: number
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.familyId[] */
+        'taxonomies.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.genusId */
+        'taxonomies.taxonomy.flat.genusId'?: number
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.genusId[] */
+        'taxonomies.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin[] */
+        'subject.depthMin[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[gt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[gte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[lt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[lte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[ne]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax[] */
+        'subject.depthMax[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[gt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[gte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[lt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[lte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[ne]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number[] */
+        'subject.sedimentCore.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year[] */
+        'subject.sedimentCore.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.pollen */
+        'subject.pollen'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.geochemistry */
+        'subject.geochemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentaryDna */
+        'subject.sedimentaryDna'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.phytoliths */
+        'subject.phytoliths'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.organicChemistry */
+        'subject.organicChemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.plantMacroRemains */
+        'subject.plantMacroRemains'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.oslDating */
+        'subject.oslDating'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.microCharcoal */
+        'subject.microCharcoal'?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path?: never
@@ -32191,141 +35199,258 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'order[subject.stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'subject.sedimentCore'?: string
-        'subject.sedimentCore[]'?: string[]
-        'subject.sedimentCore.site'?: string
-        'subject.sedimentCore.site[]'?: string[]
-        'subject.stratigraphicUnit'?: string
-        'subject.stratigraphicUnit[]'?: string[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.flat.classId'?: number
-        'taxonomies.taxonomy.flat.classId[]'?: number[]
-        'taxonomies.taxonomy.flat.familyId'?: number
-        'taxonomies.taxonomy.flat.familyId[]'?: number[]
-        'taxonomies.taxonomy.flat.genusId'?: number
-        'taxonomies.taxonomy.flat.genusId[]'?: number[]
-        'subject.depthMin'?: string
-        'subject.depthMin[]'?: string[]
-        'subject.depthMax'?: string
-        'subject.depthMax[]'?: string[]
-        'subject.sedimentCore.number'?: number
-        'subject.sedimentCore.number[]'?: number[]
-        'subject.sedimentCore.year'?: number
-        'subject.sedimentCore.year[]'?: number[]
-        'subject.depthMin[between]'?: string
-        'subject.depthMin[gt]'?: string
-        'subject.depthMin[gte]'?: string
-        'subject.depthMin[lt]'?: string
-        'subject.depthMin[lte]'?: string
-        'subject.depthMax[between]'?: string
-        'subject.depthMax[gt]'?: string
-        'subject.depthMax[gte]'?: string
-        'subject.depthMax[lt]'?: string
-        'subject.depthMax[lte]'?: string
-        'subject.sedimentCore.number[between]'?: string
-        'subject.sedimentCore.number[gt]'?: string
-        'subject.sedimentCore.number[gte]'?: string
-        'subject.sedimentCore.number[lt]'?: string
-        'subject.sedimentCore.number[lte]'?: string
-        'subject.sedimentCore.year[between]'?: string
-        'subject.sedimentCore.year[gt]'?: string
-        'subject.sedimentCore.year[gte]'?: string
-        'subject.sedimentCore.year[lt]'?: string
-        'subject.sedimentCore.year[lte]'?: string
-        'exists[taxonomies]'?: boolean
-        'exists[subject.notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
-        'subject.pollen'?: boolean
-        'subject.geochemistry'?: boolean
-        'subject.sedimentaryDna'?: boolean
-        'subject.phytoliths'?: boolean
-        'subject.organicChemistry'?: boolean
-        'subject.plantMacroRemains'?: boolean
-        'subject.oslDating'?: boolean
-        'subject.microCharcoal'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[subject.stratigraphicUnit.site.code] */
+        'order[subject.stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore */
+        'subject.sedimentCore'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore[] */
+        'subject.sedimentCore[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.site */
+        'subject.sedimentCore.site'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.site[] */
+        'subject.sedimentCore.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit */
+        'subject.stratigraphicUnit'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit[] */
+        'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.classId */
+        'taxonomies.taxonomy.flat.classId'?: number
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.classId[] */
+        'taxonomies.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.familyId */
+        'taxonomies.taxonomy.flat.familyId'?: number
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.familyId[] */
+        'taxonomies.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.genusId */
+        'taxonomies.taxonomy.flat.genusId'?: number
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.genusId[] */
+        'taxonomies.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin[] */
+        'subject.depthMin[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[gt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[gte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[lt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[lte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[ne]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax[] */
+        'subject.depthMax[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[gt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[gte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[lt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[lte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[ne]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number[] */
+        'subject.sedimentCore.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year[] */
+        'subject.sedimentCore.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.pollen */
+        'subject.pollen'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.geochemistry */
+        'subject.geochemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentaryDna */
+        'subject.sedimentaryDna'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.phytoliths */
+        'subject.phytoliths'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.organicChemistry */
+        'subject.organicChemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.plantMacroRemains */
+        'subject.plantMacroRemains'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.oslDating */
+        'subject.oslDating'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.microCharcoal */
+        'subject.microCharcoal'?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path: {
@@ -32357,141 +35482,258 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'order[subject.codeView.code]'?: 'asc' | 'desc'
-        'order[subject.stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'subject.sedimentCore'?: string
-        'subject.sedimentCore[]'?: string[]
-        'subject.sedimentCore.site'?: string
-        'subject.sedimentCore.site[]'?: string[]
-        'subject.stratigraphicUnit'?: string
-        'subject.stratigraphicUnit[]'?: string[]
-        'taxonomies.taxonomy'?: string
-        'taxonomies.taxonomy[]'?: string[]
-        'taxonomies.taxonomy.flat.classId'?: number
-        'taxonomies.taxonomy.flat.classId[]'?: number[]
-        'taxonomies.taxonomy.flat.familyId'?: number
-        'taxonomies.taxonomy.flat.familyId[]'?: number[]
-        'taxonomies.taxonomy.flat.genusId'?: number
-        'taxonomies.taxonomy.flat.genusId[]'?: number[]
-        'subject.depthMin'?: string
-        'subject.depthMin[]'?: string[]
-        'subject.depthMax'?: string
-        'subject.depthMax[]'?: string[]
-        'subject.sedimentCore.number'?: number
-        'subject.sedimentCore.number[]'?: number[]
-        'subject.sedimentCore.year'?: number
-        'subject.sedimentCore.year[]'?: number[]
-        'subject.depthMin[between]'?: string
-        'subject.depthMin[gt]'?: string
-        'subject.depthMin[gte]'?: string
-        'subject.depthMin[lt]'?: string
-        'subject.depthMin[lte]'?: string
-        'subject.depthMax[between]'?: string
-        'subject.depthMax[gt]'?: string
-        'subject.depthMax[gte]'?: string
-        'subject.depthMax[lt]'?: string
-        'subject.depthMax[lte]'?: string
-        'subject.sedimentCore.number[between]'?: string
-        'subject.sedimentCore.number[gt]'?: string
-        'subject.sedimentCore.number[gte]'?: string
-        'subject.sedimentCore.number[lt]'?: string
-        'subject.sedimentCore.number[lte]'?: string
-        'subject.sedimentCore.year[between]'?: string
-        'subject.sedimentCore.year[gt]'?: string
-        'subject.sedimentCore.year[gte]'?: string
-        'subject.sedimentCore.year[lt]'?: string
-        'subject.sedimentCore.year[lte]'?: string
-        'exists[taxonomies]'?: boolean
-        'exists[subject.notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
-        'subject.pollen'?: boolean
-        'subject.geochemistry'?: boolean
-        'subject.sedimentaryDna'?: boolean
-        'subject.phytoliths'?: boolean
-        'subject.organicChemistry'?: boolean
-        'subject.plantMacroRemains'?: boolean
-        'subject.oslDating'?: boolean
-        'subject.microCharcoal'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSedimentCoreDepthBotany analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSedimentCoreDepthBotany analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany order[subject.codeView.code] */
+        'order[subject.codeView.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany order[subject.stratigraphicUnit.site.code] */
+        'order[subject.stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore */
+        'subject.sedimentCore'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore[] */
+        'subject.sedimentCore[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.site */
+        'subject.sedimentCore.site'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.site[] */
+        'subject.sedimentCore.site[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit */
+        'subject.stratigraphicUnit'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.stratigraphicUnit[] */
+        'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy */
+        'taxonomies.taxonomy'?: string
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy[] */
+        'taxonomies.taxonomy[]'?: string[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.classId */
+        'taxonomies.taxonomy.flat.classId'?: number
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.classId[] */
+        'taxonomies.taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.familyId */
+        'taxonomies.taxonomy.flat.familyId'?: number
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.familyId[] */
+        'taxonomies.taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.genusId */
+        'taxonomies.taxonomy.flat.genusId'?: number
+        /** @description AnalysisSedimentCoreDepthBotany taxonomies.taxonomy.flat.genusId[] */
+        'taxonomies.taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin[] */
+        'subject.depthMin[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[gt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[gte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[lt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[lte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[ne]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMin */
+        'subject.depthMin[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax[] */
+        'subject.depthMax[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[gt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[gte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[lt]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[lte]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[ne]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.depthMax */
+        'subject.depthMax[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number */
+        'subject.sedimentCore.number[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.number[] */
+        'subject.sedimentCore.number[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[gt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[gte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[lt]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[lte]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[ne]'?: number
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year */
+        'subject.sedimentCore.year[between]'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentCore.year[] */
+        'subject.sedimentCore.year[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotany exists[taxonomies] */
+        'exists[taxonomies]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotany subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisSedimentCoreDepthBotany subject.pollen */
+        'subject.pollen'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.geochemistry */
+        'subject.geochemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.sedimentaryDna */
+        'subject.sedimentaryDna'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.phytoliths */
+        'subject.phytoliths'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.organicChemistry */
+        'subject.organicChemistry'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.plantMacroRemains */
+        'subject.plantMacroRemains'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.oslDating */
+        'subject.oslDating'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotany subject.microCharcoal */
+        'subject.microCharcoal'?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path: {
@@ -32523,27 +35765,48 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[id] */
         'order[id]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[cf] */
         'order[cf]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[sp] */
         'order[sp]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[type] */
         'order[type]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[flat.value] */
         'order[flat.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[taxonomy.flat.species] */
         'order[taxonomy.flat.species]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[taxonomy.flat.genus] */
         'order[taxonomy.flat.genus]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[taxonomy.flat.family] */
         'order[taxonomy.flat.family]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[taxonomy.flat.class] */
         'order[taxonomy.flat.class]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.classId */
         'taxonomy.flat.classId'?: number
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.classId[] */
         'taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.familyId */
         'taxonomy.flat.familyId'?: number
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.familyId[] */
         'taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.genusId */
         'taxonomy.flat.genusId'?: number
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.genusId[] */
         'taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy exists[taxonomy.flat.class] */
         'exists[taxonomy.flat.class]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy exists[taxonomy.flat.genus] */
         'exists[taxonomy.flat.genus]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy exists[taxonomy.flat.species] */
         'exists[taxonomy.flat.species]'?: boolean
-        cf?: boolean
-        sp?: boolean
-        type?: boolean
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy cf */
+        cf?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy sp */
+        sp?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy type */
+        type?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path?: never
@@ -32778,27 +36041,48 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[id] */
         'order[id]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[cf] */
         'order[cf]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[sp] */
         'order[sp]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[type] */
         'order[type]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[flat.value] */
         'order[flat.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[taxonomy.flat.species] */
         'order[taxonomy.flat.species]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[taxonomy.flat.genus] */
         'order[taxonomy.flat.genus]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[taxonomy.flat.family] */
         'order[taxonomy.flat.family]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy order[taxonomy.flat.class] */
         'order[taxonomy.flat.class]'?: 'asc' | 'desc'
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.classId */
         'taxonomy.flat.classId'?: number
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.classId[] */
         'taxonomy.flat.classId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.familyId */
         'taxonomy.flat.familyId'?: number
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.familyId[] */
         'taxonomy.flat.familyId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.genusId */
         'taxonomy.flat.genusId'?: number
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy taxonomy.flat.genusId[] */
         'taxonomy.flat.genusId[]'?: number[]
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy exists[taxonomy.flat.class] */
         'exists[taxonomy.flat.class]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy exists[taxonomy.flat.genus] */
         'exists[taxonomy.flat.genus]'?: boolean
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy exists[taxonomy.flat.species] */
         'exists[taxonomy.flat.species]'?: boolean
-        cf?: boolean
-        sp?: boolean
-        type?: boolean
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy cf */
+        cf?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy sp */
+        sp?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisSedimentCoreDepthBotanyTaxonomy type */
+        type?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path: {
@@ -32829,63 +36113,84 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[subject.code]'?: 'asc' | 'desc'
-        subject?: string
-        'subject[]'?: string[]
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnit.notes
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnit.notes'?: string
+        /** @description AnalysisSiteAnthropology order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSiteAnthropology analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSiteAnthropology analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSiteAnthropology analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSiteAnthropology analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSiteAnthropology analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSiteAnthropology analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSiteAnthropology analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSiteAnthropology analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSiteAnthropology analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSiteAnthropology analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSiteAnthropology analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSiteAnthropology exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSiteAnthropology exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSiteAnthropology exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSiteAnthropology exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSiteAnthropology summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSiteAnthropology order[subject.code] */
+        'order[subject.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology subject */
+        subject?: string
+        /** @description AnalysisSiteAnthropology subject[] */
+        'subject[]'?: string[]
+        /** @description AnalysisSiteAnthropology subject.description */
+        'subject.description'?: string
       }
       header?: never
       path?: never
@@ -33121,63 +36426,84 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[subject.code]'?: 'asc' | 'desc'
-        subject?: string
-        'subject[]'?: string[]
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnit.notes
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnit.notes'?: string
+        /** @description AnalysisSiteAnthropology order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSiteAnthropology analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSiteAnthropology analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSiteAnthropology analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSiteAnthropology analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSiteAnthropology analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSiteAnthropology analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSiteAnthropology analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSiteAnthropology analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSiteAnthropology analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSiteAnthropology analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSiteAnthropology analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSiteAnthropology exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSiteAnthropology exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSiteAnthropology exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSiteAnthropology exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSiteAnthropology summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSiteAnthropology order[subject.code] */
+        'order[subject.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology subject */
+        subject?: string
+        /** @description AnalysisSiteAnthropology subject[] */
+        'subject[]'?: string[]
+        /** @description AnalysisSiteAnthropology subject.description */
+        'subject.description'?: string
       }
       header?: never
       path: {
@@ -33209,63 +36535,84 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[subject.code]'?: 'asc' | 'desc'
-        subject?: string
-        'subject[]'?: string[]
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.description
-         * @example cafè
-         */
-        'subject.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnit.notes
-         * @example cafè
-         */
-        'subject.sampleStratigraphicUnits.stratigraphicUnit.microstratigraphicUnit.notes'?: string
+        /** @description AnalysisSiteAnthropology order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisSiteAnthropology analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisSiteAnthropology analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisSiteAnthropology analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisSiteAnthropology analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisSiteAnthropology analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisSiteAnthropology analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisSiteAnthropology analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisSiteAnthropology analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisSiteAnthropology analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisSiteAnthropology analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisSiteAnthropology analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisSiteAnthropology analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
+        /** @description AnalysisSiteAnthropology analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisSiteAnthropology exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisSiteAnthropology exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisSiteAnthropology exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisSiteAnthropology exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisSiteAnthropology summary */
         summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        /** @description AnalysisSiteAnthropology order[subject.code] */
+        'order[subject.code]'?: 'asc' | 'desc'
+        /** @description AnalysisSiteAnthropology subject */
+        subject?: string
+        /** @description AnalysisSiteAnthropology subject[] */
+        'subject[]'?: string[]
+        /** @description AnalysisSiteAnthropology subject.description */
+        'subject.description'?: string
       }
       header?: never
       path: {
@@ -33416,132 +36763,216 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisZooBone order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone order[analysis.identifier] */
+        'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone analysis.createdBy.email */
+        'analysis.createdBy.email'?: string
+        /** @description AnalysisZooBone analysis.createdBy.email[] */
+        'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisZooBone analysis.identifier */
+        'analysis.identifier'?: string
+        /** @description AnalysisZooBone analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisZooBone analysis.laboratory */
+        'analysis.laboratory'?: string
+        /** @description AnalysisZooBone analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisZooBone analysis.responsible */
+        'analysis.responsible'?: string
+        /** @description AnalysisZooBone analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisZooBone analysis.status */
+        'analysis.status'?: number
+        /** @description AnalysisZooBone analysis.status[] */
+        'analysis.status[]'?: number[]
+        /** @description AnalysisZooBone analysis.summary */
+        'analysis.summary'?: string
+        /** @description AnalysisZooBone analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisZooBone analysis.type */
+        'analysis.type'?: string
+        /** @description AnalysisZooBone analysis.type[] */
+        'analysis.type[]'?: string[]
+        /** @description AnalysisZooBone analysis.type.code */
+        'analysis.type.code'?: string
+        /** @description AnalysisZooBone analysis.type.code[] */
+        'analysis.type.code[]'?: string[]
+        /** @description AnalysisZooBone analysis.type.group */
+        'analysis.type.group'?: string
+        /** @description AnalysisZooBone analysis.type.group[] */
+        'analysis.type.group[]'?: string[]
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[between]'?: string
+        /** @description AnalysisZooBone analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisZooBone exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisZooBone exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisZooBone exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisZooBone exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisZooBone exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisZooBone summary */
+        summary?: string
+        /** @description AnalysisZooBone subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.chronologyLower] */
         'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.chronologyUpper] */
         'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisZooBone subject.stratigraphicUnit.area */
         'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.area[] */
         'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.building */
         'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.building[] */
         'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
         'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
         'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
         'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.description */
         'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description AnalysisZooBone subject.stratigraphicUnit.interpretation */
         'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit */
         'subject.stratigraphicUnit'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit[] */
         'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisZooBone subject.element */
         'subject.element'?: string
+        /** @description AnalysisZooBone subject.element[] */
         'subject.element[]'?: string[]
+        /** @description AnalysisZooBone subject.part */
         'subject.part'?: string
+        /** @description AnalysisZooBone subject.part[] */
         'subject.part[]'?: string[]
+        /** @description AnalysisZooBone subject.side */
         'subject.side'?: string
+        /** @description AnalysisZooBone subject.side[] */
         'subject.side[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy */
         'subject.taxonomy'?: string
+        /** @description AnalysisZooBone subject.taxonomy[] */
         'subject.taxonomy[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.class */
         'subject.taxonomy.class'?: string
+        /** @description AnalysisZooBone subject.taxonomy.class[] */
         'subject.taxonomy.class[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.code */
         'subject.taxonomy.code'?: string
+        /** @description AnalysisZooBone subject.taxonomy.code[] */
         'subject.taxonomy.code[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.family */
         'subject.taxonomy.family'?: string
+        /** @description AnalysisZooBone subject.taxonomy.family[] */
         'subject.taxonomy.family[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.englishName */
         'subject.taxonomy.englishName'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.taxonomy.spanishName
-         * @example cafè
-         */
+        /** @description AnalysisZooBone subject.taxonomy.spanishName */
         'subject.taxonomy.spanishName'?: string
+        /** @description AnalysisZooBone exists[subject.taxonomy.family] */
         'exists[subject.taxonomy.family]'?: boolean
         /**
-         * @description Filter by bitwise AND operation - all specified bits must be set
+         * @description AnalysisZooBone subject.endsPreserved
          * @example 5
          */
-        'subject.endsPreserved[and]'?: string
+        'subject.endsPreserved[and]'?: number
         /**
-         * @description Filter by bitwise AND operation - any of the specified bits must be set
+         * @description AnalysisZooBone subject.endsPreserved
          * @example 3
          */
-        'subject.endsPreserved[any]'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
-        'order[analysis.identifier]'?: 'asc' | 'desc'
-        'analysis.createdBy.email'?: string
-        'analysis.createdBy.email[]'?: string[]
-        'analysis.identifier'?: string
-        'analysis.laboratory'?: string
-        'analysis.responsible'?: string
-        'analysis.status'?: number
-        'analysis.status[]'?: number[]
-        'analysis.summary'?: string
-        'analysis.type'?: string
-        'analysis.type[]'?: string[]
-        'analysis.type.code'?: string
-        'analysis.type.code[]'?: string[]
-        'analysis.type.group'?: string
-        'analysis.type.group[]'?: string[]
-        'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
-        'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
-        summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        'subject.endsPreserved[any]'?: number
       }
       header?: never
       path?: never
@@ -33777,132 +37208,216 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisZooBone order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone order[analysis.identifier] */
+        'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone analysis.createdBy.email */
+        'analysis.createdBy.email'?: string
+        /** @description AnalysisZooBone analysis.createdBy.email[] */
+        'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisZooBone analysis.identifier */
+        'analysis.identifier'?: string
+        /** @description AnalysisZooBone analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisZooBone analysis.laboratory */
+        'analysis.laboratory'?: string
+        /** @description AnalysisZooBone analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisZooBone analysis.responsible */
+        'analysis.responsible'?: string
+        /** @description AnalysisZooBone analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisZooBone analysis.status */
+        'analysis.status'?: number
+        /** @description AnalysisZooBone analysis.status[] */
+        'analysis.status[]'?: number[]
+        /** @description AnalysisZooBone analysis.summary */
+        'analysis.summary'?: string
+        /** @description AnalysisZooBone analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisZooBone analysis.type */
+        'analysis.type'?: string
+        /** @description AnalysisZooBone analysis.type[] */
+        'analysis.type[]'?: string[]
+        /** @description AnalysisZooBone analysis.type.code */
+        'analysis.type.code'?: string
+        /** @description AnalysisZooBone analysis.type.code[] */
+        'analysis.type.code[]'?: string[]
+        /** @description AnalysisZooBone analysis.type.group */
+        'analysis.type.group'?: string
+        /** @description AnalysisZooBone analysis.type.group[] */
+        'analysis.type.group[]'?: string[]
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[between]'?: string
+        /** @description AnalysisZooBone analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisZooBone exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisZooBone exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisZooBone exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisZooBone exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisZooBone exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisZooBone summary */
+        summary?: string
+        /** @description AnalysisZooBone subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.chronologyLower] */
         'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.chronologyUpper] */
         'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisZooBone subject.stratigraphicUnit.area */
         'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.area[] */
         'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.building */
         'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.building[] */
         'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
         'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
         'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
         'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.description */
         'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description AnalysisZooBone subject.stratigraphicUnit.interpretation */
         'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit */
         'subject.stratigraphicUnit'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit[] */
         'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisZooBone subject.element */
         'subject.element'?: string
+        /** @description AnalysisZooBone subject.element[] */
         'subject.element[]'?: string[]
+        /** @description AnalysisZooBone subject.part */
         'subject.part'?: string
+        /** @description AnalysisZooBone subject.part[] */
         'subject.part[]'?: string[]
+        /** @description AnalysisZooBone subject.side */
         'subject.side'?: string
+        /** @description AnalysisZooBone subject.side[] */
         'subject.side[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy */
         'subject.taxonomy'?: string
+        /** @description AnalysisZooBone subject.taxonomy[] */
         'subject.taxonomy[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.class */
         'subject.taxonomy.class'?: string
+        /** @description AnalysisZooBone subject.taxonomy.class[] */
         'subject.taxonomy.class[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.code */
         'subject.taxonomy.code'?: string
+        /** @description AnalysisZooBone subject.taxonomy.code[] */
         'subject.taxonomy.code[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.family */
         'subject.taxonomy.family'?: string
+        /** @description AnalysisZooBone subject.taxonomy.family[] */
         'subject.taxonomy.family[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.englishName */
         'subject.taxonomy.englishName'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.taxonomy.spanishName
-         * @example cafè
-         */
+        /** @description AnalysisZooBone subject.taxonomy.spanishName */
         'subject.taxonomy.spanishName'?: string
+        /** @description AnalysisZooBone exists[subject.taxonomy.family] */
         'exists[subject.taxonomy.family]'?: boolean
         /**
-         * @description Filter by bitwise AND operation - all specified bits must be set
+         * @description AnalysisZooBone subject.endsPreserved
          * @example 5
          */
-        'subject.endsPreserved[and]'?: string
+        'subject.endsPreserved[and]'?: number
         /**
-         * @description Filter by bitwise AND operation - any of the specified bits must be set
+         * @description AnalysisZooBone subject.endsPreserved
          * @example 3
          */
-        'subject.endsPreserved[any]'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
-        'order[analysis.identifier]'?: 'asc' | 'desc'
-        'analysis.createdBy.email'?: string
-        'analysis.createdBy.email[]'?: string[]
-        'analysis.identifier'?: string
-        'analysis.laboratory'?: string
-        'analysis.responsible'?: string
-        'analysis.status'?: number
-        'analysis.status[]'?: number[]
-        'analysis.summary'?: string
-        'analysis.type'?: string
-        'analysis.type[]'?: string[]
-        'analysis.type.code'?: string
-        'analysis.type.code[]'?: string[]
-        'analysis.type.group'?: string
-        'analysis.type.group[]'?: string[]
-        'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
-        'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
-        summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        'subject.endsPreserved[any]'?: number
       }
       header?: never
       path: {
@@ -33934,132 +37449,216 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisZooBone order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone order[analysis.identifier] */
+        'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisZooBone analysis.createdBy.email */
+        'analysis.createdBy.email'?: string
+        /** @description AnalysisZooBone analysis.createdBy.email[] */
+        'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisZooBone analysis.identifier */
+        'analysis.identifier'?: string
+        /** @description AnalysisZooBone analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisZooBone analysis.laboratory */
+        'analysis.laboratory'?: string
+        /** @description AnalysisZooBone analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisZooBone analysis.responsible */
+        'analysis.responsible'?: string
+        /** @description AnalysisZooBone analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisZooBone analysis.status */
+        'analysis.status'?: number
+        /** @description AnalysisZooBone analysis.status[] */
+        'analysis.status[]'?: number[]
+        /** @description AnalysisZooBone analysis.summary */
+        'analysis.summary'?: string
+        /** @description AnalysisZooBone analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisZooBone analysis.type */
+        'analysis.type'?: string
+        /** @description AnalysisZooBone analysis.type[] */
+        'analysis.type[]'?: string[]
+        /** @description AnalysisZooBone analysis.type.code */
+        'analysis.type.code'?: string
+        /** @description AnalysisZooBone analysis.type.code[] */
+        'analysis.type.code[]'?: string[]
+        /** @description AnalysisZooBone analysis.type.group */
+        'analysis.type.group'?: string
+        /** @description AnalysisZooBone analysis.type.group[] */
+        'analysis.type.group[]'?: string[]
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisZooBone analysis.year */
+        'analysis.year[between]'?: string
+        /** @description AnalysisZooBone analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisZooBone exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisZooBone exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisZooBone exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisZooBone exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisZooBone exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisZooBone summary */
+        summary?: string
+        /** @description AnalysisZooBone subject.notes */
+        'subject.notes'?: string
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.chronologyLower] */
         'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.chronologyUpper] */
         'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisZooBone exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisZooBone subject.stratigraphicUnit.area */
         'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.area[] */
         'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.building */
         'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.building[] */
         'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
         'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower */
         'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper */
         'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description AnalysisZooBone subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.description */
         'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description AnalysisZooBone subject.stratigraphicUnit.interpretation */
         'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisZooBone subject.stratigraphicUnit */
         'subject.stratigraphicUnit'?: string
+        /** @description AnalysisZooBone subject.stratigraphicUnit[] */
         'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisZooBone subject.element */
         'subject.element'?: string
+        /** @description AnalysisZooBone subject.element[] */
         'subject.element[]'?: string[]
+        /** @description AnalysisZooBone subject.part */
         'subject.part'?: string
+        /** @description AnalysisZooBone subject.part[] */
         'subject.part[]'?: string[]
+        /** @description AnalysisZooBone subject.side */
         'subject.side'?: string
+        /** @description AnalysisZooBone subject.side[] */
         'subject.side[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy */
         'subject.taxonomy'?: string
+        /** @description AnalysisZooBone subject.taxonomy[] */
         'subject.taxonomy[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.class */
         'subject.taxonomy.class'?: string
+        /** @description AnalysisZooBone subject.taxonomy.class[] */
         'subject.taxonomy.class[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.code */
         'subject.taxonomy.code'?: string
+        /** @description AnalysisZooBone subject.taxonomy.code[] */
         'subject.taxonomy.code[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.family */
         'subject.taxonomy.family'?: string
+        /** @description AnalysisZooBone subject.taxonomy.family[] */
         'subject.taxonomy.family[]'?: string[]
+        /** @description AnalysisZooBone subject.taxonomy.englishName */
         'subject.taxonomy.englishName'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.taxonomy.spanishName
-         * @example cafè
-         */
+        /** @description AnalysisZooBone subject.taxonomy.spanishName */
         'subject.taxonomy.spanishName'?: string
+        /** @description AnalysisZooBone exists[subject.taxonomy.family] */
         'exists[subject.taxonomy.family]'?: boolean
         /**
-         * @description Filter by bitwise AND operation - all specified bits must be set
+         * @description AnalysisZooBone subject.endsPreserved
          * @example 5
          */
-        'subject.endsPreserved[and]'?: string
+        'subject.endsPreserved[and]'?: number
         /**
-         * @description Filter by bitwise AND operation - any of the specified bits must be set
+         * @description AnalysisZooBone subject.endsPreserved
          * @example 3
          */
-        'subject.endsPreserved[any]'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
-        'order[analysis.identifier]'?: 'asc' | 'desc'
-        'analysis.createdBy.email'?: string
-        'analysis.createdBy.email[]'?: string[]
-        'analysis.identifier'?: string
-        'analysis.laboratory'?: string
-        'analysis.responsible'?: string
-        'analysis.status'?: number
-        'analysis.status[]'?: number[]
-        'analysis.summary'?: string
-        'analysis.type'?: string
-        'analysis.type[]'?: string[]
-        'analysis.type.code'?: string
-        'analysis.type.code[]'?: string[]
-        'analysis.type.group'?: string
-        'analysis.type.group[]'?: string[]
-        'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
-        'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
-        summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
-        'subject.notes'?: string
+        'subject.endsPreserved[any]'?: number
       }
       header?: never
       path: {
@@ -34091,121 +37690,204 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'subject.stratigraphicUnit'?: string
-        'subject.stratigraphicUnit[]'?: string[]
-        'subject.element'?: string
-        'subject.element[]'?: string[]
-        'subject.side'?: string
-        'subject.side[]'?: string[]
-        'subject.taxonomy'?: string
-        'subject.taxonomy[]'?: string[]
-        'subject.taxonomy.class'?: string
-        'subject.taxonomy.class[]'?: string[]
-        'subject.taxonomy.code'?: string
-        'subject.taxonomy.code[]'?: string[]
-        'subject.taxonomy.family'?: string
-        'subject.taxonomy.family[]'?: string[]
-        'subject.taxonomy.englishName'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
-        summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.taxonomy.spanishName
-         * @example cafè
-         */
-        'subject.taxonomy.spanishName'?: string
-        'exists[subject.taxonomy.family]'?: boolean
-        'subject.connected'?: boolean
+        /** @description AnalysisZooTooth order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisZooTooth analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisZooTooth analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisZooTooth analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisZooTooth analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisZooTooth analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisZooTooth analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisZooTooth analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisZooTooth analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisZooTooth analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisZooTooth analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisZooTooth analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisZooTooth analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisZooTooth analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisZooTooth analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisZooTooth analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisZooTooth analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisZooTooth analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisZooTooth analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisZooTooth analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
+        /** @description AnalysisZooTooth analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisZooTooth exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisZooTooth exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisZooTooth exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisZooTooth exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisZooTooth subject.notes */
         'subject.notes'?: string
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit */
+        'subject.stratigraphicUnit'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit[] */
+        'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisZooTooth subject.element */
+        'subject.element'?: string
+        /** @description AnalysisZooTooth subject.element[] */
+        'subject.element[]'?: string[]
+        /** @description AnalysisZooTooth subject.side */
+        'subject.side'?: string
+        /** @description AnalysisZooTooth subject.side[] */
+        'subject.side[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy */
+        'subject.taxonomy'?: string
+        /** @description AnalysisZooTooth subject.taxonomy[] */
+        'subject.taxonomy[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.class */
+        'subject.taxonomy.class'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.class[] */
+        'subject.taxonomy.class[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.code */
+        'subject.taxonomy.code'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.code[] */
+        'subject.taxonomy.code[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.family */
+        'subject.taxonomy.family'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.family[] */
+        'subject.taxonomy.family[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.englishName */
+        'subject.taxonomy.englishName'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.spanishName */
+        'subject.taxonomy.spanishName'?: string
+        /** @description AnalysisZooTooth exists[subject.taxonomy.family] */
+        'exists[subject.taxonomy.family]'?: boolean
+        /** @description AnalysisZooTooth subject.connected */
+        'subject.connected'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisZooTooth summary */
+        summary?: string
       }
       header?: never
       path?: never
@@ -34441,121 +38123,204 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'subject.stratigraphicUnit'?: string
-        'subject.stratigraphicUnit[]'?: string[]
-        'subject.element'?: string
-        'subject.element[]'?: string[]
-        'subject.side'?: string
-        'subject.side[]'?: string[]
-        'subject.taxonomy'?: string
-        'subject.taxonomy[]'?: string[]
-        'subject.taxonomy.class'?: string
-        'subject.taxonomy.class[]'?: string[]
-        'subject.taxonomy.code'?: string
-        'subject.taxonomy.code[]'?: string[]
-        'subject.taxonomy.family'?: string
-        'subject.taxonomy.family[]'?: string[]
-        'subject.taxonomy.englishName'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
-        summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.taxonomy.spanishName
-         * @example cafè
-         */
-        'subject.taxonomy.spanishName'?: string
-        'exists[subject.taxonomy.family]'?: boolean
-        'subject.connected'?: boolean
+        /** @description AnalysisZooTooth order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisZooTooth analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisZooTooth analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisZooTooth analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisZooTooth analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisZooTooth analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisZooTooth analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisZooTooth analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisZooTooth analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisZooTooth analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisZooTooth analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisZooTooth analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisZooTooth analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisZooTooth analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisZooTooth analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisZooTooth analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisZooTooth analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisZooTooth analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisZooTooth analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisZooTooth analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
+        /** @description AnalysisZooTooth analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisZooTooth exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisZooTooth exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisZooTooth exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisZooTooth exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisZooTooth subject.notes */
         'subject.notes'?: string
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit */
+        'subject.stratigraphicUnit'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit[] */
+        'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisZooTooth subject.element */
+        'subject.element'?: string
+        /** @description AnalysisZooTooth subject.element[] */
+        'subject.element[]'?: string[]
+        /** @description AnalysisZooTooth subject.side */
+        'subject.side'?: string
+        /** @description AnalysisZooTooth subject.side[] */
+        'subject.side[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy */
+        'subject.taxonomy'?: string
+        /** @description AnalysisZooTooth subject.taxonomy[] */
+        'subject.taxonomy[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.class */
+        'subject.taxonomy.class'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.class[] */
+        'subject.taxonomy.class[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.code */
+        'subject.taxonomy.code'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.code[] */
+        'subject.taxonomy.code[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.family */
+        'subject.taxonomy.family'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.family[] */
+        'subject.taxonomy.family[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.englishName */
+        'subject.taxonomy.englishName'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.spanishName */
+        'subject.taxonomy.spanishName'?: string
+        /** @description AnalysisZooTooth exists[subject.taxonomy.family] */
+        'exists[subject.taxonomy.family]'?: boolean
+        /** @description AnalysisZooTooth subject.connected */
+        'subject.connected'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisZooTooth summary */
+        summary?: string
       }
       header?: never
       path: {
@@ -34587,121 +38352,204 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[subject.stratigraphicUnit.description]'?: boolean
-        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
-        'subject.stratigraphicUnit.area'?: string
-        'subject.stratigraphicUnit.area[]'?: string[]
-        'subject.stratigraphicUnit.building'?: string
-        'subject.stratigraphicUnit.building[]'?: string[]
-        'subject.stratigraphicUnit.chronologyLower'?: number
-        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
-        'subject.stratigraphicUnit.chronologyUpper'?: number
-        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'subject.stratigraphicUnit.number'?: number
-        'subject.stratigraphicUnit.number[]'?: number[]
-        'subject.stratigraphicUnit.site'?: string
-        'subject.stratigraphicUnit.site[]'?: string[]
-        'subject.stratigraphicUnit.year'?: number
-        'subject.stratigraphicUnit.year[]'?: number[]
-        'subject.stratigraphicUnit.chronologyLower[between]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[gte]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lt]'?: string
-        'subject.stratigraphicUnit.chronologyLower[lte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'subject.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'subject.stratigraphicUnit.number[between]'?: string
-        'subject.stratigraphicUnit.number[gt]'?: string
-        'subject.stratigraphicUnit.number[gte]'?: string
-        'subject.stratigraphicUnit.number[lt]'?: string
-        'subject.stratigraphicUnit.number[lte]'?: string
-        'subject.stratigraphicUnit.year[between]'?: string
-        'subject.stratigraphicUnit.year[gt]'?: string
-        'subject.stratigraphicUnit.year[gte]'?: string
-        'subject.stratigraphicUnit.year[lt]'?: string
-        'subject.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
-        'subject.stratigraphicUnit.interpretation'?: string
-        'subject.stratigraphicUnit'?: string
-        'subject.stratigraphicUnit[]'?: string[]
-        'subject.element'?: string
-        'subject.element[]'?: string[]
-        'subject.side'?: string
-        'subject.side[]'?: string[]
-        'subject.taxonomy'?: string
-        'subject.taxonomy[]'?: string[]
-        'subject.taxonomy.class'?: string
-        'subject.taxonomy.class[]'?: string[]
-        'subject.taxonomy.code'?: string
-        'subject.taxonomy.code[]'?: string[]
-        'subject.taxonomy.family'?: string
-        'subject.taxonomy.family[]'?: string[]
-        'subject.taxonomy.englishName'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
-         */
-        summary?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.taxonomy.spanishName
-         * @example cafè
-         */
-        'subject.taxonomy.spanishName'?: string
-        'exists[subject.taxonomy.family]'?: boolean
-        'subject.connected'?: boolean
+        /** @description AnalysisZooTooth order[id] */
         'order[id]'?: 'asc' | 'desc'
-        'order[analysis.type.group]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth order[analysis.type.group] */
+        'order[analysis.type.group]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisZooTooth analysis.createdBy.email */
         'analysis.createdBy.email'?: string
+        /** @description AnalysisZooTooth analysis.createdBy.email[] */
         'analysis.createdBy.email[]'?: string[]
+        /** @description AnalysisZooTooth analysis.identifier */
         'analysis.identifier'?: string
+        /** @description AnalysisZooTooth analysis.identifier[] */
+        'analysis.identifier[]'?: string[]
+        /** @description AnalysisZooTooth analysis.laboratory */
         'analysis.laboratory'?: string
+        /** @description AnalysisZooTooth analysis.laboratory[] */
+        'analysis.laboratory[]'?: string[]
+        /** @description AnalysisZooTooth analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AnalysisZooTooth analysis.responsible[] */
+        'analysis.responsible[]'?: string[]
+        /** @description AnalysisZooTooth analysis.status */
         'analysis.status'?: number
+        /** @description AnalysisZooTooth analysis.status[] */
         'analysis.status[]'?: number[]
+        /** @description AnalysisZooTooth analysis.summary */
         'analysis.summary'?: string
+        /** @description AnalysisZooTooth analysis.summary */
+        'analysis.summary[]'?: string[]
+        /** @description AnalysisZooTooth analysis.type */
         'analysis.type'?: string
+        /** @description AnalysisZooTooth analysis.type[] */
         'analysis.type[]'?: string[]
+        /** @description AnalysisZooTooth analysis.type.code */
         'analysis.type.code'?: string
+        /** @description AnalysisZooTooth analysis.type.code[] */
         'analysis.type.code[]'?: string[]
+        /** @description AnalysisZooTooth analysis.type.group */
         'analysis.type.group'?: string
+        /** @description AnalysisZooTooth analysis.type.group[] */
         'analysis.type.group[]'?: string[]
+        /** @description AnalysisZooTooth analysis.year */
         'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        'exists[summary]'?: boolean
-        'exists[analysis.laboratory]'?: boolean
-        'exists[analysis.responsible]'?: boolean
-        'exists[analysis.summary]'?: boolean
-        'exists[subject.notes]'?: boolean
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AnalysisZooTooth analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AnalysisZooTooth analysis.year */
         'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.name
-         * @example cafè
-         */
-        'analysis.name'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: subject.notes
-         * @example cafè
-         */
+        /** @description AnalysisZooTooth analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AnalysisZooTooth exists[analysis.laboratory] */
+        'exists[analysis.laboratory]'?: boolean
+        /** @description AnalysisZooTooth exists[analysis.responsible] */
+        'exists[analysis.responsible]'?: boolean
+        /** @description AnalysisZooTooth exists[analysis.summary] */
+        'exists[analysis.summary]'?: boolean
+        /** @description AnalysisZooTooth exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.notes] */
+        'exists[subject.notes]'?: boolean
+        /** @description AnalysisZooTooth subject.notes */
         'subject.notes'?: string
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.chronologyLower] */
+        'exists[subject.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.chronologyUpper] */
+        'exists[subject.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.description] */
+        'exists[subject.stratigraphicUnit.description]'?: boolean
+        /** @description AnalysisZooTooth exists[subject.stratigraphicUnit.interpretation] */
+        'exists[subject.stratigraphicUnit.interpretation]'?: boolean
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.area */
+        'subject.stratigraphicUnit.area'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.area[] */
+        'subject.stratigraphicUnit.area[]'?: string[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.building */
+        'subject.stratigraphicUnit.building'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.building[] */
+        'subject.stratigraphicUnit.building[]'?: string[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower */
+        'subject.stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyLower[] */
+        'subject.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper */
+        'subject.stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.chronologyUpper[] */
+        'subject.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.description */
+        'subject.stratigraphicUnit.description'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.interpretation */
+        'subject.stratigraphicUnit.interpretation'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number */
+        'subject.stratigraphicUnit.number[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.number[] */
+        'subject.stratigraphicUnit.number[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.site */
+        'subject.stratigraphicUnit.site'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.site[] */
+        'subject.stratigraphicUnit.site[]'?: string[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[gte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lt]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[lte]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[ne]'?: number
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year */
+        'subject.stratigraphicUnit.year[between]'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit.year[] */
+        'subject.stratigraphicUnit.year[]'?: number[]
+        /** @description AnalysisZooTooth subject.stratigraphicUnit */
+        'subject.stratigraphicUnit'?: string
+        /** @description AnalysisZooTooth subject.stratigraphicUnit[] */
+        'subject.stratigraphicUnit[]'?: string[]
+        /** @description AnalysisZooTooth subject.element */
+        'subject.element'?: string
+        /** @description AnalysisZooTooth subject.element[] */
+        'subject.element[]'?: string[]
+        /** @description AnalysisZooTooth subject.side */
+        'subject.side'?: string
+        /** @description AnalysisZooTooth subject.side[] */
+        'subject.side[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy */
+        'subject.taxonomy'?: string
+        /** @description AnalysisZooTooth subject.taxonomy[] */
+        'subject.taxonomy[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.class */
+        'subject.taxonomy.class'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.class[] */
+        'subject.taxonomy.class[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.code */
+        'subject.taxonomy.code'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.code[] */
+        'subject.taxonomy.code[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.family */
+        'subject.taxonomy.family'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.family[] */
+        'subject.taxonomy.family[]'?: string[]
+        /** @description AnalysisZooTooth subject.taxonomy.englishName */
+        'subject.taxonomy.englishName'?: string
+        /** @description AnalysisZooTooth subject.taxonomy.spanishName */
+        'subject.taxonomy.spanishName'?: string
+        /** @description AnalysisZooTooth exists[subject.taxonomy.family] */
+        'exists[subject.taxonomy.family]'?: boolean
+        /** @description AnalysisZooTooth subject.connected */
+        'subject.connected'?: ('true' | 'false') | (0 | 1)
+        /** @description AnalysisZooTooth summary */
+        summary?: string
       }
       header?: never
       path: {

@@ -28,6 +28,7 @@ class ApiAnalysisJoinResource extends ApiResource
         array $itemNormalizationGroups,
         string $templateParentCategoryName = '', // category name in plural form e.g. "contexts" or "sites"
         array $operations = [],
+        array $parameters = [],
     ) {
         // $templateParentCategoryName is used to create the URI template which pertains to a category (such as "context/zoo" or "site/anthropology")
         // if $templateParentCategoryName is not provided, $templateParentResourceName will be used directly, otherwise $templateParentCategoryName
@@ -40,7 +41,6 @@ class ApiAnalysisJoinResource extends ApiResource
             (bool) $templateParentCategoryName ? $templateParentCategoryName : $templateParentResourceName, '{parentId}/analyses', $templateParentCategoryName ? $templateParentResourceName : null,
         ];
         $subjectTemplateParentResourcePath = '/'.implode('/', array_filter($chunks));
-
         parent::__construct(
             operations: array_merge([
                 new Get(
@@ -50,6 +50,7 @@ class ApiAnalysisJoinResource extends ApiResource
                 new GetCollection(
                     uriTemplate: "/analyses/$templateParentResourcePath",
                     formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
+                    parameters: $parameters,
                 ),
                 new GetCollection(
                     uriTemplate: $subjectTemplateParentResourcePath,
@@ -61,6 +62,7 @@ class ApiAnalysisJoinResource extends ApiResource
                         ),
                     ],
                     requirements: ['parentId' => '\d+'],
+                    parameters: $parameters,
                 ),
                 new GetCollection(
                     uriTemplate: "/analyses/{parentId}/$templateParentResourcePath",
@@ -72,6 +74,7 @@ class ApiAnalysisJoinResource extends ApiResource
                         ),
                     ],
                     requirements: ['parentId' => '\d+'],
+                    parameters: $parameters,
                 ),
                 new Post(
                     uriTemplate: "/analyses/$templateParentResourcePath",

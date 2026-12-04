@@ -19,9 +19,6 @@ class AnalysisSubresourceFiltersTest extends AbstractApiTestCase
         $this->client = static::createClient();
     }
 
-    /**
-     * @return array<string, array<string, mixed>>
-     */
     public static function pathVariablesProvider(): \Generator
     {
         $datasets = [
@@ -62,7 +59,17 @@ class AnalysisSubresourceFiltersTest extends AbstractApiTestCase
         $this->assertSame(200, $response->getStatusCode());
 
         $mappings = $response->toArray()['search']['mapping'];
+        $openApiResponse = $client->request('GET', '/api/docs.jsonopenapi', ['headers' => ['Accept' => 'application/vnd.openapi+json']]);
+        $this->assertSame(200, $openApiResponse->getStatusCode());
+        $parameters = $openApiResponse->toArray()['paths'][$path]['get']['parameters'];
         foreach ($variables as $variable) {
+            if (preg_match('/^analysis\.year\[(between|gt|gte|lt|lte)\]$/', $variable, $matches)) {
+                $entries = array_values(array_filter($parameters, static fn (array $parameter): bool => $parameter['name'] === $variable));
+                $this->assertCount(1, $entries, $variable);
+                $this->assertSame('between' === $matches[1] ? 'string' : 'integer', $entries[0]['schema']['type']);
+                $this->assertFalse(array_any($mappings, fn ($mapping) => $mapping['variable'] === $variable));
+                continue;
+            }
             $this->assertTrue(array_any($mappings, fn ($mapping) => $mapping['variable'] === $variable), sprintf('Mapping for variable "%s" not found.', $variable));
         }
     }

@@ -28,6 +28,7 @@ class ApiAnalysisBotanyTaxonomyResource extends ApiResource
         string $updateGroup,
         string $parentResourceName,
         string $parentClass,
+        array $parameters = [],
     ) {
         parent::__construct(
             operations: [
@@ -37,7 +38,7 @@ class ApiAnalysisBotanyTaxonomyResource extends ApiResource
                 ),
                 new GetCollection(
                     uriTemplate: "/analyses/$taxonomyResourceName",
-                    //                    order: ['id' => 'DESC'],
+                    parameters: $parameters,
                 ),
                 new GetCollection(
                     uriTemplate: "/analyses/$parentResourceName/{parentId}/taxonomies",
@@ -47,7 +48,7 @@ class ApiAnalysisBotanyTaxonomyResource extends ApiResource
                             fromClass: $parentClass,
                         ),
                     ],
-                    //                    order: ['id' => 'DESC'],
+                    parameters: $parameters,
                 ),
                 new Post(
                     uriTemplate: "/analyses/$taxonomyResourceName",

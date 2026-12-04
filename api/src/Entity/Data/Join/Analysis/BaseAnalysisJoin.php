@@ -2,14 +2,7 @@
 
 namespace App\Entity\Data\Join\Analysis;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
-use App\Doctrine\Filter\Granted\GrantedParentAnalysisSubjectFilter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Entity\Data\Analysis;
 use App\Validator as AppAssert;
 use Doctrine\ORM\Mapping as ORM;
@@ -26,58 +19,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     fields: ['subject', 'analysis'],
     message: 'Duplicate [subject, analysis] combination.',
     groups: ['validation:analysis_join:create'])]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: [
-        'id',
-        'analysis.type.group',
-        'analysis.type.value',
-        'analysis.identifier',
-    ]
-)]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'analysis.createdBy.email' => 'exact',
-        'analysis.identifier' => 'ipartial',
-        'analysis.laboratory' => 'ipartial',
-        'analysis.responsible' => 'ipartial',
-        'analysis.status' => 'exact',
-        'analysis.summary' => 'ipartial',
-        'analysis.type' => 'exact',
-        'analysis.type.code' => 'exact',
-        'analysis.type.group' => 'exact',
-        'analysis.year' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'summary',
-        'analysis.laboratory',
-        'analysis.responsible',
-        'analysis.summary',
-        'subject.notes',
-    ]
-)]
-#[ApiFilter(
-    RangeFilter::class,
-    properties: [
-        'analysis.year',
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'summary',
-        'analysis.name',
-        'analysis.summary',
-        'subject.notes',
-    ]
-)]
-#[ApiFilter(
-    GrantedParentAnalysisSubjectFilter::class,
-)]
 abstract class BaseAnalysisJoin
 {
     /** @return string[] */

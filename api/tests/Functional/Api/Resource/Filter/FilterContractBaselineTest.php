@@ -665,7 +665,6 @@ class FilterContractBaselineTest extends AbstractApiTestCase
                 $this->assertSame('array', $matches[0]['schema']['type'], sprintf('%s must be an array on %s.', $name, $path));
                 $this->assertSame($itemsSchema, $matches[0]['schema']['items'], sprintf('%s has an incorrect item schema on %s.', $name, $path));
             }
-
         }
     }
 

@@ -2,15 +2,15 @@
 
 namespace App\Entity\Data\Join\Analysis;
 
-use ApiPlatform\Doctrine\Orm\Filter\BooleanFilter;
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use App\Entity\Data\View\AnalysisSedimentCoreDepthBotanyTaxonomyView;
 use App\Entity\Vocabulary\Botany\Taxonomy;
 use App\Metadata\Attribute\ApiAnalysisBotanyTaxonomyResource;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\BooleanQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\IntegerExactQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -29,41 +29,29 @@ use Symfony\Component\Serializer\Attribute\Groups;
     updateGroup: 'sediment_core_depth_botany_taxonomy:update',
     parentResourceName: 'sediment_core_depths/botany',
     parentClass: AnalysisSedimentCoreDepthBotany::class,
-)]
-#[ApiFilter(OrderFilter::class, properties: [
-    'id',
-    'cf',
-    'sp',
-    'type',
-    'flat.value',
-    'taxonomy.flat.species',
-    'taxonomy.flat.genus',
-    'taxonomy.flat.family',
-    'taxonomy.flat.class',
-])]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'taxonomy.flat.classId' => 'exact',
-        'taxonomy.flat.familyId' => 'exact',
-        'taxonomy.flat.genusId' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'taxonomy.flat.class',
-        'taxonomy.flat.genus',
-        'taxonomy.flat.species',
-    ]
-)]
-#[ApiFilter(
-    BooleanFilter::class,
-    properties: [
-        'cf',
-        'sp',
-        'type',
-    ]
+    parameters: [
+        'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+        'order[cf]' => new RequestedOrderQueryParameter(property: 'cf'),
+        'order[sp]' => new RequestedOrderQueryParameter(property: 'sp'),
+        'order[type]' => new RequestedOrderQueryParameter(property: 'type'),
+        'order[flat.value]' => new RequestedOrderQueryParameter(property: 'flat.value'),
+        'order[taxonomy.flat.species]' => new RequestedOrderQueryParameter(property: 'taxonomy.flat.species'),
+        'order[taxonomy.flat.genus]' => new RequestedOrderQueryParameter(property: 'taxonomy.flat.genus'),
+        'order[taxonomy.flat.family]' => new RequestedOrderQueryParameter(property: 'taxonomy.flat.family'),
+        'order[taxonomy.flat.class]' => new RequestedOrderQueryParameter(property: 'taxonomy.flat.class'),
+        'taxonomy.flat.classId' => new IntegerExactQueryParameter(property: 'taxonomy.flat.classId'),
+        'taxonomy.flat.classId[]' => new ArrayQueryParameter(property: 'taxonomy.flat.classId', itemsSchema: ['type' => 'integer']),
+        'taxonomy.flat.familyId' => new IntegerExactQueryParameter(property: 'taxonomy.flat.familyId'),
+        'taxonomy.flat.familyId[]' => new ArrayQueryParameter(property: 'taxonomy.flat.familyId', itemsSchema: ['type' => 'integer']),
+        'taxonomy.flat.genusId' => new IntegerExactQueryParameter(property: 'taxonomy.flat.genusId'),
+        'taxonomy.flat.genusId[]' => new ArrayQueryParameter(property: 'taxonomy.flat.genusId', itemsSchema: ['type' => 'integer']),
+        'exists[taxonomy.flat.class]' => new ExistsQueryParameter(property: 'taxonomy.flat.class'),
+        'exists[taxonomy.flat.genus]' => new ExistsQueryParameter(property: 'taxonomy.flat.genus'),
+        'exists[taxonomy.flat.species]' => new ExistsQueryParameter(property: 'taxonomy.flat.species'),
+        'cf' => new BooleanQueryParameter(property: 'cf'),
+        'sp' => new BooleanQueryParameter(property: 'sp'),
+        'type' => new BooleanQueryParameter(property: 'type'),
+    ],
 )]
 #[ORM\UniqueConstraint(columns: ['analysis_id', 'taxonomy_id'])]
 class AnalysisSedimentCoreDepthBotanyTaxonomy
