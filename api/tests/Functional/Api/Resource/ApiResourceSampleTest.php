@@ -217,6 +217,139 @@ class ApiResourceSampleTest extends AbstractApiTestCase
         );
     }
 
+    public function testGetCollectionCsvExport(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/samples', [
+            'headers' => ['Accept' => 'text/csv'],
+        ]);
+        $this->assertSame(200, $response->getStatusCode());
+        $this->assertStringStartsWith('text/csv', $response->getHeaders()['content-type'][0]);
+        $this->assertNotEmpty($response->getContent());
+
+        $site = $this->getFixtureSites(['code' => 'ME'])[0];
+        $responseSub = $this->apiRequest($client, 'GET', "/api/data/archaeological_sites/{$site['id']}/samples", [
+            'headers' => ['Accept' => 'text/csv'],
+        ]);
+        $this->assertSame(200, $responseSub->getStatusCode());
+        $this->assertStringStartsWith('text/csv', $responseSub->getHeaders()['content-type'][0]);
+    }
+
+    public function testGetCollectionFilteredBySiteAndType(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/samples');
+        $items = $response->toArray()['member'];
+        $this->assertNotEmpty($items);
+
+        $siteIri = $items[0]['site']['@id'];
+        $filteredResponse = $this->apiRequest($client, 'GET', '/api/data/samples', [
+            'query' => ['site' => $siteIri],
+        ]);
+        $this->assertSame(200, $filteredResponse->getStatusCode());
+        $filteredItems = $filteredResponse->toArray()['member'];
+        $this->assertNotEmpty($filteredItems);
+        foreach ($filteredItems as $item) {
+            $this->assertSame($siteIri, $item['site']['@id']);
+        }
+
+        $typeIri = $items[0]['type']['@id'];
+        $filteredTypeResponse = $this->apiRequest($client, 'GET', '/api/data/samples?type[]='.urlencode($typeIri));
+        $this->assertSame(200, $filteredTypeResponse->getStatusCode());
+        $filteredTypeItems = $filteredTypeResponse->toArray()['member'];
+        $this->assertNotEmpty($filteredTypeItems);
+        foreach ($filteredTypeItems as $item) {
+            $this->assertSame($typeIri, $item['type']['@id']);
+        }
+    }
+
+    public function testGetCollectionFilteredByNumberAndYearRange(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/samples', [
+            'query' => [
+                'year[gte]' => 2000,
+                'number[gte]' => 1,
+            ],
+        ]);
+        $this->assertSame(200, $response->getStatusCode());
+        $items = $response->toArray()['member'];
+        $this->assertNotEmpty($items);
+        foreach ($items as $item) {
+            $this->assertGreaterThanOrEqual(2000, $item['year']);
+            $this->assertGreaterThanOrEqual(1, $item['number']);
+        }
+    }
+
+    public function testGetCollectionFilteredByDescriptionAndExists(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/samples', [
+            'query' => ['exists[description]' => 'true'],
+        ]);
+        $this->assertSame(200, $response->getStatusCode());
+        $items = $response->toArray()['member'];
+        $this->assertNotEmpty($items);
+        foreach ($items as $item) {
+            $this->assertNotEmpty($item['description']);
+        }
+    }
+
+    public function testGetCollectionFilteredByStratigraphicUnitSubresource(): void
+    {
+        $client = self::createClient();
+
+        $site = $this->getFixtureSites(['code' => 'ME'])[0];
+        $filteredResponse = $this->apiRequest($client, 'GET', '/api/data/samples', [
+            'query' => ['sampleStratigraphicUnits.stratigraphicUnit.site' => $site['@id']],
+        ]);
+        $this->assertSame(200, $filteredResponse->getStatusCode());
+        $filteredItems = $filteredResponse->toArray()['member'];
+        $this->assertNotEmpty($filteredItems);
+    }
+
+    public function testGetCollectionOrdered(): void
+    {
+        $client = self::createClient();
+
+        $responseAsc = $this->apiRequest($client, 'GET', '/api/data/samples', [
+            'query' => ['order[id]' => 'ASC'],
+        ]);
+        $this->assertSame(200, $responseAsc->getStatusCode());
+        $itemsAsc = $responseAsc->toArray()['member'];
+
+        $responseDesc = $this->apiRequest($client, 'GET', '/api/data/samples', [
+            'query' => ['order[id]' => 'DESC'],
+        ]);
+        $this->assertSame(200, $responseDesc->getStatusCode());
+        $itemsDesc = $responseDesc->toArray()['member'];
+
+        if (count($itemsAsc) > 1) {
+            $this->assertLessThan($itemsAsc[count($itemsAsc) - 1]['id'], $itemsAsc[0]['id']);
+        }
+        if (count($itemsDesc) > 1) {
+            $this->assertGreaterThan($itemsDesc[count($itemsDesc) - 1]['id'], $itemsDesc[0]['id']);
+        }
+    }
+
+    public function testGetCollectionSubresourceByArchaeologicalSite(): void
+    {
+        $client = self::createClient();
+
+        $site = $this->getFixtureSites(['code' => 'ME'])[0];
+        $response = $this->apiRequest($client, 'GET', "/api/data/archaeological_sites/{$site['id']}/samples");
+        $this->assertSame(200, $response->getStatusCode());
+        $items = $response->toArray()['member'];
+        $this->assertNotEmpty($items);
+        foreach ($items as $item) {
+            $this->assertSame($site['@id'], $item['site']['@id']);
+        }
+    }
+
     protected function getFixtureSampleTypes(array $queryParams = []): array
     {
         $client = self::createClient();

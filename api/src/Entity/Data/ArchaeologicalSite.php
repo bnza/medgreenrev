@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 namespace App\Entity\Data;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\NumericFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -17,9 +11,8 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use App\Doctrine\Filter\Granted\GrantedSiteFilter;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\SearchSiteFilter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Dto\Output\WfsGetFeatureCollectionExtentMatched;
 use App\Dto\Output\WfsGetFeatureCollectionNumberMatched;
 use App\Entity\Auth\SiteUserPrivilege;
@@ -30,6 +23,14 @@ use App\Entity\Vocabulary\CulturalContext;
 use App\Entity\Vocabulary\Region;
 use App\Metadata\ExportFeatureCollection;
 use App\Metadata\GetFeatureCollection;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\GrantedSiteQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\Repository\ArchaeologicalSiteRepository;
 use App\State\GeoserverFeatureCollectionExtentMatchedProvider;
 use App\State\GeoserverFeatureCollectionNumberMatchedProvider;
@@ -64,6 +65,39 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_number_matched:read']],
             output: WfsGetFeatureCollectionNumberMatched::class,
             provider: GeoserverFeatureCollectionNumberMatchedProvider::class,
+            parameters: [
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'culturalContexts.culturalContext' => new IriQueryParameter(property: 'culturalContexts.culturalContext', targetClass: CulturalContext::class, hydra: false),
+                'culturalContexts.culturalContext[]' => new ArrayQueryParameter(property: 'culturalContexts.culturalContext'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'fieldDirector' => new UnaccentedQueryParameter(property: 'fieldDirector', hydra: false),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[fieldDirector]' => new ExistsQueryParameter(property: 'fieldDirector', hydra: false),
+                'exists[culturalContexts]' => new ExistsQueryParameter(property: 'culturalContexts', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+                'granted' => new GrantedSiteQueryParameter(hydra: false),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+            ],
         ),
         new Get(
             uriTemplate: '/features/extent_matched/archaeological_sites',
@@ -71,19 +105,150 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_extent_matched:read']],
             output: WfsGetFeatureCollectionExtentMatched::class,
             provider: GeoserverFeatureCollectionExtentMatchedProvider::class,
+            parameters: [
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'culturalContexts.culturalContext' => new IriQueryParameter(property: 'culturalContexts.culturalContext', targetClass: CulturalContext::class, hydra: false),
+                'culturalContexts.culturalContext[]' => new ArrayQueryParameter(property: 'culturalContexts.culturalContext'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'fieldDirector' => new UnaccentedQueryParameter(property: 'fieldDirector', hydra: false),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[fieldDirector]' => new ExistsQueryParameter(property: 'fieldDirector', hydra: false),
+                'exists[culturalContexts]' => new ExistsQueryParameter(property: 'culturalContexts', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+                'granted' => new GrantedSiteQueryParameter(hydra: false),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/data/archaeological_sites',
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
+            parameters: [
+                'code' => new ExactStringQueryParameter(property: 'code'),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'culturalContexts.culturalContext' => new IriQueryParameter(property: 'culturalContexts.culturalContext', targetClass: CulturalContext::class),
+                'culturalContexts.culturalContext[]' => new ArrayQueryParameter(property: 'culturalContexts.culturalContext'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'name' => new UnaccentedQueryParameter(property: 'name'),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'fieldDirector' => new UnaccentedQueryParameter(property: 'fieldDirector'),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value'),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower'),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[fieldDirector]' => new ExistsQueryParameter(property: 'fieldDirector'),
+                'exists[culturalContexts]' => new ExistsQueryParameter(property: 'culturalContexts'),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                ),
+                'granted' => new GrantedSiteQueryParameter(),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+            ],
         ),
         new GetFeatureCollection(
             uriTemplate: '/features/archaeological_sites.{_format}',
             typeName: 'mgr:archaeological_sites',
             propertyNames: ['id', 'code', 'name'],
+            parameters: [
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'culturalContexts.culturalContext' => new IriQueryParameter(property: 'culturalContexts.culturalContext', targetClass: CulturalContext::class, hydra: false),
+                'culturalContexts.culturalContext[]' => new ArrayQueryParameter(property: 'culturalContexts.culturalContext'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'fieldDirector' => new UnaccentedQueryParameter(property: 'fieldDirector', hydra: false),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[fieldDirector]' => new ExistsQueryParameter(property: 'fieldDirector', hydra: false),
+                'exists[culturalContexts]' => new ExistsQueryParameter(property: 'culturalContexts', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+                'granted' => new GrantedSiteQueryParameter(hydra: false),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+            ],
         ),
         new ExportFeatureCollection(
             uriTemplate: '/features/export/archaeological_sites',
             typeName: 'mgr:archaeological_sites',
+            parameters: [
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'culturalContexts.culturalContext' => new IriQueryParameter(property: 'culturalContexts.culturalContext', targetClass: CulturalContext::class, hydra: false),
+                'culturalContexts.culturalContext[]' => new ArrayQueryParameter(property: 'culturalContexts.culturalContext'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'fieldDirector' => new UnaccentedQueryParameter(property: 'fieldDirector', hydra: false),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[fieldDirector]' => new ExistsQueryParameter(property: 'fieldDirector', hydra: false),
+                'exists[culturalContexts]' => new ExistsQueryParameter(property: 'culturalContexts', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+                'granted' => new GrantedSiteQueryParameter(hydra: false),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+            ],
         ),
         new Delete(
             uriTemplate: '/data/archaeological_sites/{id}',
@@ -107,53 +272,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['archaeological_site:create']],
     order: ['id' => 'DESC'],
 )]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: ['id', 'code', 'name', 'chronologyLower', 'chronologyUpper', 'region.value']
-)]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'code' => 'exact',
-        'culturalContexts.culturalContext' => 'exact',
-        'region' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    NumericFilter::class,
-    properties: [
-        'chronologyLower',
-        'chronologyUpper',
-    ]
-)]
-#[ApiFilter(
-    RangeFilter::class,
-    properties: [
-        'chronologyLower',
-        'chronologyUpper',
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'name',
-        'description',
-        'fieldDirector',
-        'region.value',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'chronologyLower',
-        'chronologyUpper',
-        'description',
-        'fieldDirector',
-        'culturalContexts',
-    ]
-)]
-#[ApiFilter(SearchSiteFilter::class)]
-#[ApiFilter(GrantedSiteFilter::class)]
 #[UniqueEntity(
     fields: ['code'],
     message: 'Duplicate site code.',

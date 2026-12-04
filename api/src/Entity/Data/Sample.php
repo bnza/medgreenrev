@@ -2,11 +2,6 @@
 
 namespace App\Entity\Data;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -16,16 +11,23 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use App\Doctrine\Filter\Granted\GrantedParentSiteFilter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Entity\Data\Join\Analysis\AnalysisSample;
 use App\Entity\Data\Join\Analysis\AnalysisSampleBotany;
 use App\Entity\Data\Join\Analysis\AnalysisSampleMicrostratigraphy;
 use App\Entity\Data\Join\SampleStratigraphicUnit;
 use App\Entity\Data\View\Code\SampleCodeView;
+use App\Entity\Vocabulary\Analysis\Type as AnalysisType;
 use App\Entity\Vocabulary\Sample\Type;
-use App\Metadata\Attribute\SubResourceFilters\ApiAnalysisSubresourceFilters;
-use App\Metadata\Attribute\SubResourceFilters\ApiStratigraphicUnitSubresourceFilters;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\GrantedParentSiteQueryParameter;
+use App\Metadata\QueryParameter\IntegerExactQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\PartialStringQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\State\SamplePostProcessor;
 use App\Validator as AppAssert;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -51,11 +53,80 @@ use Symfony\Component\Validator\Constraints as Assert;
         new GetCollection(
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
             parameters: [
+                // ------ analyses subresource (prefix: `analysesMicrostratigraphicUnits.analysis`)
+                'analysesMicrostratigraphicUnits.analysis.createdBy.email' => new ExactStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.createdBy.email'),
+                'analysesMicrostratigraphicUnits.analysis.createdBy.email[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.createdBy.email'),
+                'analysesMicrostratigraphicUnits.analysis.identifier' => new PartialStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.identifier'),
+                'analysesMicrostratigraphicUnits.analysis.laboratory' => new PartialStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.laboratory'),
+                'analysesMicrostratigraphicUnits.analysis.responsible' => new PartialStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.responsible'),
+                'analysesMicrostratigraphicUnits.analysis.status' => new IntegerExactQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.status'),
+                'analysesMicrostratigraphicUnits.analysis.status[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.status', itemsSchema: ['type' => 'integer']),
+                'analysesMicrostratigraphicUnits.analysis.summary' => new UnaccentedQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.summary'),
+                'analysesMicrostratigraphicUnits.analysis.type' => new IriQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type', targetClass: AnalysisType::class),
+                'analysesMicrostratigraphicUnits.analysis.type[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type'),
+                'analysesMicrostratigraphicUnits.analysis.type.code' => new ExactStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type.code'),
+                'analysesMicrostratigraphicUnits.analysis.type.code[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type.code'),
+                'analysesMicrostratigraphicUnits.analysis.type.group' => new ExactStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type.group'),
+                'analysesMicrostratigraphicUnits.analysis.type.group[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type.group'),
+                'analysesMicrostratigraphicUnits.analysis.year' => new IntegerRangeQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.year'),
+                'analysesMicrostratigraphicUnits.analysis.year[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.year', itemsSchema: ['type' => 'integer']),
+                'exists[analysesMicrostratigraphicUnits.analysis.laboratory]' => new ExistsQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.laboratory'),
+                'exists[analysesMicrostratigraphicUnits.analysis.responsible]' => new ExistsQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.responsible'),
+                'exists[analysesMicrostratigraphicUnits.analysis.summary]' => new ExistsQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.summary'),
+                // ------ stratigraphicUnit subresource (prefix: `sampleStratigraphicUnits.stratigraphicUnit`)
+                'exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]' => new ExistsQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'),
+                'exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]' => new ExistsQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'),
+                'exists[sampleStratigraphicUnits.stratigraphicUnit.description]' => new ExistsQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.description'),
+                'exists[sampleStratigraphicUnits.stratigraphicUnit.interpretation]' => new ExistsQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.interpretation'),
+                'sampleStratigraphicUnits.stratigraphicUnit.area' => new ExactStringQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.area'),
+                'sampleStratigraphicUnits.stratigraphicUnit.area[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.area'),
+                'sampleStratigraphicUnits.stratigraphicUnit.building' => new ExactStringQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.building'),
+                'sampleStratigraphicUnits.stratigraphicUnit.building[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.building'),
+                'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower' => new IntegerRangeQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'),
+                'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower', itemsSchema: ['type' => 'integer']),
+                'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper' => new IntegerRangeQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'),
+                'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'sampleStratigraphicUnits.stratigraphicUnit.description' => new UnaccentedQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.description'),
+                'sampleStratigraphicUnits.stratigraphicUnit.interpretation' => new UnaccentedQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.interpretation'),
+                'sampleStratigraphicUnits.stratigraphicUnit.number' => new IntegerRangeQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.number'),
+                'sampleStratigraphicUnits.stratigraphicUnit.number[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.number', itemsSchema: ['type' => 'integer']),
+                'sampleStratigraphicUnits.stratigraphicUnit.site' => new IriQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.site', targetClass: ArchaeologicalSite::class),
+                'sampleStratigraphicUnits.stratigraphicUnit.site[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.site'),
+                'sampleStratigraphicUnits.stratigraphicUnit.year' => new IntegerRangeQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.year'),
+                'sampleStratigraphicUnits.stratigraphicUnit.year[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.year', itemsSchema: ['type' => 'integer']),
+                // ------
+                'analyses.summary' => new PartialStringQueryParameter(property: 'analyses.summary'),
+                'analysesMicrostratigraphicUnits.summary' => new PartialStringQueryParameter(property: 'analysesMicrostratigraphicUnits.summary'),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[analyses.summary]' => new ExistsQueryParameter(property: 'analyses.summary'),
+                'exists[analysesMicrostratigraphicUnits]' => new ExistsQueryParameter(property: 'analysesMicrostratigraphicUnits'),
+                'exists[analysesMicrostratigraphicUnits.summary]' => new ExistsQueryParameter(property: 'analysesMicrostratigraphicUnits.summary'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[sampleStratigraphicUnits]' => new ExistsQueryParameter(property: 'sampleStratigraphicUnits'),
+                'exists[year]' => new ExistsQueryParameter(property: 'year'),
+                'granted' => new GrantedParentSiteQueryParameter('samples'),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[type.code]' => new RequestedOrderQueryParameter(property: 'type.code'),
+                'order[type.value]' => new RequestedOrderQueryParameter(property: 'type.value'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'sampleStratigraphicUnits.stratigraphicUnit' => new IriQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit', targetClass: StratigraphicUnit::class),
+                'sampleStratigraphicUnits.stratigraphicUnit[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit'),
                 'search' => new QueryParameter(
                     filter: 'app.filter.sample_code_search',
                     property: 'codeView.code',
                 ),
-            ]
+                'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'type' => new IriQueryParameter(property: 'type', targetClass: Type::class),
+                'type[]' => new ArrayQueryParameter(property: 'type'),
+                'year' => new IntegerRangeQueryParameter(property: 'year'),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/archaeological_sites/{parentId}/samples',
@@ -67,11 +138,80 @@ use Symfony\Component\Validator\Constraints as Assert;
                 ),
             ],
             parameters: [
+                // ------ analyses subresource (prefix: `analysesMicrostratigraphicUnits.analysis`)
+                'analysesMicrostratigraphicUnits.analysis.createdBy.email' => new ExactStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.createdBy.email'),
+                'analysesMicrostratigraphicUnits.analysis.createdBy.email[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.createdBy.email'),
+                'analysesMicrostratigraphicUnits.analysis.identifier' => new PartialStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.identifier'),
+                'analysesMicrostratigraphicUnits.analysis.laboratory' => new PartialStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.laboratory'),
+                'analysesMicrostratigraphicUnits.analysis.responsible' => new PartialStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.responsible'),
+                'analysesMicrostratigraphicUnits.analysis.status' => new IntegerExactQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.status'),
+                'analysesMicrostratigraphicUnits.analysis.status[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.status', itemsSchema: ['type' => 'integer']),
+                'analysesMicrostratigraphicUnits.analysis.summary' => new UnaccentedQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.summary'),
+                'analysesMicrostratigraphicUnits.analysis.type' => new IriQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type', targetClass: AnalysisType::class),
+                'analysesMicrostratigraphicUnits.analysis.type[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type'),
+                'analysesMicrostratigraphicUnits.analysis.type.code' => new ExactStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type.code'),
+                'analysesMicrostratigraphicUnits.analysis.type.code[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type.code'),
+                'analysesMicrostratigraphicUnits.analysis.type.group' => new ExactStringQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type.group'),
+                'analysesMicrostratigraphicUnits.analysis.type.group[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.type.group'),
+                'analysesMicrostratigraphicUnits.analysis.year' => new IntegerRangeQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.year'),
+                'analysesMicrostratigraphicUnits.analysis.year[]' => new ArrayQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.year', itemsSchema: ['type' => 'integer']),
+                'exists[analysesMicrostratigraphicUnits.analysis.laboratory]' => new ExistsQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.laboratory'),
+                'exists[analysesMicrostratigraphicUnits.analysis.responsible]' => new ExistsQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.responsible'),
+                'exists[analysesMicrostratigraphicUnits.analysis.summary]' => new ExistsQueryParameter(property: 'analysesMicrostratigraphicUnits.analysis.summary'),
+                // ------ stratigraphicUnit subresource (prefix: `sampleStratigraphicUnits.stratigraphicUnit`)
+                'exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]' => new ExistsQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'),
+                'exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]' => new ExistsQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'),
+                'exists[sampleStratigraphicUnits.stratigraphicUnit.description]' => new ExistsQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.description'),
+                'exists[sampleStratigraphicUnits.stratigraphicUnit.interpretation]' => new ExistsQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.interpretation'),
+                'sampleStratigraphicUnits.stratigraphicUnit.area' => new ExactStringQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.area'),
+                'sampleStratigraphicUnits.stratigraphicUnit.area[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.area'),
+                'sampleStratigraphicUnits.stratigraphicUnit.building' => new ExactStringQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.building'),
+                'sampleStratigraphicUnits.stratigraphicUnit.building[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.building'),
+                'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower' => new IntegerRangeQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'),
+                'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower', itemsSchema: ['type' => 'integer']),
+                'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper' => new IntegerRangeQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'),
+                'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'sampleStratigraphicUnits.stratigraphicUnit.description' => new UnaccentedQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.description'),
+                'sampleStratigraphicUnits.stratigraphicUnit.interpretation' => new UnaccentedQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.interpretation'),
+                'sampleStratigraphicUnits.stratigraphicUnit.number' => new IntegerRangeQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.number'),
+                'sampleStratigraphicUnits.stratigraphicUnit.number[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.number', itemsSchema: ['type' => 'integer']),
+                'sampleStratigraphicUnits.stratigraphicUnit.site' => new IriQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.site', targetClass: ArchaeologicalSite::class),
+                'sampleStratigraphicUnits.stratigraphicUnit.site[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.site'),
+                'sampleStratigraphicUnits.stratigraphicUnit.year' => new IntegerRangeQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.year'),
+                'sampleStratigraphicUnits.stratigraphicUnit.year[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit.year', itemsSchema: ['type' => 'integer']),
+                // ------
+                'analyses.summary' => new PartialStringQueryParameter(property: 'analyses.summary'),
+                'analysesMicrostratigraphicUnits.summary' => new PartialStringQueryParameter(property: 'analysesMicrostratigraphicUnits.summary'),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[analyses.summary]' => new ExistsQueryParameter(property: 'analyses.summary'),
+                'exists[analysesMicrostratigraphicUnits]' => new ExistsQueryParameter(property: 'analysesMicrostratigraphicUnits'),
+                'exists[analysesMicrostratigraphicUnits.summary]' => new ExistsQueryParameter(property: 'analysesMicrostratigraphicUnits.summary'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[sampleStratigraphicUnits]' => new ExistsQueryParameter(property: 'sampleStratigraphicUnits'),
+                'exists[year]' => new ExistsQueryParameter(property: 'year'),
+                'granted' => new GrantedParentSiteQueryParameter('samples'),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[type.code]' => new RequestedOrderQueryParameter(property: 'type.code'),
+                'order[type.value]' => new RequestedOrderQueryParameter(property: 'type.value'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'sampleStratigraphicUnits.stratigraphicUnit' => new IriQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit', targetClass: StratigraphicUnit::class),
+                'sampleStratigraphicUnits.stratigraphicUnit[]' => new ArrayQueryParameter(property: 'sampleStratigraphicUnits.stratigraphicUnit'),
                 'search' => new QueryParameter(
                     filter: 'app.filter.sample_code_search',
                     property: 'codeView.code',
                 ),
-            ]
+                'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'type' => new IriQueryParameter(property: 'type', targetClass: Type::class),
+                'type[]' => new ArrayQueryParameter(property: 'type'),
+                'year' => new IntegerRangeQueryParameter(property: 'year'),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+            ],
         ),
         new Post(
             denormalizationContext: ['groups' => ['sample:create']],
@@ -94,57 +234,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     normalizationContext: ['groups' => ['sample:acl:read']],
     order: ['id' => 'DESC'],
 )]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: [
-        'id',
-        'codeView.code',
-        'site.code',
-        'year',
-        'number',
-        'type.code',
-        'type.value',
-    ]
-)]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'analyses.summary' => 'ipartial',
-        'analysesMicrostratigraphicUnits.summary' => 'ipartial',
-        'site' => 'exact',
-        'type' => 'exact',
-        'number' => 'exact',
-        'year' => 'exact',
-        'sampleStratigraphicUnits.stratigraphicUnit' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    RangeFilter::class,
-    properties: [
-        'year',
-        'number',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'analyses.summary',
-        'analysesMicrostratigraphicUnits.summary',
-        'year',
-        'description',
-        'sampleStratigraphicUnits',
-        'analysesMicrostratigraphicUnits',
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'description',
-    ]
-)]
-#[ApiFilter(GrantedParentSiteFilter::class)]
-#[ApiAnalysisSubresourceFilters('analysesMicrostratigraphicUnits.analysis')]
-#[ApiStratigraphicUnitSubresourceFilters('sampleStratigraphicUnits.stratigraphicUnit')]
 #[UniqueEntity(
     fields: ['site', 'type', 'year', 'number'],
     message: 'Duplicate [site, type, year, number] combination.',

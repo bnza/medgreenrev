@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace App\Entity\Data;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -15,15 +11,25 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\SearchSiteFilter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Dto\Output\WfsGetFeatureCollectionExtentMatched;
 use App\Dto\Output\WfsGetFeatureCollectionNumberMatched;
 use App\Entity\Data\Join\MediaObject\MediaObjectPaleoclimateSamplingSite;
+use App\Entity\Vocabulary\MediaObject\Type as MediaObjectType;
 use App\Entity\Vocabulary\Region;
-use App\Metadata\Attribute\SubResourceFilters\ApiMediaObjectSubresourceFilters;
 use App\Metadata\ExportFeatureCollection;
 use App\Metadata\GetFeatureCollection;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\BooleanQueryParameter;
+use App\Metadata\QueryParameter\DateTimeRangeQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\PartialStringQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\Repository\PaleoclimateSamplingSiteRepository;
 use App\State\GeoserverFeatureCollectionExtentMatchedProvider;
 use App\State\GeoserverFeatureCollectionNumberMatchedProvider;
@@ -46,6 +52,43 @@ use Symfony\Component\Validator\Constraints as Assert;
         new GetCollection(
             uriTemplate: '/data/paleoclimate_sampling_sites',
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'code' => new ExactStringQueryParameter(property: 'code'),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'name' => new UnaccentedQueryParameter(property: 'name'),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value'),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                ),
+            ],
         ),
         new Get(
             uriTemplate: '/data/paleoclimate_sampling_sites/{id}',
@@ -56,6 +99,44 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_number_matched:read']],
             output: WfsGetFeatureCollectionNumberMatched::class,
             provider: GeoserverFeatureCollectionNumberMatchedProvider::class,
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+            ],
         ),
         new Get(
             uriTemplate: '/features/extent_matched/paleoclimate_sampling_sites',
@@ -63,15 +144,129 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_extent_matched:read']],
             output: WfsGetFeatureCollectionExtentMatched::class,
             provider: GeoserverFeatureCollectionExtentMatchedProvider::class,
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+            ],
         ),
         new GetFeatureCollection(
             uriTemplate: '/features/paleoclimate_sampling_sites.{_format}',
             typeName: 'mgr:paleoclimate_sampling_sites',
             propertyNames: ['id', 'code', 'name'],
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+            ],
         ),
         new ExportFeatureCollection(
             uriTemplate: '/features/export/paleoclimate_sampling_sites',
             typeName: 'mgr:paleoclimate_sampling_sites',
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+            ],
         ),
         new Delete(
             uriTemplate: '/data/paleoclimate_sampling_sites/{id}',
@@ -94,33 +289,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['paleoclimate_sampling_sites:create']],
     order: ['id' => 'DESC'],
 )]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: ['id', 'code', 'name', 'region.value']
-)]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'code' => 'exact',
-        'region' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'name',
-        'description',
-        'region.value',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'description',
-        'mediaObjects',
-    ]
-)]
-#[ApiFilter(SearchSiteFilter::class)]
 #[UniqueEntity(
     fields: ['code'],
     message: 'Duplicate paleoclimate sampling site code.',
@@ -131,7 +299,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     message: 'Duplicate paleoclimate sampling site name.',
     groups: ['validation:paleoclimate_sampling_sites:create']
 )]
-#[ApiMediaObjectSubresourceFilters('mediaObjects.mediaObject')]
 #[AppAssert\NotReferenced(self::class, message: 'Cannot delete the sampling site because it is referenced by: {{ classes }}.', groups: ['validation:paleoclimate_sampling_sites:delete'])]
 class PaleoclimateSamplingSite
 {

@@ -274,6 +274,96 @@ class ApiResourcePaleoclimateSampleTest extends AbstractApiTestCase
         $this->assertSame(404, $response->getStatusCode());
     }
 
+    public function testFilterBooleansGetCollection(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_samples?temperatureRecord=true&precipitationRecord=false&fluidInclusions=true');
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertGreaterThan(0, $data['totalItems']);
+        foreach ($data['member'] as $item) {
+            $this->assertTrue($item['temperatureRecord']);
+            $this->assertFalse($item['precipitationRecord']);
+            $this->assertTrue($item['fluidInclusions']);
+        }
+    }
+
+    public function testFilterRangesAndArraysGetCollection(): void
+    {
+        $client = self::createClient();
+
+        // Range filter
+        $response = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_samples?chronologyLower[gte]=300&chronologyUpper[lte]=1500&length[gte]=100');
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertGreaterThan(0, $data['totalItems']);
+        foreach ($data['member'] as $item) {
+            $this->assertGreaterThanOrEqual(300, $item['chronologyLower']);
+            $this->assertLessThanOrEqual(1500, $item['chronologyUpper']);
+            $this->assertGreaterThanOrEqual(100, $item['length']);
+        }
+
+        // Array filter on number
+        $response = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_samples?number[]=1&number[]=2');
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertGreaterThan(0, $data['totalItems']);
+        foreach ($data['member'] as $item) {
+            $this->assertContains($item['number'], [1, 2]);
+        }
+    }
+
+    public function testFilterExistsGetCollection(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_samples?exists[chronologyLower]=true&exists[description]=true');
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertGreaterThan(0, $data['totalItems']);
+        foreach ($data['member'] as $item) {
+            $this->assertNotNull($item['chronologyLower']);
+            $this->assertNotNull($item['description']);
+        }
+    }
+
+    public function testFilterOrderGetCollection(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_samples?order[number]=asc&order[id]=asc');
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertGreaterThan(1, $data['totalItems']);
+        $members = $data['member'];
+        for ($i = 0; $i < count($members) - 1; ++$i) {
+            $this->assertLessThanOrEqual($members[$i + 1]['number'], $members[$i]['number']);
+        }
+    }
+
+    public function testGetSubresourceCollectionAndCsvExport(): void
+    {
+        $client = self::createClient();
+
+        $siteResponse = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_sampling_sites');
+        $this->assertResponseIsSuccessful();
+        $siteId = $siteResponse->toArray()['member'][0]['id'];
+
+        // Subresource collection
+        $response = $this->apiRequest($client, 'GET', "/api/data/paleoclimate_sampling_sites/$siteId/samples");
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertGreaterThan(0, $data['totalItems']);
+
+        // CSV export format
+        $response = $this->apiRequest($client, 'GET', "/api/data/paleoclimate_sampling_sites/$siteId/samples", [
+            'headers' => ['Accept' => 'text/csv'],
+        ]);
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('text/csv', $response->getHeaders()['content-type'][0]);
+    }
+
     private function createUser(string $email, string $password, array $roles): void
     {
         $container = self::getContainer();

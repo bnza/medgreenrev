@@ -24075,62 +24075,149 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[createdBy.email]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        'order[laboratory]'?: 'asc' | 'desc'
-        'order[responsible]'?: 'asc' | 'desc'
-        'order[status]'?: 'asc' | 'desc'
-        'order[summary]'?: 'asc' | 'desc'
-        'order[type.value]'?: 'asc' | 'desc'
-        'order[year]'?: 'asc' | 'desc'
-        'createdBy.email'?: string
-        'createdBy.email[]'?: string[]
-        identifier?: string
-        laboratory?: string
-        responsible?: string
-        status?: number
-        'status[]'?: number[]
-        type?: string
-        'type[]'?: string[]
-        'type.code'?: string
-        'type.code[]'?: string[]
-        'type.group'?: string
-        'type.group[]'?: string[]
-        year?: number
-        'year[]'?: number[]
-        'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.public'?: boolean
-        'year[between]'?: string
-        'year[gt]'?: string
-        'year[gte]'?: string
-        'year[lt]'?: string
-        'year[lte]'?: string
-        'exists[laboratory]'?: boolean
-        'exists[responsible]'?: boolean
-        'exists[summary]'?: boolean
-        'exists[mediaObjects]'?: boolean
+        /** @description Analysis exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description Analysis mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description Analysis mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description Analysis mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description Analysis mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description Analysis mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description Analysis mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description Analysis mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description Analysis mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description Analysis mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description Analysis mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description Analysis mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description Analysis mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description Analysis mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description Analysis mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description Analysis mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description Analysis mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description Analysis mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description Analysis mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Analysis mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
         /**
-         * @description Case insensitive unaccented string matching. Filters on: summary
-         * @example cafè
+         * @deprecated
+         * @description Analysis mediaObjects.mediaObject.uploadDate
          */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description Analysis mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description Analysis mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description Analysis mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description Analysis mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description Analysis mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description Analysis mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description Analysis createdBy.email */
+        'createdBy.email'?: string
+        /** @description Analysis createdBy.email[] */
+        'createdBy.email[]'?: string[]
+        /** @description Analysis identifier */
+        identifier?: string
+        /** @description Analysis laboratory */
+        laboratory?: string
+        /** @description Analysis responsible */
+        responsible?: string
+        /** @description Analysis status */
+        status?: number
+        /** @description Analysis status[] */
+        'status[]'?: number[]
+        /** @description Analysis type */
+        type?: string
+        /** @description Analysis type[] */
+        'type[]'?: string[]
+        /** @description Analysis type.code */
+        'type.code'?: string
+        /** @description Analysis type.code[] */
+        'type.code[]'?: string[]
+        /** @description Analysis type.group */
+        'type.group'?: string
+        /** @description Analysis type.group[] */
+        'type.group[]'?: string[]
+        /** @description Analysis year */
+        year?: number
+        /** @description Analysis year */
+        'year[gt]'?: number
+        /** @description Analysis year */
+        'year[gte]'?: number
+        /** @description Analysis year */
+        'year[lt]'?: number
+        /** @description Analysis year */
+        'year[lte]'?: number
+        /** @description Analysis year */
+        'year[ne]'?: number
+        /** @description Analysis year */
+        'year[between]'?: string
+        /** @description Analysis year[] */
+        'year[]'?: number[]
+        /** @description Analysis summary */
         summary?: string
-        /**
-         * @description Filter analyses to only those created by the current user. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Analysis exists[laboratory] */
+        'exists[laboratory]'?: boolean
+        /** @description Analysis exists[responsible] */
+        'exists[responsible]'?: boolean
+        /** @description Analysis exists[summary] */
+        'exists[summary]'?: boolean
+        /** @description Analysis exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description When enabled, filters analyses to only those created by the current user. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Analysis order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Analysis order[createdBy.email] */
+        'order[createdBy.email]'?: 'asc' | 'desc'
+        /** @description Analysis order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Analysis order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description Analysis order[laboratory] */
+        'order[laboratory]'?: 'asc' | 'desc'
+        /** @description Analysis order[responsible] */
+        'order[responsible]'?: 'asc' | 'desc'
+        /** @description Analysis order[status] */
+        'order[status]'?: 'asc' | 'desc'
+        /** @description Analysis order[summary] */
+        'order[summary]'?: 'asc' | 'desc'
+        /** @description Analysis order[type.value] */
+        'order[type.value]'?: 'asc' | 'desc'
+        /** @description Analysis order[year] */
+        'order[year]'?: 'asc' | 'desc'
         search?: string
       }
       header?: never
@@ -34646,67 +34733,87 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[code]'?: 'asc' | 'desc'
-        'order[name]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite code */
         code?: string
+        /** @description ArchaeologicalSite code[] */
         'code[]'?: string[]
+        /** @description ArchaeologicalSite culturalContexts.culturalContext */
         'culturalContexts.culturalContext'?: string
+        /** @description ArchaeologicalSite culturalContexts.culturalContext[] */
         'culturalContexts.culturalContext[]'?: string[]
+        /** @description ArchaeologicalSite region */
         region?: string
+        /** @description ArchaeologicalSite region[] */
         'region[]'?: string[]
+        /** @description ArchaeologicalSite chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description ArchaeologicalSite chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description ArchaeologicalSite chronologyUpper */
+        chronologyUpper?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: name
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description ArchaeologicalSite name */
         name?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: fieldDirector
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite fieldDirector */
         fieldDirector?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite region.value */
         'region.value'?: string
+        /** @description ArchaeologicalSite exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description ArchaeologicalSite exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description ArchaeologicalSite exists[description] */
         'exists[description]'?: boolean
+        /** @description ArchaeologicalSite exists[fieldDirector] */
         'exists[fieldDirector]'?: boolean
+        /** @description ArchaeologicalSite exists[culturalContexts] */
         'exists[culturalContexts]'?: boolean
         /**
          * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
          * @example me
          */
         search?: string
-        /**
-         * @description Filter sites to only those where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description When enabled, filters archaeological sites to only those where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description ArchaeologicalSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -34940,67 +35047,87 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[code]'?: 'asc' | 'desc'
-        'order[name]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite code */
         code?: string
+        /** @description ArchaeologicalSite code[] */
         'code[]'?: string[]
+        /** @description ArchaeologicalSite culturalContexts.culturalContext */
         'culturalContexts.culturalContext'?: string
+        /** @description ArchaeologicalSite culturalContexts.culturalContext[] */
         'culturalContexts.culturalContext[]'?: string[]
+        /** @description ArchaeologicalSite region */
         region?: string
+        /** @description ArchaeologicalSite region[] */
         'region[]'?: string[]
+        /** @description ArchaeologicalSite chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description ArchaeologicalSite chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description ArchaeologicalSite chronologyUpper */
+        chronologyUpper?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: name
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description ArchaeologicalSite name */
         name?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: fieldDirector
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite fieldDirector */
         fieldDirector?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite region.value */
         'region.value'?: string
+        /** @description ArchaeologicalSite exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description ArchaeologicalSite exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description ArchaeologicalSite exists[description] */
         'exists[description]'?: boolean
+        /** @description ArchaeologicalSite exists[fieldDirector] */
         'exists[fieldDirector]'?: boolean
+        /** @description ArchaeologicalSite exists[culturalContexts] */
         'exists[culturalContexts]'?: boolean
         /**
          * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
          * @example me
          */
         search?: string
-        /**
-         * @description Filter sites to only those where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description When enabled, filters archaeological sites to only those where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description ArchaeologicalSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -35025,67 +35152,87 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'order[id]'?: 'asc' | 'desc'
-        'order[code]'?: 'asc' | 'desc'
-        'order[name]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite code */
         code?: string
+        /** @description ArchaeologicalSite code[] */
         'code[]'?: string[]
+        /** @description ArchaeologicalSite culturalContexts.culturalContext */
         'culturalContexts.culturalContext'?: string
+        /** @description ArchaeologicalSite culturalContexts.culturalContext[] */
         'culturalContexts.culturalContext[]'?: string[]
+        /** @description ArchaeologicalSite region */
         region?: string
+        /** @description ArchaeologicalSite region[] */
         'region[]'?: string[]
+        /** @description ArchaeologicalSite chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description ArchaeologicalSite chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description ArchaeologicalSite chronologyUpper */
+        chronologyUpper?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: name
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description ArchaeologicalSite name */
         name?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: fieldDirector
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite fieldDirector */
         fieldDirector?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
+        /** @description ArchaeologicalSite region.value */
         'region.value'?: string
+        /** @description ArchaeologicalSite exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description ArchaeologicalSite exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description ArchaeologicalSite exists[description] */
         'exists[description]'?: boolean
+        /** @description ArchaeologicalSite exists[fieldDirector] */
         'exists[fieldDirector]'?: boolean
+        /** @description ArchaeologicalSite exists[culturalContexts] */
         'exists[culturalContexts]'?: boolean
         /**
          * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
          * @example me
          */
         search?: string
-        /**
-         * @description Filter sites to only those where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description When enabled, filters archaeological sites to only those where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description ArchaeologicalSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -35119,7 +35266,89 @@ export interface operations {
   }
   api_featuresextent_matchedarchaeological_sites_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description ArchaeologicalSite code */
+        code?: string
+        /** @description ArchaeologicalSite code[] */
+        'code[]'?: string[]
+        /** @description ArchaeologicalSite culturalContexts.culturalContext */
+        'culturalContexts.culturalContext'?: string
+        /** @description ArchaeologicalSite culturalContexts.culturalContext[] */
+        'culturalContexts.culturalContext[]'?: string[]
+        /** @description ArchaeologicalSite region */
+        region?: string
+        /** @description ArchaeologicalSite region[] */
+        'region[]'?: string[]
+        /** @description ArchaeologicalSite chronologyLower */
+        chronologyLower?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description ArchaeologicalSite chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description ArchaeologicalSite chronologyUpper */
+        chronologyUpper?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description ArchaeologicalSite chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description ArchaeologicalSite name */
+        name?: string
+        /** @description ArchaeologicalSite description */
+        description?: string
+        /** @description ArchaeologicalSite fieldDirector */
+        fieldDirector?: string
+        /** @description ArchaeologicalSite region.value */
+        'region.value'?: string
+        /** @description ArchaeologicalSite exists[chronologyLower] */
+        'exists[chronologyLower]'?: boolean
+        /** @description ArchaeologicalSite exists[chronologyUpper] */
+        'exists[chronologyUpper]'?: boolean
+        /** @description ArchaeologicalSite exists[description] */
+        'exists[description]'?: boolean
+        /** @description ArchaeologicalSite exists[fieldDirector] */
+        'exists[fieldDirector]'?: boolean
+        /** @description ArchaeologicalSite exists[culturalContexts] */
+        'exists[culturalContexts]'?: boolean
+        /**
+         * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
+         * @example me
+         */
+        search?: string
+        /** @description When enabled, filters archaeological sites to only those where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
+        granted?: string
+        /** @description ArchaeologicalSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+      }
       header?: never
       path?: never
       cookie?: never
@@ -35150,7 +35379,89 @@ export interface operations {
   }
   api_featuresnumber_matchedarchaeological_sites_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description ArchaeologicalSite code */
+        code?: string
+        /** @description ArchaeologicalSite code[] */
+        'code[]'?: string[]
+        /** @description ArchaeologicalSite culturalContexts.culturalContext */
+        'culturalContexts.culturalContext'?: string
+        /** @description ArchaeologicalSite culturalContexts.culturalContext[] */
+        'culturalContexts.culturalContext[]'?: string[]
+        /** @description ArchaeologicalSite region */
+        region?: string
+        /** @description ArchaeologicalSite region[] */
+        'region[]'?: string[]
+        /** @description ArchaeologicalSite chronologyLower */
+        chronologyLower?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description ArchaeologicalSite chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description ArchaeologicalSite chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description ArchaeologicalSite chronologyUpper */
+        chronologyUpper?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description ArchaeologicalSite chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description ArchaeologicalSite chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description ArchaeologicalSite name */
+        name?: string
+        /** @description ArchaeologicalSite description */
+        description?: string
+        /** @description ArchaeologicalSite fieldDirector */
+        fieldDirector?: string
+        /** @description ArchaeologicalSite region.value */
+        'region.value'?: string
+        /** @description ArchaeologicalSite exists[chronologyLower] */
+        'exists[chronologyLower]'?: boolean
+        /** @description ArchaeologicalSite exists[chronologyUpper] */
+        'exists[chronologyUpper]'?: boolean
+        /** @description ArchaeologicalSite exists[description] */
+        'exists[description]'?: boolean
+        /** @description ArchaeologicalSite exists[fieldDirector] */
+        'exists[fieldDirector]'?: boolean
+        /** @description ArchaeologicalSite exists[culturalContexts] */
+        'exists[culturalContexts]'?: boolean
+        /**
+         * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
+         * @example me
+         */
+        search?: string
+        /** @description When enabled, filters archaeological sites to only those where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
+        granted?: string
+        /** @description ArchaeologicalSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description ArchaeologicalSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+      }
       header?: never
       path?: never
       cookie?: never
@@ -37259,83 +37570,123 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.area */
         'contextStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.area[] */
         'contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.building */
         'contextStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.building[] */
         'contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
         'contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'contextStratigraphicUnits.stratigraphicUnit.number'?: number
-        'contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'contextStratigraphicUnits.stratigraphicUnit.site'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'contextStratigraphicUnits.stratigraphicUnit.year'?: number
-        'contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
         'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
         'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.description */
         'contextStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.interpretation */
         'contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[name]'?: 'asc' | 'desc'
-        'order[type]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        type?: string
-        'type[]'?: string[]
-        'exists[description]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: name
-         * @example cafè
-         */
-        name?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number[] */
+        'contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.site */
+        'contextStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.site[] */
+        'contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year[] */
+        'contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description Context exists[contextStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Context exists[contextStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Context exists[contextStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description Context exists[contextStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description Context description */
         description?: string
+        /** @description Context exists[description] */
+        'exists[description]'?: boolean
+        /** @description When enabled, filters contexts to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
+        granted?: string
+        /** @description Context name */
+        name?: string
         /**
          * @description Search by name (case insensitive like) if single value, or by site code end AND name (both conditions must match) if value contains dot. Edge cases: ".name" searches only by name, "code." searches only by site code. Format: "siteCode.namePattern"
          * @example TO.fill 90
          */
         search?: string
-        /**
-         * @description Filter sample to only those from sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
-        granted?: string
+        /** @description Context site */
+        site?: string
+        /** @description Context site[] */
+        'site[]'?: string[]
+        /** @description Context type */
+        type?: string
+        /** @description Context type[] */
+        'type[]'?: string[]
+        /** @description Context order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Context order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description Context order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description Context order[type] */
+        'order[type]'?: 'asc' | 'desc'
       }
       header?: never
       path: {
@@ -37367,83 +37718,123 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
-        'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
-        'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.area */
         'contextStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.area[] */
         'contextStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.building */
         'contextStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.building[] */
         'contextStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
         'contextStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'contextStratigraphicUnits.stratigraphicUnit.number'?: number
-        'contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'contextStratigraphicUnits.stratigraphicUnit.site'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'contextStratigraphicUnits.stratigraphicUnit.year'?: number
-        'contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower */
         'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper */
         'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.description */
         'contextStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.interpretation */
         'contextStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[name]'?: 'asc' | 'desc'
-        'order[type]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        type?: string
-        'type[]'?: string[]
-        'exists[description]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: name
-         * @example cafè
-         */
-        name?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number */
+        'contextStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.number[] */
+        'contextStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.site */
+        'contextStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.site[] */
+        'contextStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year */
+        'contextStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description Context contextStratigraphicUnits.stratigraphicUnit.year[] */
+        'contextStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description Context exists[contextStratigraphicUnits.stratigraphicUnit.chronologyLower] */
+        'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Context exists[contextStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
+        'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Context exists[contextStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[contextStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description Context exists[contextStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[contextStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description Context description */
         description?: string
+        /** @description Context exists[description] */
+        'exists[description]'?: boolean
+        /** @description When enabled, filters contexts to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
+        granted?: string
+        /** @description Context name */
+        name?: string
         /**
          * @description Search by name (case insensitive like) if single value, or by site code end AND name (both conditions must match) if value contains dot. Edge cases: ".name" searches only by name, "code." searches only by site code. Format: "siteCode.namePattern"
          * @example TO.fill 90
          */
         search?: string
-        /**
-         * @description Filter sample to only those from sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
-        granted?: string
+        /** @description Context site */
+        site?: string
+        /** @description Context site[] */
+        'site[]'?: string[]
+        /** @description Context type */
+        type?: string
+        /** @description Context type[] */
+        'type[]'?: string[]
+        /** @description Context order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Context order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description Context order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description Context order[type] */
+        'order[type]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -40114,113 +40505,189 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[analyses.analysis.laboratory]'?: boolean
-        'exists[analyses.analysis.responsible]'?: boolean
-        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual analyses.analysis.createdBy.email */
         'analyses.analysis.createdBy.email'?: string
+        /** @description Individual analyses.analysis.createdBy.email[] */
         'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Individual analyses.analysis.identifier */
         'analyses.analysis.identifier'?: string
+        /** @description Individual analyses.analysis.laboratory */
         'analyses.analysis.laboratory'?: string
+        /** @description Individual analyses.analysis.responsible */
         'analyses.analysis.responsible'?: string
+        /** @description Individual analyses.analysis.status */
         'analyses.analysis.status'?: number
+        /** @description Individual analyses.analysis.status[] */
         'analyses.analysis.status[]'?: number[]
-        'analyses.analysis.type'?: string
-        'analyses.analysis.type[]'?: string[]
-        'analyses.analysis.type.code'?: string
-        'analyses.analysis.type.code[]'?: string[]
-        'analyses.analysis.type.group'?: string
-        'analyses.analysis.type.group[]'?: string[]
-        'analyses.analysis.year'?: number
-        'analyses.analysis.year[]'?: number[]
-        'analyses.analysis.year[between]'?: string
-        'analyses.analysis.year[gt]'?: string
-        'analyses.analysis.year[gte]'?: string
-        'analyses.analysis.year[lt]'?: string
-        'analyses.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analyses.analysis.summary
-         * @example cafè
-         */
+        /** @description Individual analyses.analysis.summary */
         'analyses.analysis.summary'?: string
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Individual analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Individual analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Individual analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Individual analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Individual analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Individual analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Individual exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Individual exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Individual exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description Individual stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description Individual stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description Individual stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Individual stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Individual stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Individual stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Individual stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        'order[sex.id]'?: 'asc' | 'desc'
-        'order[age.id]'?: 'asc' | 'desc'
-        'analyses.summary'?: string
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Individual stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Individual stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Individual stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Individual stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual age */
         age?: string
+        /** @description Individual age[] */
         'age[]'?: string[]
-        sex?: string
-        'sex[]'?: string[]
-        identifier?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'exists[analyses]'?: boolean
-        'exists[analyses.summary]'?: boolean
+        /** @description Individual analyses.summary */
+        'analyses.summary'?: string
+        /** @description Individual exists[age] */
         'exists[age]'?: boolean
-        'exists[sex]'?: boolean
+        /** @description Individual exists[analyses] */
+        'exists[analyses]'?: boolean
+        /** @description Individual exists[analyses.summary] */
+        'exists[analyses.summary]'?: boolean
+        /** @description Individual exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
-        notes?: string
-        /**
-         * @description Filter entries to only those from SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Individual exists[sex] */
+        'exists[sex]'?: boolean
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Individual identifier */
+        identifier?: string
+        /** @description Individual notes */
+        notes?: string
         search?: string
+        /** @description Individual sex */
+        sex?: string
+        /** @description Individual sex[] */
+        'sex[]'?: string[]
+        /** @description Individual stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Individual stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Individual order[age.id] */
+        'order[age.id]'?: 'asc' | 'desc'
+        /** @description Individual order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Individual order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description Individual order[sex.id] */
+        'order[sex.id]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
       }
       header?: never
       path: {
@@ -40252,113 +40719,189 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[analyses.analysis.laboratory]'?: boolean
-        'exists[analyses.analysis.responsible]'?: boolean
-        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual analyses.analysis.createdBy.email */
         'analyses.analysis.createdBy.email'?: string
+        /** @description Individual analyses.analysis.createdBy.email[] */
         'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Individual analyses.analysis.identifier */
         'analyses.analysis.identifier'?: string
+        /** @description Individual analyses.analysis.laboratory */
         'analyses.analysis.laboratory'?: string
+        /** @description Individual analyses.analysis.responsible */
         'analyses.analysis.responsible'?: string
+        /** @description Individual analyses.analysis.status */
         'analyses.analysis.status'?: number
+        /** @description Individual analyses.analysis.status[] */
         'analyses.analysis.status[]'?: number[]
-        'analyses.analysis.type'?: string
-        'analyses.analysis.type[]'?: string[]
-        'analyses.analysis.type.code'?: string
-        'analyses.analysis.type.code[]'?: string[]
-        'analyses.analysis.type.group'?: string
-        'analyses.analysis.type.group[]'?: string[]
-        'analyses.analysis.year'?: number
-        'analyses.analysis.year[]'?: number[]
-        'analyses.analysis.year[between]'?: string
-        'analyses.analysis.year[gt]'?: string
-        'analyses.analysis.year[gte]'?: string
-        'analyses.analysis.year[lt]'?: string
-        'analyses.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analyses.analysis.summary
-         * @example cafè
-         */
+        /** @description Individual analyses.analysis.summary */
         'analyses.analysis.summary'?: string
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Individual analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Individual analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Individual analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Individual analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Individual analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Individual analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Individual exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Individual exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Individual exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description Individual stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description Individual stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description Individual stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Individual stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Individual stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Individual stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Individual stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        'order[sex.id]'?: 'asc' | 'desc'
-        'order[age.id]'?: 'asc' | 'desc'
-        'analyses.summary'?: string
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Individual stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Individual stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Individual stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Individual stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual age */
         age?: string
+        /** @description Individual age[] */
         'age[]'?: string[]
-        sex?: string
-        'sex[]'?: string[]
-        identifier?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'exists[analyses]'?: boolean
-        'exists[analyses.summary]'?: boolean
+        /** @description Individual analyses.summary */
+        'analyses.summary'?: string
+        /** @description Individual exists[age] */
         'exists[age]'?: boolean
-        'exists[sex]'?: boolean
+        /** @description Individual exists[analyses] */
+        'exists[analyses]'?: boolean
+        /** @description Individual exists[analyses.summary] */
+        'exists[analyses.summary]'?: boolean
+        /** @description Individual exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
-        notes?: string
-        /**
-         * @description Filter entries to only those from SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Individual exists[sex] */
+        'exists[sex]'?: boolean
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Individual identifier */
+        identifier?: string
+        /** @description Individual notes */
+        notes?: string
         search?: string
+        /** @description Individual sex */
+        sex?: string
+        /** @description Individual sex[] */
+        'sex[]'?: string[]
+        /** @description Individual stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Individual stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Individual order[age.id] */
+        'order[age.id]'?: 'asc' | 'desc'
+        /** @description Individual order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Individual order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description Individual order[sex.id] */
+        'order[sex.id]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -40594,113 +41137,189 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[analyses.analysis.laboratory]'?: boolean
-        'exists[analyses.analysis.responsible]'?: boolean
-        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual analyses.analysis.createdBy.email */
         'analyses.analysis.createdBy.email'?: string
+        /** @description Individual analyses.analysis.createdBy.email[] */
         'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Individual analyses.analysis.identifier */
         'analyses.analysis.identifier'?: string
+        /** @description Individual analyses.analysis.laboratory */
         'analyses.analysis.laboratory'?: string
+        /** @description Individual analyses.analysis.responsible */
         'analyses.analysis.responsible'?: string
+        /** @description Individual analyses.analysis.status */
         'analyses.analysis.status'?: number
+        /** @description Individual analyses.analysis.status[] */
         'analyses.analysis.status[]'?: number[]
-        'analyses.analysis.type'?: string
-        'analyses.analysis.type[]'?: string[]
-        'analyses.analysis.type.code'?: string
-        'analyses.analysis.type.code[]'?: string[]
-        'analyses.analysis.type.group'?: string
-        'analyses.analysis.type.group[]'?: string[]
-        'analyses.analysis.year'?: number
-        'analyses.analysis.year[]'?: number[]
-        'analyses.analysis.year[between]'?: string
-        'analyses.analysis.year[gt]'?: string
-        'analyses.analysis.year[gte]'?: string
-        'analyses.analysis.year[lt]'?: string
-        'analyses.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analyses.analysis.summary
-         * @example cafè
-         */
+        /** @description Individual analyses.analysis.summary */
         'analyses.analysis.summary'?: string
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Individual analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Individual analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Individual analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Individual analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Individual analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Individual analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Individual exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Individual exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Individual exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description Individual stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description Individual stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description Individual stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Individual stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Individual stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Individual stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Individual stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        'order[sex.id]'?: 'asc' | 'desc'
-        'order[age.id]'?: 'asc' | 'desc'
-        'analyses.summary'?: string
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Individual stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Individual stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Individual stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Individual stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual age */
         age?: string
+        /** @description Individual age[] */
         'age[]'?: string[]
-        sex?: string
-        'sex[]'?: string[]
-        identifier?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'exists[analyses]'?: boolean
-        'exists[analyses.summary]'?: boolean
+        /** @description Individual analyses.summary */
+        'analyses.summary'?: string
+        /** @description Individual exists[age] */
         'exists[age]'?: boolean
-        'exists[sex]'?: boolean
+        /** @description Individual exists[analyses] */
+        'exists[analyses]'?: boolean
+        /** @description Individual exists[analyses.summary] */
+        'exists[analyses.summary]'?: boolean
+        /** @description Individual exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
-        notes?: string
-        /**
-         * @description Filter entries to only those from SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Individual exists[sex] */
+        'exists[sex]'?: boolean
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Individual identifier */
+        identifier?: string
+        /** @description Individual notes */
+        notes?: string
         search?: string
+        /** @description Individual sex */
+        sex?: string
+        /** @description Individual sex[] */
+        'sex[]'?: string[]
+        /** @description Individual stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Individual stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Individual order[age.id] */
+        'order[age.id]'?: 'asc' | 'desc'
+        /** @description Individual order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Individual order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description Individual order[sex.id] */
+        'order[sex.id]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
       }
       header?: never
       path: {
@@ -40730,112 +41349,189 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'exists[analyses.analysis.laboratory]'?: boolean
-        'exists[analyses.analysis.responsible]'?: boolean
-        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual analyses.analysis.createdBy.email */
         'analyses.analysis.createdBy.email'?: string
+        /** @description Individual analyses.analysis.createdBy.email[] */
         'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Individual analyses.analysis.identifier */
         'analyses.analysis.identifier'?: string
+        /** @description Individual analyses.analysis.laboratory */
         'analyses.analysis.laboratory'?: string
+        /** @description Individual analyses.analysis.responsible */
         'analyses.analysis.responsible'?: string
+        /** @description Individual analyses.analysis.status */
         'analyses.analysis.status'?: number
+        /** @description Individual analyses.analysis.status[] */
         'analyses.analysis.status[]'?: number[]
-        'analyses.analysis.type'?: string
-        'analyses.analysis.type[]'?: string[]
-        'analyses.analysis.type.code'?: string
-        'analyses.analysis.type.code[]'?: string[]
-        'analyses.analysis.type.group'?: string
-        'analyses.analysis.type.group[]'?: string[]
-        'analyses.analysis.year'?: number
-        'analyses.analysis.year[]'?: number[]
-        'analyses.analysis.year[between]'?: string
-        'analyses.analysis.year[gt]'?: string
-        'analyses.analysis.year[gte]'?: string
-        'analyses.analysis.year[lt]'?: string
-        'analyses.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analyses.analysis.summary
-         * @example cafè
-         */
+        /** @description Individual analyses.analysis.summary */
         'analyses.analysis.summary'?: string
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Individual analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Individual analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Individual analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Individual analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Individual analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Individual analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Individual exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Individual exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Individual exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description Individual stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description Individual stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description Individual stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Individual stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Individual stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Individual stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Individual stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        'order[sex.id]'?: 'asc' | 'desc'
-        'order[age.id]'?: 'asc' | 'desc'
-        'analyses.summary'?: string
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Individual stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Individual stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Individual stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Individual stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual age */
         age?: string
+        /** @description Individual age[] */
         'age[]'?: string[]
-        sex?: string
-        'sex[]'?: string[]
-        identifier?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'exists[analyses]'?: boolean
-        'exists[analyses.summary]'?: boolean
+        /** @description Individual analyses.summary */
+        'analyses.summary'?: string
+        /** @description Individual exists[age] */
         'exists[age]'?: boolean
-        'exists[sex]'?: boolean
+        /** @description Individual exists[analyses] */
+        'exists[analyses]'?: boolean
+        /** @description Individual exists[analyses.summary] */
+        'exists[analyses.summary]'?: boolean
+        /** @description Individual exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
-        notes?: string
-        /**
-         * @description Filter entries to only those from SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Individual exists[sex] */
+        'exists[sex]'?: boolean
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Individual identifier */
+        identifier?: string
+        /** @description Individual notes */
+        notes?: string
+        search?: string
+        /** @description Individual sex */
+        sex?: string
+        /** @description Individual sex[] */
+        'sex[]'?: string[]
+        /** @description Individual stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Individual stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Individual order[age.id] */
+        'order[age.id]'?: 'asc' | 'desc'
+        /** @description Individual order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Individual order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description Individual order[sex.id] */
+        'order[sex.id]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -40869,7 +41565,191 @@ export interface operations {
   }
   api_featuresextent_matchedindividuals_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description Individual analyses.analysis.createdBy.email */
+        'analyses.analysis.createdBy.email'?: string
+        /** @description Individual analyses.analysis.createdBy.email[] */
+        'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Individual analyses.analysis.identifier */
+        'analyses.analysis.identifier'?: string
+        /** @description Individual analyses.analysis.laboratory */
+        'analyses.analysis.laboratory'?: string
+        /** @description Individual analyses.analysis.responsible */
+        'analyses.analysis.responsible'?: string
+        /** @description Individual analyses.analysis.status */
+        'analyses.analysis.status'?: number
+        /** @description Individual analyses.analysis.status[] */
+        'analyses.analysis.status[]'?: number[]
+        /** @description Individual analyses.analysis.summary */
+        'analyses.analysis.summary'?: string
+        /** @description Individual analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Individual analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Individual analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Individual analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Individual analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Individual analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Individual analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Individual exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Individual exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Individual exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyLower] */
+        'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyUpper] */
+        'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual stratigraphicUnit.area */
+        'stratigraphicUnit.area'?: string
+        /** @description Individual stratigraphicUnit.area[] */
+        'stratigraphicUnit.area[]'?: string[]
+        /** @description Individual stratigraphicUnit.building */
+        'stratigraphicUnit.building'?: string
+        /** @description Individual stratigraphicUnit.building[] */
+        'stratigraphicUnit.building[]'?: string[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description Individual stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description Individual stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Individual stratigraphicUnit.description */
+        'stratigraphicUnit.description'?: string
+        /** @description Individual stratigraphicUnit.interpretation */
+        'stratigraphicUnit.interpretation'?: string
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Individual stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Individual stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Individual stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Individual stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual age */
+        age?: string
+        /** @description Individual age[] */
+        'age[]'?: string[]
+        /** @description Individual analyses.summary */
+        'analyses.summary'?: string
+        /** @description Individual exists[age] */
+        'exists[age]'?: boolean
+        /** @description Individual exists[analyses] */
+        'exists[analyses]'?: boolean
+        /** @description Individual exists[analyses.summary] */
+        'exists[analyses.summary]'?: boolean
+        /** @description Individual exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description Individual exists[sex] */
+        'exists[sex]'?: boolean
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
+        granted?: string
+        /** @description Individual identifier */
+        identifier?: string
+        /** @description Individual notes */
+        notes?: string
+        search?: string
+        /** @description Individual sex */
+        sex?: string
+        /** @description Individual sex[] */
+        'sex[]'?: string[]
+        /** @description Individual stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Individual stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Individual order[age.id] */
+        'order[age.id]'?: 'asc' | 'desc'
+        /** @description Individual order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Individual order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description Individual order[sex.id] */
+        'order[sex.id]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+      }
       header?: never
       path?: never
       cookie?: never
@@ -40903,112 +41783,189 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'exists[analyses.analysis.laboratory]'?: boolean
-        'exists[analyses.analysis.responsible]'?: boolean
-        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual analyses.analysis.createdBy.email */
         'analyses.analysis.createdBy.email'?: string
+        /** @description Individual analyses.analysis.createdBy.email[] */
         'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Individual analyses.analysis.identifier */
         'analyses.analysis.identifier'?: string
+        /** @description Individual analyses.analysis.laboratory */
         'analyses.analysis.laboratory'?: string
+        /** @description Individual analyses.analysis.responsible */
         'analyses.analysis.responsible'?: string
+        /** @description Individual analyses.analysis.status */
         'analyses.analysis.status'?: number
+        /** @description Individual analyses.analysis.status[] */
         'analyses.analysis.status[]'?: number[]
-        'analyses.analysis.type'?: string
-        'analyses.analysis.type[]'?: string[]
-        'analyses.analysis.type.code'?: string
-        'analyses.analysis.type.code[]'?: string[]
-        'analyses.analysis.type.group'?: string
-        'analyses.analysis.type.group[]'?: string[]
-        'analyses.analysis.year'?: number
-        'analyses.analysis.year[]'?: number[]
-        'analyses.analysis.year[between]'?: string
-        'analyses.analysis.year[gt]'?: string
-        'analyses.analysis.year[gte]'?: string
-        'analyses.analysis.year[lt]'?: string
-        'analyses.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analyses.analysis.summary
-         * @example cafè
-         */
+        /** @description Individual analyses.analysis.summary */
         'analyses.analysis.summary'?: string
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Individual analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Individual analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Individual analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Individual analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Individual analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Individual analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Individual exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Individual exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Individual exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description Individual stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description Individual stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description Individual stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Individual stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Individual stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Individual stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Individual stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        'order[sex.id]'?: 'asc' | 'desc'
-        'order[age.id]'?: 'asc' | 'desc'
-        'analyses.summary'?: string
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Individual stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Individual stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Individual stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Individual stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual age */
         age?: string
+        /** @description Individual age[] */
         'age[]'?: string[]
-        sex?: string
-        'sex[]'?: string[]
-        identifier?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'exists[analyses]'?: boolean
-        'exists[analyses.summary]'?: boolean
+        /** @description Individual analyses.summary */
+        'analyses.summary'?: string
+        /** @description Individual exists[age] */
         'exists[age]'?: boolean
-        'exists[sex]'?: boolean
+        /** @description Individual exists[analyses] */
+        'exists[analyses]'?: boolean
+        /** @description Individual exists[analyses.summary] */
+        'exists[analyses.summary]'?: boolean
+        /** @description Individual exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
-        notes?: string
-        /**
-         * @description Filter entries to only those from SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Individual exists[sex] */
+        'exists[sex]'?: boolean
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Individual identifier */
+        identifier?: string
+        /** @description Individual notes */
+        notes?: string
+        search?: string
+        /** @description Individual sex */
+        sex?: string
+        /** @description Individual sex[] */
+        'sex[]'?: string[]
+        /** @description Individual stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Individual stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Individual order[age.id] */
+        'order[age.id]'?: 'asc' | 'desc'
+        /** @description Individual order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Individual order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description Individual order[sex.id] */
+        'order[sex.id]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -41030,7 +41987,191 @@ export interface operations {
   }
   api_featuresnumber_matchedindividuals_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description Individual analyses.analysis.createdBy.email */
+        'analyses.analysis.createdBy.email'?: string
+        /** @description Individual analyses.analysis.createdBy.email[] */
+        'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Individual analyses.analysis.identifier */
+        'analyses.analysis.identifier'?: string
+        /** @description Individual analyses.analysis.laboratory */
+        'analyses.analysis.laboratory'?: string
+        /** @description Individual analyses.analysis.responsible */
+        'analyses.analysis.responsible'?: string
+        /** @description Individual analyses.analysis.status */
+        'analyses.analysis.status'?: number
+        /** @description Individual analyses.analysis.status[] */
+        'analyses.analysis.status[]'?: number[]
+        /** @description Individual analyses.analysis.summary */
+        'analyses.analysis.summary'?: string
+        /** @description Individual analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Individual analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Individual analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Individual analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Individual analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Individual analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Individual analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Individual analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Individual exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Individual exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Individual exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyLower] */
+        'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.chronologyUpper] */
+        'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Individual exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Individual stratigraphicUnit.area */
+        'stratigraphicUnit.area'?: string
+        /** @description Individual stratigraphicUnit.area[] */
+        'stratigraphicUnit.area[]'?: string[]
+        /** @description Individual stratigraphicUnit.building */
+        'stratigraphicUnit.building'?: string
+        /** @description Individual stratigraphicUnit.building[] */
+        'stratigraphicUnit.building[]'?: string[]
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description Individual stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Individual stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description Individual stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Individual stratigraphicUnit.description */
+        'stratigraphicUnit.description'?: string
+        /** @description Individual stratigraphicUnit.interpretation */
+        'stratigraphicUnit.interpretation'?: string
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Individual stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Individual stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Individual stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Individual stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Individual stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Individual stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Individual age */
+        age?: string
+        /** @description Individual age[] */
+        'age[]'?: string[]
+        /** @description Individual analyses.summary */
+        'analyses.summary'?: string
+        /** @description Individual exists[age] */
+        'exists[age]'?: boolean
+        /** @description Individual exists[analyses] */
+        'exists[analyses]'?: boolean
+        /** @description Individual exists[analyses.summary] */
+        'exists[analyses.summary]'?: boolean
+        /** @description Individual exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description Individual exists[sex] */
+        'exists[sex]'?: boolean
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
+        granted?: string
+        /** @description Individual identifier */
+        identifier?: string
+        /** @description Individual notes */
+        notes?: string
+        search?: string
+        /** @description Individual sex */
+        sex?: string
+        /** @description Individual sex[] */
+        'sex[]'?: string[]
+        /** @description Individual stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Individual stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Individual order[age.id] */
+        'order[age.id]'?: 'asc' | 'desc'
+        /** @description Individual order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Individual order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description Individual order[sex.id] */
+        'order[sex.id]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Individual order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+      }
       header?: never
       path?: never
       cookie?: never
@@ -41984,41 +43125,97 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[mimeType]'?: 'asc' | 'desc'
-        'order[originalFilename]'?: 'asc' | 'desc'
-        'order[public]'?: 'asc' | 'desc'
-        'order[sha256]'?: 'asc' | 'desc'
-        'order[type.group]'?: 'asc' | 'desc'
-        'order[type.value]'?: 'asc' | 'desc'
-        'order[size]'?: 'asc' | 'desc'
-        'order[description]'?: 'asc' | 'desc'
-        'order[uploadedBy.email]'?: 'asc' | 'desc'
-        'order[uploadDate]'?: 'asc' | 'desc'
-        sha256?: string
-        'sha256[]'?: string[]
-        originalFilename?: string
-        mimeType?: string
-        'type.group'?: string
-        'type.group[]'?: string[]
-        type?: string
-        'type[]'?: string[]
+        /** @description MediaObject description */
         description?: string
-        'uploadedBy.email'?: string
-        uploadDate?: string
-        'uploadDate[]'?: string
-        public?: boolean
-        'size[between]'?: string
-        'size[gt]'?: string
-        'size[gte]'?: string
-        'size[lt]'?: string
-        'size[lte]'?: string
-        'uploadDate[between]'?: string
-        'uploadDate[gt]'?: string
-        'uploadDate[gte]'?: string
-        'uploadDate[lt]'?: string
-        'uploadDate[lte]'?: string
+        /** @description MediaObject exists[description] */
         'exists[description]'?: boolean
+        /** @description MediaObject mimeType */
+        mimeType?: string
+        /** @description MediaObject originalFilename */
+        originalFilename?: string
+        /** @description MediaObject public */
+        public?: ('true' | 'false') | (0 | 1)
+        /** @description MediaObject sha256 */
+        sha256?: string
+        /** @description MediaObject sha256[] */
+        'sha256[]'?: string[]
+        /** @description MediaObject size */
+        size?: number
+        /** @description MediaObject size */
+        'size[gt]'?: number
+        /** @description MediaObject size */
+        'size[gte]'?: number
+        /** @description MediaObject size */
+        'size[lt]'?: number
+        /** @description MediaObject size */
+        'size[lte]'?: number
+        /** @description MediaObject size */
+        'size[ne]'?: number
+        /** @description MediaObject size */
+        'size[between]'?: string
+        /** @description MediaObject size[] */
+        'size[]'?: number[]
+        /** @description MediaObject type */
+        type?: string
+        /** @description MediaObject type[] */
+        'type[]'?: string[]
+        /** @description MediaObject type.group */
+        'type.group'?: string
+        /** @description MediaObject type.group[] */
+        'type.group[]'?: string[]
+        /** @description MediaObject uploadDate */
+        uploadDate?: string
+        /**
+         * @deprecated
+         * @description MediaObject uploadDate
+         */
+        'uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description MediaObject uploadDate
+         */
+        'uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description MediaObject uploadDate
+         */
+        'uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description MediaObject uploadDate
+         */
+        'uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description MediaObject uploadDate
+         */
+        'uploadDate[ne]'?: string
+        /** @description MediaObject uploadDate[] */
+        'uploadDate[]'?: string[]
+        /** @description MediaObject uploadedBy.email */
+        'uploadedBy.email'?: string
+        /** @description MediaObject order[description] */
+        'order[description]'?: 'asc' | 'desc'
+        /** @description MediaObject order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description MediaObject order[mimeType] */
+        'order[mimeType]'?: 'asc' | 'desc'
+        /** @description MediaObject order[originalFilename] */
+        'order[originalFilename]'?: 'asc' | 'desc'
+        /** @description MediaObject order[public] */
+        'order[public]'?: 'asc' | 'desc'
+        /** @description MediaObject order[sha256] */
+        'order[sha256]'?: 'asc' | 'desc'
+        /** @description MediaObject order[size] */
+        'order[size]'?: 'asc' | 'desc'
+        /** @description MediaObject order[type.group] */
+        'order[type.group]'?: 'asc' | 'desc'
+        /** @description MediaObject order[type.value] */
+        'order[type.value]'?: 'asc' | 'desc'
+        /** @description MediaObject order[uploadDate] */
+        'order[uploadDate]'?: 'asc' | 'desc'
+        /** @description MediaObject order[uploadedBy.email] */
+        'order[uploadedBy.email]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -43833,68 +45030,114 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        identifier?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit identifier */
+        identifier?: string
+        /** @description MicrostratigraphicUnit notes */
         notes?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
       }
       header?: never
       path: {
@@ -43926,68 +45169,114 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        identifier?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit identifier */
+        identifier?: string
+        /** @description MicrostratigraphicUnit notes */
         notes?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -44223,68 +45512,114 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        identifier?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit identifier */
+        identifier?: string
+        /** @description MicrostratigraphicUnit notes */
         notes?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
       }
       header?: never
       path: {
@@ -44316,68 +45651,114 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        identifier?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit identifier */
+        identifier?: string
+        /** @description MicrostratigraphicUnit notes */
         notes?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
       }
       header?: never
       path: {
@@ -44407,68 +45788,114 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        identifier?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit identifier */
+        identifier?: string
+        /** @description MicrostratigraphicUnit notes */
         notes?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -44502,7 +45929,116 @@ export interface operations {
   }
   api_featuresextent_matchedmicrostratigraphic_units_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyLower] */
+        'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyUpper] */
+        'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area */
+        'stratigraphicUnit.area'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area[] */
+        'stratigraphicUnit.area[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building */
+        'stratigraphicUnit.building'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building[] */
+        'stratigraphicUnit.building[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.description */
+        'stratigraphicUnit.description'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.interpretation */
+        'stratigraphicUnit.interpretation'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description MicrostratigraphicUnit identifier */
+        identifier?: string
+        /** @description MicrostratigraphicUnit notes */
+        notes?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+      }
       header?: never
       path?: never
       cookie?: never
@@ -44536,68 +46072,114 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[identifier]'?: 'asc' | 'desc'
-        identifier?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit exists[notes] */
         'exists[notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: notes
-         * @example cafè
-         */
+        /** @description MicrostratigraphicUnit identifier */
+        identifier?: string
+        /** @description MicrostratigraphicUnit notes */
         notes?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -44619,7 +46201,116 @@ export interface operations {
   }
   api_featuresnumber_matchedmicrostratigraphic_units_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyLower] */
+        'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.chronologyUpper] */
+        'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description MicrostratigraphicUnit exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area */
+        'stratigraphicUnit.area'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.area[] */
+        'stratigraphicUnit.area[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building */
+        'stratigraphicUnit.building'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.building[] */
+        'stratigraphicUnit.building[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.description */
+        'stratigraphicUnit.description'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.interpretation */
+        'stratigraphicUnit.interpretation'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description MicrostratigraphicUnit exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description MicrostratigraphicUnit identifier */
+        identifier?: string
+        /** @description MicrostratigraphicUnit notes */
+        notes?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description MicrostratigraphicUnit stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description MicrostratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[identifier] */
+        'order[identifier]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description MicrostratigraphicUnit order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+      }
       header?: never
       path?: never
       cookie?: never
@@ -44655,93 +46346,191 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description PaleoclimateSample exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[length]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[temperatureRecord]'?: 'asc' | 'desc'
-        'order[precipitationRecord]'?: 'asc' | 'desc'
-        'order[stableIsotopes]'?: 'asc' | 'desc'
-        'order[traceElements]'?: 'asc' | 'desc'
-        'order[petrographicDescriptions]'?: 'asc' | 'desc'
-        'order[fluidInclusions]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        number?: number
-        'number[]'?: number[]
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description PaleoclimateSample chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        length?: number
-        'length[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description PaleoclimateSample chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description PaleoclimateSample chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description PaleoclimateSample chronologyUpper */
+        chronologyUpper?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        'length[between]'?: string
-        'length[gt]'?: string
-        'length[gte]'?: string
-        'length[lt]'?: string
-        'length[lte]'?: string
-        temperatureRecord?: boolean
-        precipitationRecord?: boolean
-        stableIsotopes?: boolean
-        traceElements?: boolean
-        petrographicDescriptions?: boolean
-        fluidInclusions?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description PaleoclimateSample chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description PaleoclimateSample description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
-        interpretation?: string
+        /** @description PaleoclimateSample exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description PaleoclimateSample exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description PaleoclimateSample exists[description] */
         'exists[description]'?: boolean
+        /** @description PaleoclimateSample exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description PaleoclimateSample fluidInclusions */
+        fluidInclusions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample length */
+        length?: number
+        /** @description PaleoclimateSample length */
+        'length[gt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[gte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[ne]'?: number
+        /** @description PaleoclimateSample length */
+        'length[between]'?: string
+        /** @description PaleoclimateSample length[] */
+        'length[]'?: number[]
+        /** @description PaleoclimateSample number */
+        number?: number
+        /** @description PaleoclimateSample number */
+        'number[gt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[gte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[ne]'?: number
+        /** @description PaleoclimateSample number */
+        'number[between]'?: string
+        /** @description PaleoclimateSample number[] */
+        'number[]'?: number[]
+        /** @description PaleoclimateSample order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[fluidInclusions] */
+        'order[fluidInclusions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[length] */
+        'order[length]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[petrographicDescriptions] */
+        'order[petrographicDescriptions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[precipitationRecord] */
+        'order[precipitationRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[stableIsotopes] */
+        'order[stableIsotopes]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[temperatureRecord] */
+        'order[temperatureRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[traceElements] */
+        'order[traceElements]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample petrographicDescriptions */
+        petrographicDescriptions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample precipitationRecord */
+        precipitationRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample site */
+        site?: string
+        /** @description PaleoclimateSample site[] */
+        'site[]'?: string[]
+        /** @description PaleoclimateSample stableIsotopes */
+        stableIsotopes?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample temperatureRecord */
+        temperatureRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample traceElements */
+        traceElements?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path?: never
@@ -44943,93 +46732,191 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description PaleoclimateSample exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[length]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[temperatureRecord]'?: 'asc' | 'desc'
-        'order[precipitationRecord]'?: 'asc' | 'desc'
-        'order[stableIsotopes]'?: 'asc' | 'desc'
-        'order[traceElements]'?: 'asc' | 'desc'
-        'order[petrographicDescriptions]'?: 'asc' | 'desc'
-        'order[fluidInclusions]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        number?: number
-        'number[]'?: number[]
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description PaleoclimateSample chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        length?: number
-        'length[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description PaleoclimateSample chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description PaleoclimateSample chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description PaleoclimateSample chronologyUpper */
+        chronologyUpper?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        'length[between]'?: string
-        'length[gt]'?: string
-        'length[gte]'?: string
-        'length[lt]'?: string
-        'length[lte]'?: string
-        temperatureRecord?: boolean
-        precipitationRecord?: boolean
-        stableIsotopes?: boolean
-        traceElements?: boolean
-        petrographicDescriptions?: boolean
-        fluidInclusions?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description PaleoclimateSample chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description PaleoclimateSample description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
-        interpretation?: string
+        /** @description PaleoclimateSample exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description PaleoclimateSample exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description PaleoclimateSample exists[description] */
         'exists[description]'?: boolean
+        /** @description PaleoclimateSample exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description PaleoclimateSample fluidInclusions */
+        fluidInclusions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample length */
+        length?: number
+        /** @description PaleoclimateSample length */
+        'length[gt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[gte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[ne]'?: number
+        /** @description PaleoclimateSample length */
+        'length[between]'?: string
+        /** @description PaleoclimateSample length[] */
+        'length[]'?: number[]
+        /** @description PaleoclimateSample number */
+        number?: number
+        /** @description PaleoclimateSample number */
+        'number[gt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[gte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[ne]'?: number
+        /** @description PaleoclimateSample number */
+        'number[between]'?: string
+        /** @description PaleoclimateSample number[] */
+        'number[]'?: number[]
+        /** @description PaleoclimateSample order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[fluidInclusions] */
+        'order[fluidInclusions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[length] */
+        'order[length]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[petrographicDescriptions] */
+        'order[petrographicDescriptions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[precipitationRecord] */
+        'order[precipitationRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[stableIsotopes] */
+        'order[stableIsotopes]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[temperatureRecord] */
+        'order[temperatureRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[traceElements] */
+        'order[traceElements]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample petrographicDescriptions */
+        petrographicDescriptions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample precipitationRecord */
+        precipitationRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample site */
+        site?: string
+        /** @description PaleoclimateSample site[] */
+        'site[]'?: string[]
+        /** @description PaleoclimateSample stableIsotopes */
+        stableIsotopes?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample temperatureRecord */
+        temperatureRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample traceElements */
+        traceElements?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path: {
@@ -45059,93 +46946,191 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description PaleoclimateSample exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[length]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[temperatureRecord]'?: 'asc' | 'desc'
-        'order[precipitationRecord]'?: 'asc' | 'desc'
-        'order[stableIsotopes]'?: 'asc' | 'desc'
-        'order[traceElements]'?: 'asc' | 'desc'
-        'order[petrographicDescriptions]'?: 'asc' | 'desc'
-        'order[fluidInclusions]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        number?: number
-        'number[]'?: number[]
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description PaleoclimateSample chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        length?: number
-        'length[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description PaleoclimateSample chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description PaleoclimateSample chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description PaleoclimateSample chronologyUpper */
+        chronologyUpper?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        'length[between]'?: string
-        'length[gt]'?: string
-        'length[gte]'?: string
-        'length[lt]'?: string
-        'length[lte]'?: string
-        temperatureRecord?: boolean
-        precipitationRecord?: boolean
-        stableIsotopes?: boolean
-        traceElements?: boolean
-        petrographicDescriptions?: boolean
-        fluidInclusions?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description PaleoclimateSample chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description PaleoclimateSample description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
-        interpretation?: string
+        /** @description PaleoclimateSample exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description PaleoclimateSample exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description PaleoclimateSample exists[description] */
         'exists[description]'?: boolean
+        /** @description PaleoclimateSample exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description PaleoclimateSample fluidInclusions */
+        fluidInclusions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample length */
+        length?: number
+        /** @description PaleoclimateSample length */
+        'length[gt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[gte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[ne]'?: number
+        /** @description PaleoclimateSample length */
+        'length[between]'?: string
+        /** @description PaleoclimateSample length[] */
+        'length[]'?: number[]
+        /** @description PaleoclimateSample number */
+        number?: number
+        /** @description PaleoclimateSample number */
+        'number[gt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[gte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[ne]'?: number
+        /** @description PaleoclimateSample number */
+        'number[between]'?: string
+        /** @description PaleoclimateSample number[] */
+        'number[]'?: number[]
+        /** @description PaleoclimateSample order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[fluidInclusions] */
+        'order[fluidInclusions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[length] */
+        'order[length]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[petrographicDescriptions] */
+        'order[petrographicDescriptions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[precipitationRecord] */
+        'order[precipitationRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[stableIsotopes] */
+        'order[stableIsotopes]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[temperatureRecord] */
+        'order[temperatureRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[traceElements] */
+        'order[traceElements]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample petrographicDescriptions */
+        petrographicDescriptions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample precipitationRecord */
+        precipitationRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample site */
+        site?: string
+        /** @description PaleoclimateSample site[] */
+        'site[]'?: string[]
+        /** @description PaleoclimateSample stableIsotopes */
+        stableIsotopes?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample temperatureRecord */
+        temperatureRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample traceElements */
+        traceElements?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path?: never
@@ -45179,7 +47164,193 @@ export interface operations {
   }
   api_featuresextent_matchedpaleoclimate_samples_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description PaleoclimateSample exists[mediaObjects.mediaObject.description] */
+        'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description PaleoclimateSample mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description PaleoclimateSample chronologyLower */
+        chronologyLower?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description PaleoclimateSample chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description PaleoclimateSample chronologyUpper */
+        chronologyUpper?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description PaleoclimateSample chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description PaleoclimateSample description */
+        description?: string
+        /** @description PaleoclimateSample exists[chronologyLower] */
+        'exists[chronologyLower]'?: boolean
+        /** @description PaleoclimateSample exists[chronologyUpper] */
+        'exists[chronologyUpper]'?: boolean
+        /** @description PaleoclimateSample exists[description] */
+        'exists[description]'?: boolean
+        /** @description PaleoclimateSample exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description PaleoclimateSample fluidInclusions */
+        fluidInclusions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample length */
+        length?: number
+        /** @description PaleoclimateSample length */
+        'length[gt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[gte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[ne]'?: number
+        /** @description PaleoclimateSample length */
+        'length[between]'?: string
+        /** @description PaleoclimateSample length[] */
+        'length[]'?: number[]
+        /** @description PaleoclimateSample number */
+        number?: number
+        /** @description PaleoclimateSample number */
+        'number[gt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[gte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[ne]'?: number
+        /** @description PaleoclimateSample number */
+        'number[between]'?: string
+        /** @description PaleoclimateSample number[] */
+        'number[]'?: number[]
+        /** @description PaleoclimateSample order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[fluidInclusions] */
+        'order[fluidInclusions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[length] */
+        'order[length]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[petrographicDescriptions] */
+        'order[petrographicDescriptions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[precipitationRecord] */
+        'order[precipitationRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[stableIsotopes] */
+        'order[stableIsotopes]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[temperatureRecord] */
+        'order[temperatureRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[traceElements] */
+        'order[traceElements]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample petrographicDescriptions */
+        petrographicDescriptions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample precipitationRecord */
+        precipitationRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample site */
+        site?: string
+        /** @description PaleoclimateSample site[] */
+        'site[]'?: string[]
+        /** @description PaleoclimateSample stableIsotopes */
+        stableIsotopes?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample temperatureRecord */
+        temperatureRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample traceElements */
+        traceElements?: ('true' | 'false') | (0 | 1)
+      }
       header?: never
       path?: never
       cookie?: never
@@ -45210,7 +47381,193 @@ export interface operations {
   }
   api_featuresnumber_matchedpaleoclimate_samples_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description PaleoclimateSample exists[mediaObjects.mediaObject.description] */
+        'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description PaleoclimateSample mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description PaleoclimateSample chronologyLower */
+        chronologyLower?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description PaleoclimateSample chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description PaleoclimateSample chronologyUpper */
+        chronologyUpper?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description PaleoclimateSample chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description PaleoclimateSample description */
+        description?: string
+        /** @description PaleoclimateSample exists[chronologyLower] */
+        'exists[chronologyLower]'?: boolean
+        /** @description PaleoclimateSample exists[chronologyUpper] */
+        'exists[chronologyUpper]'?: boolean
+        /** @description PaleoclimateSample exists[description] */
+        'exists[description]'?: boolean
+        /** @description PaleoclimateSample exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description PaleoclimateSample fluidInclusions */
+        fluidInclusions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample length */
+        length?: number
+        /** @description PaleoclimateSample length */
+        'length[gt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[gte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[ne]'?: number
+        /** @description PaleoclimateSample length */
+        'length[between]'?: string
+        /** @description PaleoclimateSample length[] */
+        'length[]'?: number[]
+        /** @description PaleoclimateSample number */
+        number?: number
+        /** @description PaleoclimateSample number */
+        'number[gt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[gte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[ne]'?: number
+        /** @description PaleoclimateSample number */
+        'number[between]'?: string
+        /** @description PaleoclimateSample number[] */
+        'number[]'?: number[]
+        /** @description PaleoclimateSample order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[fluidInclusions] */
+        'order[fluidInclusions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[length] */
+        'order[length]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[petrographicDescriptions] */
+        'order[petrographicDescriptions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[precipitationRecord] */
+        'order[precipitationRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[stableIsotopes] */
+        'order[stableIsotopes]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[temperatureRecord] */
+        'order[temperatureRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[traceElements] */
+        'order[traceElements]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample petrographicDescriptions */
+        petrographicDescriptions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample precipitationRecord */
+        precipitationRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample site */
+        site?: string
+        /** @description PaleoclimateSample site[] */
+        'site[]'?: string[]
+        /** @description PaleoclimateSample stableIsotopes */
+        stableIsotopes?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample temperatureRecord */
+        temperatureRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample traceElements */
+        traceElements?: ('true' | 'false') | (0 | 1)
+      }
       header?: never
       path?: never
       cookie?: never
@@ -45244,93 +47601,191 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description PaleoclimateSample exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[length]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[temperatureRecord]'?: 'asc' | 'desc'
-        'order[precipitationRecord]'?: 'asc' | 'desc'
-        'order[stableIsotopes]'?: 'asc' | 'desc'
-        'order[traceElements]'?: 'asc' | 'desc'
-        'order[petrographicDescriptions]'?: 'asc' | 'desc'
-        'order[fluidInclusions]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        number?: number
-        'number[]'?: number[]
+        /**
+         * @deprecated
+         * @description PaleoclimateSample mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description PaleoclimateSample mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description PaleoclimateSample chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        length?: number
-        'length[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description PaleoclimateSample chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description PaleoclimateSample chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description PaleoclimateSample chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description PaleoclimateSample chronologyUpper */
+        chronologyUpper?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description PaleoclimateSample chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        'length[between]'?: string
-        'length[gt]'?: string
-        'length[gte]'?: string
-        'length[lt]'?: string
-        'length[lte]'?: string
-        temperatureRecord?: boolean
-        precipitationRecord?: boolean
-        stableIsotopes?: boolean
-        traceElements?: boolean
-        petrographicDescriptions?: boolean
-        fluidInclusions?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description PaleoclimateSample chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description PaleoclimateSample description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
-        interpretation?: string
+        /** @description PaleoclimateSample exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description PaleoclimateSample exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description PaleoclimateSample exists[description] */
         'exists[description]'?: boolean
+        /** @description PaleoclimateSample exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description PaleoclimateSample fluidInclusions */
+        fluidInclusions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample length */
+        length?: number
+        /** @description PaleoclimateSample length */
+        'length[gt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[gte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lt]'?: number
+        /** @description PaleoclimateSample length */
+        'length[lte]'?: number
+        /** @description PaleoclimateSample length */
+        'length[ne]'?: number
+        /** @description PaleoclimateSample length */
+        'length[between]'?: string
+        /** @description PaleoclimateSample length[] */
+        'length[]'?: number[]
+        /** @description PaleoclimateSample number */
+        number?: number
+        /** @description PaleoclimateSample number */
+        'number[gt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[gte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lt]'?: number
+        /** @description PaleoclimateSample number */
+        'number[lte]'?: number
+        /** @description PaleoclimateSample number */
+        'number[ne]'?: number
+        /** @description PaleoclimateSample number */
+        'number[between]'?: string
+        /** @description PaleoclimateSample number[] */
+        'number[]'?: number[]
+        /** @description PaleoclimateSample order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[fluidInclusions] */
+        'order[fluidInclusions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[length] */
+        'order[length]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[petrographicDescriptions] */
+        'order[petrographicDescriptions]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[precipitationRecord] */
+        'order[precipitationRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[stableIsotopes] */
+        'order[stableIsotopes]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[temperatureRecord] */
+        'order[temperatureRecord]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample order[traceElements] */
+        'order[traceElements]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSample petrographicDescriptions */
+        petrographicDescriptions?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample precipitationRecord */
+        precipitationRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample site */
+        site?: string
+        /** @description PaleoclimateSample site[] */
+        'site[]'?: string[]
+        /** @description PaleoclimateSample stableIsotopes */
+        stableIsotopes?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample temperatureRecord */
+        temperatureRecord?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSample traceElements */
+        traceElements?: ('true' | 'false') | (0 | 1)
       }
       header?: never
       path?: never
@@ -45357,55 +47812,101 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description PaleoclimateSamplingSite exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[code]'?: 'asc' | 'desc'
-        'order[name]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description PaleoclimateSamplingSite code */
         code?: string
+        /** @description PaleoclimateSamplingSite code[] */
         'code[]'?: string[]
-        region?: string
-        'region[]'?: string[]
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: name
-         * @example cafè
-         */
-        name?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description PaleoclimateSamplingSite description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
-        'region.value'?: string
+        /** @description PaleoclimateSamplingSite exists[description] */
         'exists[description]'?: boolean
+        /** @description PaleoclimateSamplingSite exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description PaleoclimateSamplingSite name */
+        name?: string
+        /** @description PaleoclimateSamplingSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite region */
+        region?: string
+        /** @description PaleoclimateSamplingSite region[] */
+        'region[]'?: string[]
+        /** @description PaleoclimateSamplingSite region.value */
+        'region.value'?: string
         /**
          * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
          * @example me
@@ -45644,55 +48145,101 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description PaleoclimateSamplingSite exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[code]'?: 'asc' | 'desc'
-        'order[name]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description PaleoclimateSamplingSite code */
         code?: string
+        /** @description PaleoclimateSamplingSite code[] */
         'code[]'?: string[]
-        region?: string
-        'region[]'?: string[]
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: name
-         * @example cafè
-         */
-        name?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description PaleoclimateSamplingSite description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
-        'region.value'?: string
+        /** @description PaleoclimateSamplingSite exists[description] */
         'exists[description]'?: boolean
+        /** @description PaleoclimateSamplingSite exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description PaleoclimateSamplingSite name */
+        name?: string
+        /** @description PaleoclimateSamplingSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite region */
+        region?: string
+        /** @description PaleoclimateSamplingSite region[] */
+        'region[]'?: string[]
+        /** @description PaleoclimateSamplingSite region.value */
+        'region.value'?: string
         /**
          * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
          * @example me
@@ -45731,7 +48278,108 @@ export interface operations {
   }
   api_featuresextent_matchedpaleoclimate_sampling_sites_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description PaleoclimateSamplingSite exists[mediaObjects.mediaObject.description] */
+        'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description PaleoclimateSamplingSite code */
+        code?: string
+        /** @description PaleoclimateSamplingSite code[] */
+        'code[]'?: string[]
+        /** @description PaleoclimateSamplingSite description */
+        description?: string
+        /** @description PaleoclimateSamplingSite exists[description] */
+        'exists[description]'?: boolean
+        /** @description PaleoclimateSamplingSite exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description PaleoclimateSamplingSite name */
+        name?: string
+        /** @description PaleoclimateSamplingSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite region */
+        region?: string
+        /** @description PaleoclimateSamplingSite region[] */
+        'region[]'?: string[]
+        /** @description PaleoclimateSamplingSite region.value */
+        'region.value'?: string
+        /**
+         * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
+         * @example me
+         */
+        search?: string
+      }
       header?: never
       path?: never
       cookie?: never
@@ -45762,7 +48410,108 @@ export interface operations {
   }
   api_featuresnumber_matchedpaleoclimate_sampling_sites_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description PaleoclimateSamplingSite exists[mediaObjects.mediaObject.description] */
+        'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description PaleoclimateSamplingSite code */
+        code?: string
+        /** @description PaleoclimateSamplingSite code[] */
+        'code[]'?: string[]
+        /** @description PaleoclimateSamplingSite description */
+        description?: string
+        /** @description PaleoclimateSamplingSite exists[description] */
+        'exists[description]'?: boolean
+        /** @description PaleoclimateSamplingSite exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description PaleoclimateSamplingSite name */
+        name?: string
+        /** @description PaleoclimateSamplingSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite region */
+        region?: string
+        /** @description PaleoclimateSamplingSite region[] */
+        'region[]'?: string[]
+        /** @description PaleoclimateSamplingSite region.value */
+        'region.value'?: string
+        /**
+         * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
+         * @example me
+         */
+        search?: string
+      }
       header?: never
       path?: never
       cookie?: never
@@ -45796,55 +48545,101 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description PaleoclimateSamplingSite exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[code]'?: 'asc' | 'desc'
-        'order[name]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /**
+         * @deprecated
+         * @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description PaleoclimateSamplingSite mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description PaleoclimateSamplingSite code */
         code?: string
+        /** @description PaleoclimateSamplingSite code[] */
         'code[]'?: string[]
-        region?: string
-        'region[]'?: string[]
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: name
-         * @example cafè
-         */
-        name?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description PaleoclimateSamplingSite description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
-        'region.value'?: string
+        /** @description PaleoclimateSamplingSite exists[description] */
         'exists[description]'?: boolean
+        /** @description PaleoclimateSamplingSite exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description PaleoclimateSamplingSite name */
+        name?: string
+        /** @description PaleoclimateSamplingSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+        /** @description PaleoclimateSamplingSite region */
+        region?: string
+        /** @description PaleoclimateSamplingSite region[] */
+        'region[]'?: string[]
+        /** @description PaleoclimateSamplingSite region.value */
+        'region.value'?: string
         /**
          * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
          * @example me
@@ -45876,172 +48671,340 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[analyses.analysis.laboratory]'?: boolean
-        'exists[analyses.analysis.responsible]'?: boolean
-        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery analyses.analysis.createdBy.email */
         'analyses.analysis.createdBy.email'?: string
+        /** @description Pottery analyses.analysis.createdBy.email[] */
         'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Pottery analyses.analysis.identifier */
         'analyses.analysis.identifier'?: string
+        /** @description Pottery analyses.analysis.laboratory */
         'analyses.analysis.laboratory'?: string
+        /** @description Pottery analyses.analysis.responsible */
         'analyses.analysis.responsible'?: string
+        /** @description Pottery analyses.analysis.status */
         'analyses.analysis.status'?: number
+        /** @description Pottery analyses.analysis.status[] */
         'analyses.analysis.status[]'?: number[]
-        'analyses.analysis.type'?: string
-        'analyses.analysis.type[]'?: string[]
-        'analyses.analysis.type.code'?: string
-        'analyses.analysis.type.code[]'?: string[]
-        'analyses.analysis.type.group'?: string
-        'analyses.analysis.type.group[]'?: string[]
-        'analyses.analysis.year'?: number
-        'analyses.analysis.year[]'?: number[]
-        'analyses.analysis.year[between]'?: string
-        'analyses.analysis.year[gt]'?: string
-        'analyses.analysis.year[gte]'?: string
-        'analyses.analysis.year[lt]'?: string
-        'analyses.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analyses.analysis.summary
-         * @example cafè
-         */
+        /** @description Pottery analyses.analysis.summary */
         'analyses.analysis.summary'?: string
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description Pottery analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Pottery analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Pottery analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Pottery analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Pottery analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Pottery analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Pottery analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Pottery exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Pottery exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Pottery exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description Pottery mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description Pottery mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description Pottery mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description Pottery mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description Pottery mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description Pottery mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description Pottery mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description Pottery mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description Pottery exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Pottery stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description Pottery stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description Pottery stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description Pottery stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Pottery stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Pottery stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Pottery stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Pottery stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[inventory]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[culturalContext.id]'?: 'asc' | 'desc'
-        'order[shape.value]'?: 'asc' | 'desc'
-        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
-        'order[functionalForm.value]'?: 'asc' | 'desc'
-        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
-        'order[innerColor]'?: 'asc' | 'desc'
-        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Pottery stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Pottery stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Pottery stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Pottery stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery analyses.summary */
         'analyses.summary'?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'decorations.decoration'?: string
-        'decorations.decoration[]'?: string[]
-        inventory?: string
-        culturalContext?: string
-        'culturalContext[]'?: string[]
+        /** @description Pottery chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        shape?: string
-        'shape[]'?: string[]
-        'functionalForm.functionalGroup'?: string
-        'functionalForm.functionalGroup[]'?: string[]
-        functionalForm?: string
-        'functionalForm[]'?: string[]
-        notes?: string
-        surfaceTreatment?: string
-        'surfaceTreatment[]'?: string[]
-        innerColor?: string
-        outerColor?: string
-        decorationMotif?: string
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description Pottery chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description Pottery chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description Pottery chronologyUpper */
+        chronologyUpper?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description Pottery chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
+        /** @description Pottery chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description Pottery culturalContext */
+        culturalContext?: string
+        /** @description Pottery culturalContext[] */
+        'culturalContext[]'?: string[]
+        /** @description Pottery decorationMotif */
+        decorationMotif?: string
+        /** @description Pottery decorations.decoration */
+        'decorations.decoration'?: string
+        /** @description Pottery decorations.decoration[] */
+        'decorations.decoration[]'?: string[]
+        /** @description Pottery exists[analyses] */
         'exists[analyses]'?: boolean
+        /** @description Pottery exists[analyses.summary] */
         'exists[analyses.summary]'?: boolean
-        'exists[notes]'?: boolean
-        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description Pottery exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
-        'exists[innerColor]'?: boolean
-        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[culturalContext] */
+        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[decorationMotif] */
         'exists[decorationMotif]'?: boolean
-        'exists[shape]'?: boolean
-        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery exists[innerColor] */
+        'exists[innerColor]'?: boolean
+        /** @description Pottery exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
-        /**
-         * @description Filter entries to only those from SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Pottery exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description Pottery exists[outerColor] */
+        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[shape] */
+        'exists[shape]'?: boolean
+        /** @description Pottery exists[surfaceTreatment] */
+        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery functionalForm */
+        functionalForm?: string
+        /** @description Pottery functionalForm[] */
+        'functionalForm[]'?: string[]
+        /** @description Pottery functionalForm.functionalGroup */
+        'functionalForm.functionalGroup'?: string
+        /** @description Pottery functionalForm.functionalGroup[] */
+        'functionalForm.functionalGroup[]'?: string[]
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Pottery innerColor */
+        innerColor?: string
+        /** @description Pottery inventory */
+        inventory?: string
+        /** @description Pottery notes */
+        notes?: string
+        /** @description Pottery order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description Pottery order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description Pottery order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[culturalContext.id] */
+        'order[culturalContext.id]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.functionalGroup.value] */
+        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.value] */
+        'order[functionalForm.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Pottery order[innerColor] */
+        'order[innerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[inventory] */
+        'order[inventory]'?: 'asc' | 'desc'
+        /** @description Pottery order[outerColor] */
+        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[shape.value] */
+        'order[shape.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[surfaceTreatment.value] */
+        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
+        /** @description Pottery outerColor */
+        outerColor?: string
         search?: string
+        /** @description Pottery shape */
+        shape?: string
+        /** @description Pottery shape[] */
+        'shape[]'?: string[]
+        /** @description Pottery stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Pottery stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Pottery surfaceTreatment */
+        surfaceTreatment?: string
+        /** @description Pottery surfaceTreatment[] */
+        'surfaceTreatment[]'?: string[]
       }
       header?: never
       path: {
@@ -46073,172 +49036,340 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[analyses.analysis.laboratory]'?: boolean
-        'exists[analyses.analysis.responsible]'?: boolean
-        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery analyses.analysis.createdBy.email */
         'analyses.analysis.createdBy.email'?: string
+        /** @description Pottery analyses.analysis.createdBy.email[] */
         'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Pottery analyses.analysis.identifier */
         'analyses.analysis.identifier'?: string
+        /** @description Pottery analyses.analysis.laboratory */
         'analyses.analysis.laboratory'?: string
+        /** @description Pottery analyses.analysis.responsible */
         'analyses.analysis.responsible'?: string
+        /** @description Pottery analyses.analysis.status */
         'analyses.analysis.status'?: number
+        /** @description Pottery analyses.analysis.status[] */
         'analyses.analysis.status[]'?: number[]
-        'analyses.analysis.type'?: string
-        'analyses.analysis.type[]'?: string[]
-        'analyses.analysis.type.code'?: string
-        'analyses.analysis.type.code[]'?: string[]
-        'analyses.analysis.type.group'?: string
-        'analyses.analysis.type.group[]'?: string[]
-        'analyses.analysis.year'?: number
-        'analyses.analysis.year[]'?: number[]
-        'analyses.analysis.year[between]'?: string
-        'analyses.analysis.year[gt]'?: string
-        'analyses.analysis.year[gte]'?: string
-        'analyses.analysis.year[lt]'?: string
-        'analyses.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analyses.analysis.summary
-         * @example cafè
-         */
+        /** @description Pottery analyses.analysis.summary */
         'analyses.analysis.summary'?: string
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description Pottery analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Pottery analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Pottery analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Pottery analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Pottery analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Pottery analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Pottery analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Pottery exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Pottery exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Pottery exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description Pottery mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description Pottery mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description Pottery mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description Pottery mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description Pottery mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description Pottery mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description Pottery mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description Pottery mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description Pottery exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Pottery stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description Pottery stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description Pottery stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description Pottery stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Pottery stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Pottery stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Pottery stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Pottery stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[inventory]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[culturalContext.id]'?: 'asc' | 'desc'
-        'order[shape.value]'?: 'asc' | 'desc'
-        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
-        'order[functionalForm.value]'?: 'asc' | 'desc'
-        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
-        'order[innerColor]'?: 'asc' | 'desc'
-        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Pottery stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Pottery stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Pottery stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Pottery stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery analyses.summary */
         'analyses.summary'?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'decorations.decoration'?: string
-        'decorations.decoration[]'?: string[]
-        inventory?: string
-        culturalContext?: string
-        'culturalContext[]'?: string[]
+        /** @description Pottery chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        shape?: string
-        'shape[]'?: string[]
-        'functionalForm.functionalGroup'?: string
-        'functionalForm.functionalGroup[]'?: string[]
-        functionalForm?: string
-        'functionalForm[]'?: string[]
-        notes?: string
-        surfaceTreatment?: string
-        'surfaceTreatment[]'?: string[]
-        innerColor?: string
-        outerColor?: string
-        decorationMotif?: string
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description Pottery chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description Pottery chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description Pottery chronologyUpper */
+        chronologyUpper?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description Pottery chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
+        /** @description Pottery chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description Pottery culturalContext */
+        culturalContext?: string
+        /** @description Pottery culturalContext[] */
+        'culturalContext[]'?: string[]
+        /** @description Pottery decorationMotif */
+        decorationMotif?: string
+        /** @description Pottery decorations.decoration */
+        'decorations.decoration'?: string
+        /** @description Pottery decorations.decoration[] */
+        'decorations.decoration[]'?: string[]
+        /** @description Pottery exists[analyses] */
         'exists[analyses]'?: boolean
+        /** @description Pottery exists[analyses.summary] */
         'exists[analyses.summary]'?: boolean
-        'exists[notes]'?: boolean
-        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description Pottery exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
-        'exists[innerColor]'?: boolean
-        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[culturalContext] */
+        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[decorationMotif] */
         'exists[decorationMotif]'?: boolean
-        'exists[shape]'?: boolean
-        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery exists[innerColor] */
+        'exists[innerColor]'?: boolean
+        /** @description Pottery exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
-        /**
-         * @description Filter entries to only those from SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Pottery exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description Pottery exists[outerColor] */
+        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[shape] */
+        'exists[shape]'?: boolean
+        /** @description Pottery exists[surfaceTreatment] */
+        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery functionalForm */
+        functionalForm?: string
+        /** @description Pottery functionalForm[] */
+        'functionalForm[]'?: string[]
+        /** @description Pottery functionalForm.functionalGroup */
+        'functionalForm.functionalGroup'?: string
+        /** @description Pottery functionalForm.functionalGroup[] */
+        'functionalForm.functionalGroup[]'?: string[]
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Pottery innerColor */
+        innerColor?: string
+        /** @description Pottery inventory */
+        inventory?: string
+        /** @description Pottery notes */
+        notes?: string
+        /** @description Pottery order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description Pottery order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description Pottery order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[culturalContext.id] */
+        'order[culturalContext.id]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.functionalGroup.value] */
+        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.value] */
+        'order[functionalForm.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Pottery order[innerColor] */
+        'order[innerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[inventory] */
+        'order[inventory]'?: 'asc' | 'desc'
+        /** @description Pottery order[outerColor] */
+        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[shape.value] */
+        'order[shape.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[surfaceTreatment.value] */
+        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
+        /** @description Pottery outerColor */
+        outerColor?: string
         search?: string
+        /** @description Pottery shape */
+        shape?: string
+        /** @description Pottery shape[] */
+        'shape[]'?: string[]
+        /** @description Pottery stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Pottery stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Pottery surfaceTreatment */
+        surfaceTreatment?: string
+        /** @description Pottery surfaceTreatment[] */
+        'surfaceTreatment[]'?: string[]
       }
       header?: never
       path?: never
@@ -46474,172 +49605,340 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[analyses.analysis.laboratory]'?: boolean
-        'exists[analyses.analysis.responsible]'?: boolean
-        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery analyses.analysis.createdBy.email */
         'analyses.analysis.createdBy.email'?: string
+        /** @description Pottery analyses.analysis.createdBy.email[] */
         'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Pottery analyses.analysis.identifier */
         'analyses.analysis.identifier'?: string
+        /** @description Pottery analyses.analysis.laboratory */
         'analyses.analysis.laboratory'?: string
+        /** @description Pottery analyses.analysis.responsible */
         'analyses.analysis.responsible'?: string
+        /** @description Pottery analyses.analysis.status */
         'analyses.analysis.status'?: number
+        /** @description Pottery analyses.analysis.status[] */
         'analyses.analysis.status[]'?: number[]
-        'analyses.analysis.type'?: string
-        'analyses.analysis.type[]'?: string[]
-        'analyses.analysis.type.code'?: string
-        'analyses.analysis.type.code[]'?: string[]
-        'analyses.analysis.type.group'?: string
-        'analyses.analysis.type.group[]'?: string[]
-        'analyses.analysis.year'?: number
-        'analyses.analysis.year[]'?: number[]
-        'analyses.analysis.year[between]'?: string
-        'analyses.analysis.year[gt]'?: string
-        'analyses.analysis.year[gte]'?: string
-        'analyses.analysis.year[lt]'?: string
-        'analyses.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analyses.analysis.summary
-         * @example cafè
-         */
+        /** @description Pottery analyses.analysis.summary */
         'analyses.analysis.summary'?: string
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description Pottery analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Pottery analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Pottery analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Pottery analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Pottery analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Pottery analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Pottery analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Pottery exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Pottery exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Pottery exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description Pottery mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description Pottery mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description Pottery mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description Pottery mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description Pottery mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description Pottery mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description Pottery mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description Pottery mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description Pottery exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Pottery stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description Pottery stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description Pottery stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description Pottery stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Pottery stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Pottery stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Pottery stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Pottery stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[inventory]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[culturalContext.id]'?: 'asc' | 'desc'
-        'order[shape.value]'?: 'asc' | 'desc'
-        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
-        'order[functionalForm.value]'?: 'asc' | 'desc'
-        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
-        'order[innerColor]'?: 'asc' | 'desc'
-        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Pottery stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Pottery stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Pottery stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Pottery stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery analyses.summary */
         'analyses.summary'?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'decorations.decoration'?: string
-        'decorations.decoration[]'?: string[]
-        inventory?: string
-        culturalContext?: string
-        'culturalContext[]'?: string[]
+        /** @description Pottery chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        shape?: string
-        'shape[]'?: string[]
-        'functionalForm.functionalGroup'?: string
-        'functionalForm.functionalGroup[]'?: string[]
-        functionalForm?: string
-        'functionalForm[]'?: string[]
-        notes?: string
-        surfaceTreatment?: string
-        'surfaceTreatment[]'?: string[]
-        innerColor?: string
-        outerColor?: string
-        decorationMotif?: string
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description Pottery chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description Pottery chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description Pottery chronologyUpper */
+        chronologyUpper?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description Pottery chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
+        /** @description Pottery chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description Pottery culturalContext */
+        culturalContext?: string
+        /** @description Pottery culturalContext[] */
+        'culturalContext[]'?: string[]
+        /** @description Pottery decorationMotif */
+        decorationMotif?: string
+        /** @description Pottery decorations.decoration */
+        'decorations.decoration'?: string
+        /** @description Pottery decorations.decoration[] */
+        'decorations.decoration[]'?: string[]
+        /** @description Pottery exists[analyses] */
         'exists[analyses]'?: boolean
+        /** @description Pottery exists[analyses.summary] */
         'exists[analyses.summary]'?: boolean
-        'exists[notes]'?: boolean
-        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description Pottery exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
-        'exists[innerColor]'?: boolean
-        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[culturalContext] */
+        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[decorationMotif] */
         'exists[decorationMotif]'?: boolean
-        'exists[shape]'?: boolean
-        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery exists[innerColor] */
+        'exists[innerColor]'?: boolean
+        /** @description Pottery exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
-        /**
-         * @description Filter entries to only those from SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Pottery exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description Pottery exists[outerColor] */
+        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[shape] */
+        'exists[shape]'?: boolean
+        /** @description Pottery exists[surfaceTreatment] */
+        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery functionalForm */
+        functionalForm?: string
+        /** @description Pottery functionalForm[] */
+        'functionalForm[]'?: string[]
+        /** @description Pottery functionalForm.functionalGroup */
+        'functionalForm.functionalGroup'?: string
+        /** @description Pottery functionalForm.functionalGroup[] */
+        'functionalForm.functionalGroup[]'?: string[]
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Pottery innerColor */
+        innerColor?: string
+        /** @description Pottery inventory */
+        inventory?: string
+        /** @description Pottery notes */
+        notes?: string
+        /** @description Pottery order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description Pottery order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description Pottery order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[culturalContext.id] */
+        'order[culturalContext.id]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.functionalGroup.value] */
+        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.value] */
+        'order[functionalForm.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Pottery order[innerColor] */
+        'order[innerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[inventory] */
+        'order[inventory]'?: 'asc' | 'desc'
+        /** @description Pottery order[outerColor] */
+        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[shape.value] */
+        'order[shape.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[surfaceTreatment.value] */
+        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
+        /** @description Pottery outerColor */
+        outerColor?: string
         search?: string
+        /** @description Pottery shape */
+        shape?: string
+        /** @description Pottery shape[] */
+        'shape[]'?: string[]
+        /** @description Pottery stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Pottery stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Pottery surfaceTreatment */
+        surfaceTreatment?: string
+        /** @description Pottery surfaceTreatment[] */
+        'surfaceTreatment[]'?: string[]
       }
       header?: never
       path: {
@@ -46669,171 +49968,340 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'exists[analyses.analysis.laboratory]'?: boolean
-        'exists[analyses.analysis.responsible]'?: boolean
-        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery analyses.analysis.createdBy.email */
         'analyses.analysis.createdBy.email'?: string
+        /** @description Pottery analyses.analysis.createdBy.email[] */
         'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Pottery analyses.analysis.identifier */
         'analyses.analysis.identifier'?: string
+        /** @description Pottery analyses.analysis.laboratory */
         'analyses.analysis.laboratory'?: string
+        /** @description Pottery analyses.analysis.responsible */
         'analyses.analysis.responsible'?: string
+        /** @description Pottery analyses.analysis.status */
         'analyses.analysis.status'?: number
+        /** @description Pottery analyses.analysis.status[] */
         'analyses.analysis.status[]'?: number[]
-        'analyses.analysis.type'?: string
-        'analyses.analysis.type[]'?: string[]
-        'analyses.analysis.type.code'?: string
-        'analyses.analysis.type.code[]'?: string[]
-        'analyses.analysis.type.group'?: string
-        'analyses.analysis.type.group[]'?: string[]
-        'analyses.analysis.year'?: number
-        'analyses.analysis.year[]'?: number[]
-        'analyses.analysis.year[between]'?: string
-        'analyses.analysis.year[gt]'?: string
-        'analyses.analysis.year[gte]'?: string
-        'analyses.analysis.year[lt]'?: string
-        'analyses.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analyses.analysis.summary
-         * @example cafè
-         */
+        /** @description Pottery analyses.analysis.summary */
         'analyses.analysis.summary'?: string
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description Pottery analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Pottery analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Pottery analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Pottery analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Pottery analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Pottery analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Pottery analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Pottery exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Pottery exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Pottery exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description Pottery mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description Pottery mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description Pottery mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description Pottery mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description Pottery mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description Pottery mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description Pottery mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description Pottery mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description Pottery exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Pottery stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description Pottery stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description Pottery stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description Pottery stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Pottery stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Pottery stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Pottery stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Pottery stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[inventory]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[culturalContext.id]'?: 'asc' | 'desc'
-        'order[shape.value]'?: 'asc' | 'desc'
-        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
-        'order[functionalForm.value]'?: 'asc' | 'desc'
-        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
-        'order[innerColor]'?: 'asc' | 'desc'
-        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Pottery stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Pottery stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Pottery stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Pottery stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery analyses.summary */
         'analyses.summary'?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'decorations.decoration'?: string
-        'decorations.decoration[]'?: string[]
-        inventory?: string
-        culturalContext?: string
-        'culturalContext[]'?: string[]
+        /** @description Pottery chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        shape?: string
-        'shape[]'?: string[]
-        'functionalForm.functionalGroup'?: string
-        'functionalForm.functionalGroup[]'?: string[]
-        functionalForm?: string
-        'functionalForm[]'?: string[]
-        notes?: string
-        surfaceTreatment?: string
-        'surfaceTreatment[]'?: string[]
-        innerColor?: string
-        outerColor?: string
-        decorationMotif?: string
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description Pottery chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description Pottery chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description Pottery chronologyUpper */
+        chronologyUpper?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description Pottery chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
+        /** @description Pottery chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description Pottery culturalContext */
+        culturalContext?: string
+        /** @description Pottery culturalContext[] */
+        'culturalContext[]'?: string[]
+        /** @description Pottery decorationMotif */
+        decorationMotif?: string
+        /** @description Pottery decorations.decoration */
+        'decorations.decoration'?: string
+        /** @description Pottery decorations.decoration[] */
+        'decorations.decoration[]'?: string[]
+        /** @description Pottery exists[analyses] */
         'exists[analyses]'?: boolean
+        /** @description Pottery exists[analyses.summary] */
         'exists[analyses.summary]'?: boolean
-        'exists[notes]'?: boolean
-        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description Pottery exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
-        'exists[innerColor]'?: boolean
-        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[culturalContext] */
+        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[decorationMotif] */
         'exists[decorationMotif]'?: boolean
-        'exists[shape]'?: boolean
-        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery exists[innerColor] */
+        'exists[innerColor]'?: boolean
+        /** @description Pottery exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
-        /**
-         * @description Filter entries to only those from SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Pottery exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description Pottery exists[outerColor] */
+        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[shape] */
+        'exists[shape]'?: boolean
+        /** @description Pottery exists[surfaceTreatment] */
+        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery functionalForm */
+        functionalForm?: string
+        /** @description Pottery functionalForm[] */
+        'functionalForm[]'?: string[]
+        /** @description Pottery functionalForm.functionalGroup */
+        'functionalForm.functionalGroup'?: string
+        /** @description Pottery functionalForm.functionalGroup[] */
+        'functionalForm.functionalGroup[]'?: string[]
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Pottery innerColor */
+        innerColor?: string
+        /** @description Pottery inventory */
+        inventory?: string
+        /** @description Pottery notes */
+        notes?: string
+        /** @description Pottery order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description Pottery order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description Pottery order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[culturalContext.id] */
+        'order[culturalContext.id]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.functionalGroup.value] */
+        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.value] */
+        'order[functionalForm.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Pottery order[innerColor] */
+        'order[innerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[inventory] */
+        'order[inventory]'?: 'asc' | 'desc'
+        /** @description Pottery order[outerColor] */
+        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[shape.value] */
+        'order[shape.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[surfaceTreatment.value] */
+        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
+        /** @description Pottery outerColor */
+        outerColor?: string
+        search?: string
+        /** @description Pottery shape */
+        shape?: string
+        /** @description Pottery shape[] */
+        'shape[]'?: string[]
+        /** @description Pottery stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Pottery stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Pottery surfaceTreatment */
+        surfaceTreatment?: string
+        /** @description Pottery surfaceTreatment[] */
+        'surfaceTreatment[]'?: string[]
       }
       header?: never
       path?: never
@@ -46867,7 +50335,342 @@ export interface operations {
   }
   api_featuresextent_matchedpotteries_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description Pottery analyses.analysis.createdBy.email */
+        'analyses.analysis.createdBy.email'?: string
+        /** @description Pottery analyses.analysis.createdBy.email[] */
+        'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Pottery analyses.analysis.identifier */
+        'analyses.analysis.identifier'?: string
+        /** @description Pottery analyses.analysis.laboratory */
+        'analyses.analysis.laboratory'?: string
+        /** @description Pottery analyses.analysis.responsible */
+        'analyses.analysis.responsible'?: string
+        /** @description Pottery analyses.analysis.status */
+        'analyses.analysis.status'?: number
+        /** @description Pottery analyses.analysis.status[] */
+        'analyses.analysis.status[]'?: number[]
+        /** @description Pottery analyses.analysis.summary */
+        'analyses.analysis.summary'?: string
+        /** @description Pottery analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Pottery analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Pottery analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Pottery analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Pottery analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Pottery analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Pottery analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Pottery exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Pottery exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Pottery exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery exists[mediaObjects.mediaObject.description] */
+        'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description Pottery mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description Pottery mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description Pottery mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description Pottery mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description Pottery mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description Pottery mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description Pottery mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description Pottery mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description Pottery mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description Pottery exists[stratigraphicUnit.chronologyLower] */
+        'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.chronologyUpper] */
+        'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Pottery stratigraphicUnit.area */
+        'stratigraphicUnit.area'?: string
+        /** @description Pottery stratigraphicUnit.area[] */
+        'stratigraphicUnit.area[]'?: string[]
+        /** @description Pottery stratigraphicUnit.building */
+        'stratigraphicUnit.building'?: string
+        /** @description Pottery stratigraphicUnit.building[] */
+        'stratigraphicUnit.building[]'?: string[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description Pottery stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description Pottery stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Pottery stratigraphicUnit.description */
+        'stratigraphicUnit.description'?: string
+        /** @description Pottery stratigraphicUnit.interpretation */
+        'stratigraphicUnit.interpretation'?: string
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Pottery stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Pottery stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Pottery stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Pottery stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery analyses.summary */
+        'analyses.summary'?: string
+        /** @description Pottery chronologyLower */
+        chronologyLower?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description Pottery chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description Pottery chronologyUpper */
+        chronologyUpper?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description Pottery chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description Pottery culturalContext */
+        culturalContext?: string
+        /** @description Pottery culturalContext[] */
+        'culturalContext[]'?: string[]
+        /** @description Pottery decorationMotif */
+        decorationMotif?: string
+        /** @description Pottery decorations.decoration */
+        'decorations.decoration'?: string
+        /** @description Pottery decorations.decoration[] */
+        'decorations.decoration[]'?: string[]
+        /** @description Pottery exists[analyses] */
+        'exists[analyses]'?: boolean
+        /** @description Pottery exists[analyses.summary] */
+        'exists[analyses.summary]'?: boolean
+        /** @description Pottery exists[chronologyLower] */
+        'exists[chronologyLower]'?: boolean
+        /** @description Pottery exists[chronologyUpper] */
+        'exists[chronologyUpper]'?: boolean
+        /** @description Pottery exists[culturalContext] */
+        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[decorationMotif] */
+        'exists[decorationMotif]'?: boolean
+        /** @description Pottery exists[innerColor] */
+        'exists[innerColor]'?: boolean
+        /** @description Pottery exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description Pottery exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description Pottery exists[outerColor] */
+        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[shape] */
+        'exists[shape]'?: boolean
+        /** @description Pottery exists[surfaceTreatment] */
+        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery functionalForm */
+        functionalForm?: string
+        /** @description Pottery functionalForm[] */
+        'functionalForm[]'?: string[]
+        /** @description Pottery functionalForm.functionalGroup */
+        'functionalForm.functionalGroup'?: string
+        /** @description Pottery functionalForm.functionalGroup[] */
+        'functionalForm.functionalGroup[]'?: string[]
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
+        granted?: string
+        /** @description Pottery innerColor */
+        innerColor?: string
+        /** @description Pottery inventory */
+        inventory?: string
+        /** @description Pottery notes */
+        notes?: string
+        /** @description Pottery order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description Pottery order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description Pottery order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[culturalContext.id] */
+        'order[culturalContext.id]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.functionalGroup.value] */
+        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.value] */
+        'order[functionalForm.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Pottery order[innerColor] */
+        'order[innerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[inventory] */
+        'order[inventory]'?: 'asc' | 'desc'
+        /** @description Pottery order[outerColor] */
+        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[shape.value] */
+        'order[shape.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[surfaceTreatment.value] */
+        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
+        /** @description Pottery outerColor */
+        outerColor?: string
+        search?: string
+        /** @description Pottery shape */
+        shape?: string
+        /** @description Pottery shape[] */
+        'shape[]'?: string[]
+        /** @description Pottery stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Pottery stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Pottery surfaceTreatment */
+        surfaceTreatment?: string
+        /** @description Pottery surfaceTreatment[] */
+        'surfaceTreatment[]'?: string[]
+      }
       header?: never
       path?: never
       cookie?: never
@@ -46898,7 +50701,342 @@ export interface operations {
   }
   api_featuresnumber_matchedpotteries_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description Pottery analyses.analysis.createdBy.email */
+        'analyses.analysis.createdBy.email'?: string
+        /** @description Pottery analyses.analysis.createdBy.email[] */
+        'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Pottery analyses.analysis.identifier */
+        'analyses.analysis.identifier'?: string
+        /** @description Pottery analyses.analysis.laboratory */
+        'analyses.analysis.laboratory'?: string
+        /** @description Pottery analyses.analysis.responsible */
+        'analyses.analysis.responsible'?: string
+        /** @description Pottery analyses.analysis.status */
+        'analyses.analysis.status'?: number
+        /** @description Pottery analyses.analysis.status[] */
+        'analyses.analysis.status[]'?: number[]
+        /** @description Pottery analyses.analysis.summary */
+        'analyses.analysis.summary'?: string
+        /** @description Pottery analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Pottery analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Pottery analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Pottery analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Pottery analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Pottery analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Pottery analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Pottery exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Pottery exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Pottery exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery exists[mediaObjects.mediaObject.description] */
+        'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description Pottery mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description Pottery mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description Pottery mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description Pottery mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description Pottery mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description Pottery mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description Pottery mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description Pottery mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description Pottery mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description Pottery exists[stratigraphicUnit.chronologyLower] */
+        'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.chronologyUpper] */
+        'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Pottery stratigraphicUnit.area */
+        'stratigraphicUnit.area'?: string
+        /** @description Pottery stratigraphicUnit.area[] */
+        'stratigraphicUnit.area[]'?: string[]
+        /** @description Pottery stratigraphicUnit.building */
+        'stratigraphicUnit.building'?: string
+        /** @description Pottery stratigraphicUnit.building[] */
+        'stratigraphicUnit.building[]'?: string[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[between]'?: string
+        /** @description Pottery stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[between]'?: string
+        /** @description Pottery stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Pottery stratigraphicUnit.description */
+        'stratigraphicUnit.description'?: string
+        /** @description Pottery stratigraphicUnit.interpretation */
+        'stratigraphicUnit.interpretation'?: string
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Pottery stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Pottery stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Pottery stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Pottery stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery analyses.summary */
+        'analyses.summary'?: string
+        /** @description Pottery chronologyLower */
+        chronologyLower?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description Pottery chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description Pottery chronologyUpper */
+        chronologyUpper?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description Pottery chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description Pottery culturalContext */
+        culturalContext?: string
+        /** @description Pottery culturalContext[] */
+        'culturalContext[]'?: string[]
+        /** @description Pottery decorationMotif */
+        decorationMotif?: string
+        /** @description Pottery decorations.decoration */
+        'decorations.decoration'?: string
+        /** @description Pottery decorations.decoration[] */
+        'decorations.decoration[]'?: string[]
+        /** @description Pottery exists[analyses] */
+        'exists[analyses]'?: boolean
+        /** @description Pottery exists[analyses.summary] */
+        'exists[analyses.summary]'?: boolean
+        /** @description Pottery exists[chronologyLower] */
+        'exists[chronologyLower]'?: boolean
+        /** @description Pottery exists[chronologyUpper] */
+        'exists[chronologyUpper]'?: boolean
+        /** @description Pottery exists[culturalContext] */
+        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[decorationMotif] */
+        'exists[decorationMotif]'?: boolean
+        /** @description Pottery exists[innerColor] */
+        'exists[innerColor]'?: boolean
+        /** @description Pottery exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description Pottery exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description Pottery exists[outerColor] */
+        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[shape] */
+        'exists[shape]'?: boolean
+        /** @description Pottery exists[surfaceTreatment] */
+        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery functionalForm */
+        functionalForm?: string
+        /** @description Pottery functionalForm[] */
+        'functionalForm[]'?: string[]
+        /** @description Pottery functionalForm.functionalGroup */
+        'functionalForm.functionalGroup'?: string
+        /** @description Pottery functionalForm.functionalGroup[] */
+        'functionalForm.functionalGroup[]'?: string[]
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
+        granted?: string
+        /** @description Pottery innerColor */
+        innerColor?: string
+        /** @description Pottery inventory */
+        inventory?: string
+        /** @description Pottery notes */
+        notes?: string
+        /** @description Pottery order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description Pottery order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description Pottery order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[culturalContext.id] */
+        'order[culturalContext.id]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.functionalGroup.value] */
+        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.value] */
+        'order[functionalForm.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Pottery order[innerColor] */
+        'order[innerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[inventory] */
+        'order[inventory]'?: 'asc' | 'desc'
+        /** @description Pottery order[outerColor] */
+        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[shape.value] */
+        'order[shape.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[surfaceTreatment.value] */
+        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
+        /** @description Pottery outerColor */
+        outerColor?: string
+        search?: string
+        /** @description Pottery shape */
+        shape?: string
+        /** @description Pottery shape[] */
+        'shape[]'?: string[]
+        /** @description Pottery stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Pottery stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Pottery surfaceTreatment */
+        surfaceTreatment?: string
+        /** @description Pottery surfaceTreatment[] */
+        'surfaceTreatment[]'?: string[]
+      }
       header?: never
       path?: never
       cookie?: never
@@ -46932,171 +51070,340 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'exists[analyses.analysis.laboratory]'?: boolean
-        'exists[analyses.analysis.responsible]'?: boolean
-        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery analyses.analysis.createdBy.email */
         'analyses.analysis.createdBy.email'?: string
+        /** @description Pottery analyses.analysis.createdBy.email[] */
         'analyses.analysis.createdBy.email[]'?: string[]
+        /** @description Pottery analyses.analysis.identifier */
         'analyses.analysis.identifier'?: string
+        /** @description Pottery analyses.analysis.laboratory */
         'analyses.analysis.laboratory'?: string
+        /** @description Pottery analyses.analysis.responsible */
         'analyses.analysis.responsible'?: string
+        /** @description Pottery analyses.analysis.status */
         'analyses.analysis.status'?: number
+        /** @description Pottery analyses.analysis.status[] */
         'analyses.analysis.status[]'?: number[]
-        'analyses.analysis.type'?: string
-        'analyses.analysis.type[]'?: string[]
-        'analyses.analysis.type.code'?: string
-        'analyses.analysis.type.code[]'?: string[]
-        'analyses.analysis.type.group'?: string
-        'analyses.analysis.type.group[]'?: string[]
-        'analyses.analysis.year'?: number
-        'analyses.analysis.year[]'?: number[]
-        'analyses.analysis.year[between]'?: string
-        'analyses.analysis.year[gt]'?: string
-        'analyses.analysis.year[gte]'?: string
-        'analyses.analysis.year[lt]'?: string
-        'analyses.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analyses.analysis.summary
-         * @example cafè
-         */
+        /** @description Pottery analyses.analysis.summary */
         'analyses.analysis.summary'?: string
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description Pottery analyses.analysis.type */
+        'analyses.analysis.type'?: string
+        /** @description Pottery analyses.analysis.type[] */
+        'analyses.analysis.type[]'?: string[]
+        /** @description Pottery analyses.analysis.type.code */
+        'analyses.analysis.type.code'?: string
+        /** @description Pottery analyses.analysis.type.code[] */
+        'analyses.analysis.type.code[]'?: string[]
+        /** @description Pottery analyses.analysis.type.group */
+        'analyses.analysis.type.group'?: string
+        /** @description Pottery analyses.analysis.type.group[] */
+        'analyses.analysis.type.group[]'?: string[]
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[gte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lt]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[lte]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[ne]'?: number
+        /** @description Pottery analyses.analysis.year */
+        'analyses.analysis.year[between]'?: string
+        /** @description Pottery analyses.analysis.year[] */
+        'analyses.analysis.year[]'?: number[]
+        /** @description Pottery exists[analyses.analysis.laboratory] */
+        'exists[analyses.analysis.laboratory]'?: boolean
+        /** @description Pottery exists[analyses.analysis.responsible] */
+        'exists[analyses.analysis.responsible]'?: boolean
+        /** @description Pottery exists[analyses.analysis.summary] */
+        'exists[analyses.analysis.summary]'?: boolean
+        /** @description Pottery exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description Pottery mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description Pottery mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description Pottery mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description Pottery mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description Pottery mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description Pottery mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /** @description Pottery mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description Pottery mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description Pottery mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'exists[stratigraphicUnit.description]'?: boolean
-        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /**
+         * @deprecated
+         * @description Pottery mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description Pottery mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description Pottery mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description Pottery exists[stratigraphicUnit.chronologyLower] */
         'exists[stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.chronologyUpper] */
         'exists[stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.description] */
+        'exists[stratigraphicUnit.description]'?: boolean
+        /** @description Pottery exists[stratigraphicUnit.interpretation] */
+        'exists[stratigraphicUnit.interpretation]'?: boolean
+        /** @description Pottery stratigraphicUnit.area */
         'stratigraphicUnit.area'?: string
+        /** @description Pottery stratigraphicUnit.area[] */
         'stratigraphicUnit.area[]'?: string[]
+        /** @description Pottery stratigraphicUnit.building */
         'stratigraphicUnit.building'?: string
+        /** @description Pottery stratigraphicUnit.building[] */
         'stratigraphicUnit.building[]'?: string[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower'?: number
-        'stratigraphicUnit.chronologyLower[]'?: number[]
-        'stratigraphicUnit.chronologyUpper'?: number
-        'stratigraphicUnit.chronologyUpper[]'?: number[]
-        'stratigraphicUnit.number'?: number
-        'stratigraphicUnit.number[]'?: number[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'stratigraphicUnit.year'?: number
-        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
+        'stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyLower */
         'stratigraphicUnit.chronologyLower[between]'?: string
-        'stratigraphicUnit.chronologyLower[gt]'?: string
-        'stratigraphicUnit.chronologyLower[gte]'?: string
-        'stratigraphicUnit.chronologyLower[lt]'?: string
-        'stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Pottery stratigraphicUnit.chronologyLower[] */
+        'stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
+        'stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Pottery stratigraphicUnit.chronologyUpper */
         'stratigraphicUnit.chronologyUpper[between]'?: string
-        'stratigraphicUnit.chronologyUpper[gt]'?: string
-        'stratigraphicUnit.chronologyUpper[gte]'?: string
-        'stratigraphicUnit.chronologyUpper[lt]'?: string
-        'stratigraphicUnit.chronologyUpper[lte]'?: string
-        'stratigraphicUnit.number[between]'?: string
-        'stratigraphicUnit.number[gt]'?: string
-        'stratigraphicUnit.number[gte]'?: string
-        'stratigraphicUnit.number[lt]'?: string
-        'stratigraphicUnit.number[lte]'?: string
-        'stratigraphicUnit.year[between]'?: string
-        'stratigraphicUnit.year[gt]'?: string
-        'stratigraphicUnit.year[gte]'?: string
-        'stratigraphicUnit.year[lt]'?: string
-        'stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Pottery stratigraphicUnit.chronologyUpper[] */
+        'stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Pottery stratigraphicUnit.description */
         'stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Pottery stratigraphicUnit.interpretation */
         'stratigraphicUnit.interpretation'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'order[inventory]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[culturalContext.id]'?: 'asc' | 'desc'
-        'order[shape.value]'?: 'asc' | 'desc'
-        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
-        'order[functionalForm.value]'?: 'asc' | 'desc'
-        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
-        'order[innerColor]'?: 'asc' | 'desc'
-        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[gte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lt]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[lte]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[ne]'?: number
+        /** @description Pottery stratigraphicUnit.number */
+        'stratigraphicUnit.number[between]'?: string
+        /** @description Pottery stratigraphicUnit.number[] */
+        'stratigraphicUnit.number[]'?: number[]
+        /** @description Pottery stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description Pottery stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[gte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lt]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[lte]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[ne]'?: number
+        /** @description Pottery stratigraphicUnit.year */
+        'stratigraphicUnit.year[between]'?: string
+        /** @description Pottery stratigraphicUnit.year[] */
+        'stratigraphicUnit.year[]'?: number[]
+        /** @description Pottery analyses.summary */
         'analyses.summary'?: string
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'decorations.decoration'?: string
-        'decorations.decoration[]'?: string[]
-        inventory?: string
-        culturalContext?: string
-        'culturalContext[]'?: string[]
+        /** @description Pottery chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        shape?: string
-        'shape[]'?: string[]
-        'functionalForm.functionalGroup'?: string
-        'functionalForm.functionalGroup[]'?: string[]
-        functionalForm?: string
-        'functionalForm[]'?: string[]
-        notes?: string
-        surfaceTreatment?: string
-        'surfaceTreatment[]'?: string[]
-        innerColor?: string
-        outerColor?: string
-        decorationMotif?: string
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description Pottery chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description Pottery chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description Pottery chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description Pottery chronologyUpper */
+        chronologyUpper?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description Pottery chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description Pottery chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
+        /** @description Pottery chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description Pottery culturalContext */
+        culturalContext?: string
+        /** @description Pottery culturalContext[] */
+        'culturalContext[]'?: string[]
+        /** @description Pottery decorationMotif */
+        decorationMotif?: string
+        /** @description Pottery decorations.decoration */
+        'decorations.decoration'?: string
+        /** @description Pottery decorations.decoration[] */
+        'decorations.decoration[]'?: string[]
+        /** @description Pottery exists[analyses] */
         'exists[analyses]'?: boolean
+        /** @description Pottery exists[analyses.summary] */
         'exists[analyses.summary]'?: boolean
-        'exists[notes]'?: boolean
-        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description Pottery exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
-        'exists[innerColor]'?: boolean
-        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[culturalContext] */
+        'exists[culturalContext]'?: boolean
+        /** @description Pottery exists[decorationMotif] */
         'exists[decorationMotif]'?: boolean
-        'exists[shape]'?: boolean
-        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery exists[innerColor] */
+        'exists[innerColor]'?: boolean
+        /** @description Pottery exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
-        /**
-         * @description Filter entries to only those from SU belonging to sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Pottery exists[notes] */
+        'exists[notes]'?: boolean
+        /** @description Pottery exists[outerColor] */
+        'exists[outerColor]'?: boolean
+        /** @description Pottery exists[shape] */
+        'exists[shape]'?: boolean
+        /** @description Pottery exists[surfaceTreatment] */
+        'exists[surfaceTreatment]'?: boolean
+        /** @description Pottery functionalForm */
+        functionalForm?: string
+        /** @description Pottery functionalForm[] */
+        'functionalForm[]'?: string[]
+        /** @description Pottery functionalForm.functionalGroup */
+        'functionalForm.functionalGroup'?: string
+        /** @description Pottery functionalForm.functionalGroup[] */
+        'functionalForm.functionalGroup[]'?: string[]
+        /** @description When enabled, filters individuals to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Pottery innerColor */
+        innerColor?: string
+        /** @description Pottery inventory */
+        inventory?: string
+        /** @description Pottery notes */
+        notes?: string
+        /** @description Pottery order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description Pottery order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description Pottery order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[culturalContext.id] */
+        'order[culturalContext.id]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.functionalGroup.value] */
+        'order[functionalForm.functionalGroup.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[functionalForm.value] */
+        'order[functionalForm.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Pottery order[innerColor] */
+        'order[innerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[inventory] */
+        'order[inventory]'?: 'asc' | 'desc'
+        /** @description Pottery order[outerColor] */
+        'order[outerColor]'?: 'asc' | 'desc'
+        /** @description Pottery order[shape.value] */
+        'order[shape.value]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description Pottery order[surfaceTreatment.value] */
+        'order[surfaceTreatment.value]'?: 'asc' | 'desc'
+        /** @description Pottery outerColor */
+        outerColor?: string
+        search?: string
+        /** @description Pottery shape */
+        shape?: string
+        /** @description Pottery shape[] */
+        'shape[]'?: string[]
+        /** @description Pottery stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description Pottery stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description Pottery surfaceTreatment */
+        surfaceTreatment?: string
+        /** @description Pottery surfaceTreatment[] */
+        'surfaceTreatment[]'?: string[]
       }
       header?: never
       path?: never
@@ -47184,127 +51491,223 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[analysesMicrostratigraphicUnits.analysis.laboratory]'?: boolean
-        'exists[analysesMicrostratigraphicUnits.analysis.responsible]'?: boolean
-        'exists[analysesMicrostratigraphicUnits.analysis.summary]'?: boolean
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.createdBy.email */
         'analysesMicrostratigraphicUnits.analysis.createdBy.email'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.createdBy.email[] */
         'analysesMicrostratigraphicUnits.analysis.createdBy.email[]'?: string[]
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.identifier */
         'analysesMicrostratigraphicUnits.analysis.identifier'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.laboratory */
         'analysesMicrostratigraphicUnits.analysis.laboratory'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.responsible */
         'analysesMicrostratigraphicUnits.analysis.responsible'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.status */
         'analysesMicrostratigraphicUnits.analysis.status'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.status[] */
         'analysesMicrostratigraphicUnits.analysis.status[]'?: number[]
-        'analysesMicrostratigraphicUnits.analysis.type'?: string
-        'analysesMicrostratigraphicUnits.analysis.type[]'?: string[]
-        'analysesMicrostratigraphicUnits.analysis.type.code'?: string
-        'analysesMicrostratigraphicUnits.analysis.type.code[]'?: string[]
-        'analysesMicrostratigraphicUnits.analysis.type.group'?: string
-        'analysesMicrostratigraphicUnits.analysis.type.group[]'?: string[]
-        'analysesMicrostratigraphicUnits.analysis.year'?: number
-        'analysesMicrostratigraphicUnits.analysis.year[]'?: number[]
-        'analysesMicrostratigraphicUnits.analysis.year[between]'?: string
-        'analysesMicrostratigraphicUnits.analysis.year[gt]'?: string
-        'analysesMicrostratigraphicUnits.analysis.year[gte]'?: string
-        'analysesMicrostratigraphicUnits.analysis.year[lt]'?: string
-        'analysesMicrostratigraphicUnits.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysesMicrostratigraphicUnits.analysis.summary
-         * @example cafè
-         */
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.summary */
         'analysesMicrostratigraphicUnits.analysis.summary'?: string
-        'exists[sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type */
+        'analysesMicrostratigraphicUnits.analysis.type'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type[] */
+        'analysesMicrostratigraphicUnits.analysis.type[]'?: string[]
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type.code */
+        'analysesMicrostratigraphicUnits.analysis.type.code'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type.code[] */
+        'analysesMicrostratigraphicUnits.analysis.type.code[]'?: string[]
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type.group */
+        'analysesMicrostratigraphicUnits.analysis.type.group'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type.group[] */
+        'analysesMicrostratigraphicUnits.analysis.type.group[]'?: string[]
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[gt]'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[gte]'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[lt]'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[lte]'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[ne]'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[between]'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year[] */
+        'analysesMicrostratigraphicUnits.analysis.year[]'?: number[]
+        /** @description Sample exists[analysesMicrostratigraphicUnits.analysis.laboratory] */
+        'exists[analysesMicrostratigraphicUnits.analysis.laboratory]'?: boolean
+        /** @description Sample exists[analysesMicrostratigraphicUnits.analysis.responsible] */
+        'exists[analysesMicrostratigraphicUnits.analysis.responsible]'?: boolean
+        /** @description Sample exists[analysesMicrostratigraphicUnits.analysis.summary] */
+        'exists[analysesMicrostratigraphicUnits.analysis.summary]'?: boolean
+        /** @description Sample exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
         'exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Sample exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
         'exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Sample exists[sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description Sample exists[sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.area */
         'sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.area[] */
         'sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.building */
         'sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.building[] */
         'sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
         'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
         'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
         'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.description */
         'sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.interpretation */
         'sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[year]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[type.code]'?: 'asc' | 'desc'
-        'order[type.value]'?: 'asc' | 'desc'
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.site */
+        'sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description Sample analyses.summary */
         'analyses.summary'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.summary */
         'analysesMicrostratigraphicUnits.summary'?: string
-        site?: string
-        'site[]'?: string[]
-        type?: string
-        'type[]'?: string[]
-        number?: number
-        'number[]'?: number[]
-        year?: number
-        'year[]'?: number[]
-        'sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'year[between]'?: string
-        'year[gt]'?: string
-        'year[gte]'?: string
-        'year[lt]'?: string
-        'year[lte]'?: string
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
-        'exists[analyses.summary]'?: boolean
-        'exists[analysesMicrostratigraphicUnits.summary]'?: boolean
-        'exists[description]'?: boolean
-        'exists[sampleStratigraphicUnits]'?: boolean
-        'exists[analysesMicrostratigraphicUnits]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description Sample description */
         description?: string
-        /**
-         * @description Filter sample to only those from sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Sample exists[analyses.summary] */
+        'exists[analyses.summary]'?: boolean
+        /** @description Sample exists[analysesMicrostratigraphicUnits] */
+        'exists[analysesMicrostratigraphicUnits]'?: boolean
+        /** @description Sample exists[analysesMicrostratigraphicUnits.summary] */
+        'exists[analysesMicrostratigraphicUnits.summary]'?: boolean
+        /** @description Sample exists[description] */
+        'exists[description]'?: boolean
+        /** @description Sample exists[sampleStratigraphicUnits] */
+        'exists[sampleStratigraphicUnits]'?: boolean
+        /** @description Sample exists[year] */
+        'exists[year]'?: boolean
+        /** @description When enabled, filters samples to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Sample number */
+        number?: number
+        /** @description Sample number */
+        'number[gt]'?: number
+        /** @description Sample number */
+        'number[gte]'?: number
+        /** @description Sample number */
+        'number[lt]'?: number
+        /** @description Sample number */
+        'number[lte]'?: number
+        /** @description Sample number */
+        'number[ne]'?: number
+        /** @description Sample number */
+        'number[between]'?: string
+        /** @description Sample number[] */
+        'number[]'?: number[]
+        /** @description Sample order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Sample order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Sample order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description Sample order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description Sample order[type.code] */
+        'order[type.code]'?: 'asc' | 'desc'
+        /** @description Sample order[type.value] */
+        'order[type.value]'?: 'asc' | 'desc'
+        /** @description Sample order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit */
+        'sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit[] */
+        'sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
         search?: string
+        /** @description Sample site */
+        site?: string
+        /** @description Sample site[] */
+        'site[]'?: string[]
+        /** @description Sample type */
+        type?: string
+        /** @description Sample type[] */
+        'type[]'?: string[]
+        /** @description Sample year */
+        year?: number
+        /** @description Sample year */
+        'year[gt]'?: number
+        /** @description Sample year */
+        'year[gte]'?: number
+        /** @description Sample year */
+        'year[lt]'?: number
+        /** @description Sample year */
+        'year[lte]'?: number
+        /** @description Sample year */
+        'year[ne]'?: number
+        /** @description Sample year */
+        'year[between]'?: string
+        /** @description Sample year[] */
+        'year[]'?: number[]
       }
       header?: never
       path: {
@@ -47336,127 +51739,223 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'exists[analysesMicrostratigraphicUnits.analysis.laboratory]'?: boolean
-        'exists[analysesMicrostratigraphicUnits.analysis.responsible]'?: boolean
-        'exists[analysesMicrostratigraphicUnits.analysis.summary]'?: boolean
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.createdBy.email */
         'analysesMicrostratigraphicUnits.analysis.createdBy.email'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.createdBy.email[] */
         'analysesMicrostratigraphicUnits.analysis.createdBy.email[]'?: string[]
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.identifier */
         'analysesMicrostratigraphicUnits.analysis.identifier'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.laboratory */
         'analysesMicrostratigraphicUnits.analysis.laboratory'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.responsible */
         'analysesMicrostratigraphicUnits.analysis.responsible'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.status */
         'analysesMicrostratigraphicUnits.analysis.status'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.status[] */
         'analysesMicrostratigraphicUnits.analysis.status[]'?: number[]
-        'analysesMicrostratigraphicUnits.analysis.type'?: string
-        'analysesMicrostratigraphicUnits.analysis.type[]'?: string[]
-        'analysesMicrostratigraphicUnits.analysis.type.code'?: string
-        'analysesMicrostratigraphicUnits.analysis.type.code[]'?: string[]
-        'analysesMicrostratigraphicUnits.analysis.type.group'?: string
-        'analysesMicrostratigraphicUnits.analysis.type.group[]'?: string[]
-        'analysesMicrostratigraphicUnits.analysis.year'?: number
-        'analysesMicrostratigraphicUnits.analysis.year[]'?: number[]
-        'analysesMicrostratigraphicUnits.analysis.year[between]'?: string
-        'analysesMicrostratigraphicUnits.analysis.year[gt]'?: string
-        'analysesMicrostratigraphicUnits.analysis.year[gte]'?: string
-        'analysesMicrostratigraphicUnits.analysis.year[lt]'?: string
-        'analysesMicrostratigraphicUnits.analysis.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysesMicrostratigraphicUnits.analysis.summary
-         * @example cafè
-         */
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.summary */
         'analysesMicrostratigraphicUnits.analysis.summary'?: string
-        'exists[sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
-        'exists[sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type */
+        'analysesMicrostratigraphicUnits.analysis.type'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type[] */
+        'analysesMicrostratigraphicUnits.analysis.type[]'?: string[]
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type.code */
+        'analysesMicrostratigraphicUnits.analysis.type.code'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type.code[] */
+        'analysesMicrostratigraphicUnits.analysis.type.code[]'?: string[]
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type.group */
+        'analysesMicrostratigraphicUnits.analysis.type.group'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.type.group[] */
+        'analysesMicrostratigraphicUnits.analysis.type.group[]'?: string[]
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[gt]'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[gte]'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[lt]'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[lte]'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[ne]'?: number
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year */
+        'analysesMicrostratigraphicUnits.analysis.year[between]'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.analysis.year[] */
+        'analysesMicrostratigraphicUnits.analysis.year[]'?: number[]
+        /** @description Sample exists[analysesMicrostratigraphicUnits.analysis.laboratory] */
+        'exists[analysesMicrostratigraphicUnits.analysis.laboratory]'?: boolean
+        /** @description Sample exists[analysesMicrostratigraphicUnits.analysis.responsible] */
+        'exists[analysesMicrostratigraphicUnits.analysis.responsible]'?: boolean
+        /** @description Sample exists[analysesMicrostratigraphicUnits.analysis.summary] */
+        'exists[analysesMicrostratigraphicUnits.analysis.summary]'?: boolean
+        /** @description Sample exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyLower] */
         'exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyLower]'?: boolean
+        /** @description Sample exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper] */
         'exists[sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper]'?: boolean
+        /** @description Sample exists[sampleStratigraphicUnits.stratigraphicUnit.description] */
+        'exists[sampleStratigraphicUnits.stratigraphicUnit.description]'?: boolean
+        /** @description Sample exists[sampleStratigraphicUnits.stratigraphicUnit.interpretation] */
+        'exists[sampleStratigraphicUnits.stratigraphicUnit.interpretation]'?: boolean
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.area */
         'sampleStratigraphicUnits.stratigraphicUnit.area'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.area[] */
         'sampleStratigraphicUnits.stratigraphicUnit.area[]'?: string[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.building */
         'sampleStratigraphicUnits.stratigraphicUnit.building'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.building[] */
         'sampleStratigraphicUnits.stratigraphicUnit.building[]'?: string[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
         'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower'?: number
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
-        'sampleStratigraphicUnits.stratigraphicUnit.number'?: number
-        'sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
-        'sampleStratigraphicUnits.stratigraphicUnit.site'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
-        'sampleStratigraphicUnits.stratigraphicUnit.year'?: number
-        'sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[ne]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower */
         'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[between]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[gte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[lte]'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[] */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyLower[]'?: number[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[ne]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper */
         'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[between]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[gte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[lte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[] */
+        'sampleStratigraphicUnits.stratigraphicUnit.chronologyUpper[]'?: number[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.description */
         'sampleStratigraphicUnits.stratigraphicUnit.description'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: partial
-         * @example cafè
-         */
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.interpretation */
         'sampleStratigraphicUnits.stratigraphicUnit.interpretation'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[year]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[type.code]'?: 'asc' | 'desc'
-        'order[type.value]'?: 'asc' | 'desc'
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[gt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[gte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[lt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[lte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[ne]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[between]'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.number[] */
+        'sampleStratigraphicUnits.stratigraphicUnit.number[]'?: number[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.site */
+        'sampleStratigraphicUnits.stratigraphicUnit.site'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.site[] */
+        'sampleStratigraphicUnits.stratigraphicUnit.site[]'?: string[]
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[gt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[gte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[lt]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[lte]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[ne]'?: number
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[between]'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit.year[] */
+        'sampleStratigraphicUnits.stratigraphicUnit.year[]'?: number[]
+        /** @description Sample analyses.summary */
         'analyses.summary'?: string
+        /** @description Sample analysesMicrostratigraphicUnits.summary */
         'analysesMicrostratigraphicUnits.summary'?: string
-        site?: string
-        'site[]'?: string[]
-        type?: string
-        'type[]'?: string[]
-        number?: number
-        'number[]'?: number[]
-        year?: number
-        'year[]'?: number[]
-        'sampleStratigraphicUnits.stratigraphicUnit'?: string
-        'sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
-        'year[between]'?: string
-        'year[gt]'?: string
-        'year[gte]'?: string
-        'year[lt]'?: string
-        'year[lte]'?: string
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
-        'exists[analyses.summary]'?: boolean
-        'exists[analysesMicrostratigraphicUnits.summary]'?: boolean
-        'exists[description]'?: boolean
-        'exists[sampleStratigraphicUnits]'?: boolean
-        'exists[analysesMicrostratigraphicUnits]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description Sample description */
         description?: string
-        /**
-         * @description Filter sample to only those from sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description Sample exists[analyses.summary] */
+        'exists[analyses.summary]'?: boolean
+        /** @description Sample exists[analysesMicrostratigraphicUnits] */
+        'exists[analysesMicrostratigraphicUnits]'?: boolean
+        /** @description Sample exists[analysesMicrostratigraphicUnits.summary] */
+        'exists[analysesMicrostratigraphicUnits.summary]'?: boolean
+        /** @description Sample exists[description] */
+        'exists[description]'?: boolean
+        /** @description Sample exists[sampleStratigraphicUnits] */
+        'exists[sampleStratigraphicUnits]'?: boolean
+        /** @description Sample exists[year] */
+        'exists[year]'?: boolean
+        /** @description When enabled, filters samples to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description Sample number */
+        number?: number
+        /** @description Sample number */
+        'number[gt]'?: number
+        /** @description Sample number */
+        'number[gte]'?: number
+        /** @description Sample number */
+        'number[lt]'?: number
+        /** @description Sample number */
+        'number[lte]'?: number
+        /** @description Sample number */
+        'number[ne]'?: number
+        /** @description Sample number */
+        'number[between]'?: string
+        /** @description Sample number[] */
+        'number[]'?: number[]
+        /** @description Sample order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description Sample order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description Sample order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description Sample order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description Sample order[type.code] */
+        'order[type.code]'?: 'asc' | 'desc'
+        /** @description Sample order[type.value] */
+        'order[type.value]'?: 'asc' | 'desc'
+        /** @description Sample order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit */
+        'sampleStratigraphicUnits.stratigraphicUnit'?: string
+        /** @description Sample sampleStratigraphicUnits.stratigraphicUnit[] */
+        'sampleStratigraphicUnits.stratigraphicUnit[]'?: string[]
         search?: string
+        /** @description Sample site */
+        site?: string
+        /** @description Sample site[] */
+        'site[]'?: string[]
+        /** @description Sample type */
+        type?: string
+        /** @description Sample type[] */
+        'type[]'?: string[]
+        /** @description Sample year */
+        year?: number
+        /** @description Sample year */
+        'year[gt]'?: number
+        /** @description Sample year */
+        'year[gte]'?: number
+        /** @description Sample year */
+        'year[lt]'?: number
+        /** @description Sample year */
+        'year[lte]'?: number
+        /** @description Sample year */
+        'year[ne]'?: number
+        /** @description Sample year */
+        'year[between]'?: string
+        /** @description Sample year[] */
+        'year[]'?: number[]
       }
       header?: never
       path?: never
@@ -48241,30 +52740,30 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[code]'?: 'asc' | 'desc'
-        'order[name]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /** @description SamplingSite code */
         code?: string
+        /** @description SamplingSite code[] */
         'code[]'?: string[]
-        region?: string
-        'region[]'?: string[]
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: name
-         * @example cafè
-         */
-        name?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description SamplingSite description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
-        'region.value'?: string
+        /** @description SamplingSite exists[description] */
         'exists[description]'?: boolean
+        /** @description SamplingSite name */
+        name?: string
+        /** @description SamplingSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+        /** @description SamplingSite region */
+        region?: string
+        /** @description SamplingSite region[] */
+        'region[]'?: string[]
+        /** @description SamplingSite region.value */
+        'region.value'?: string
         /**
          * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
          * @example me
@@ -48503,30 +53002,30 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'order[id]'?: 'asc' | 'desc'
-        'order[code]'?: 'asc' | 'desc'
-        'order[name]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /** @description SamplingSite code */
         code?: string
+        /** @description SamplingSite code[] */
         'code[]'?: string[]
-        region?: string
-        'region[]'?: string[]
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: name
-         * @example cafè
-         */
-        name?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description SamplingSite description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
-        'region.value'?: string
+        /** @description SamplingSite exists[description] */
         'exists[description]'?: boolean
+        /** @description SamplingSite name */
+        name?: string
+        /** @description SamplingSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+        /** @description SamplingSite region */
+        region?: string
+        /** @description SamplingSite region[] */
+        'region[]'?: string[]
+        /** @description SamplingSite region.value */
+        'region.value'?: string
         /**
          * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
          * @example me
@@ -48565,7 +53064,37 @@ export interface operations {
   }
   api_featuresextent_matchedsampling_sites_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description SamplingSite code */
+        code?: string
+        /** @description SamplingSite code[] */
+        'code[]'?: string[]
+        /** @description SamplingSite description */
+        description?: string
+        /** @description SamplingSite exists[description] */
+        'exists[description]'?: boolean
+        /** @description SamplingSite name */
+        name?: string
+        /** @description SamplingSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+        /** @description SamplingSite region */
+        region?: string
+        /** @description SamplingSite region[] */
+        'region[]'?: string[]
+        /** @description SamplingSite region.value */
+        'region.value'?: string
+        /**
+         * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
+         * @example me
+         */
+        search?: string
+      }
       header?: never
       path?: never
       cookie?: never
@@ -48596,7 +53125,37 @@ export interface operations {
   }
   api_featuresnumber_matchedsampling_sites_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description SamplingSite code */
+        code?: string
+        /** @description SamplingSite code[] */
+        'code[]'?: string[]
+        /** @description SamplingSite description */
+        description?: string
+        /** @description SamplingSite exists[description] */
+        'exists[description]'?: boolean
+        /** @description SamplingSite name */
+        name?: string
+        /** @description SamplingSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+        /** @description SamplingSite region */
+        region?: string
+        /** @description SamplingSite region[] */
+        'region[]'?: string[]
+        /** @description SamplingSite region.value */
+        'region.value'?: string
+        /**
+         * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
+         * @example me
+         */
+        search?: string
+      }
       header?: never
       path?: never
       cookie?: never
@@ -48630,30 +53189,30 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[code]'?: 'asc' | 'desc'
-        'order[name]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /** @description SamplingSite code */
         code?: string
+        /** @description SamplingSite code[] */
         'code[]'?: string[]
-        region?: string
-        'region[]'?: string[]
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: name
-         * @example cafè
-         */
-        name?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description SamplingSite description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
-        'region.value'?: string
+        /** @description SamplingSite exists[description] */
         'exists[description]'?: boolean
+        /** @description SamplingSite name */
+        name?: string
+        /** @description SamplingSite order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[name] */
+        'order[name]'?: 'asc' | 'desc'
+        /** @description SamplingSite order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+        /** @description SamplingSite region */
+        region?: string
+        /** @description SamplingSite region[] */
+        'region[]'?: string[]
+        /** @description SamplingSite region.value */
+        'region.value'?: string
         /**
          * @description Search case insensitive match across code (starts with) and name (contains). Up to two characters only code is matched.
          * @example me
@@ -48685,50 +53244,83 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        number?: number
-        'number[]'?: number[]
+        /** @description SamplingStratigraphicUnit chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description SamplingStratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description SamplingStratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description SamplingStratigraphicUnit description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
-        interpretation?: string
+        /** @description SamplingStratigraphicUnit exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[description] */
         'exists[description]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description SamplingStratigraphicUnit interpretation */
+        interpretation?: string
+        /** @description SamplingStratigraphicUnit number */
+        number?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[between]'?: string
+        /** @description SamplingStratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description SamplingStratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
         search?: string
+        /** @description SamplingStratigraphicUnit site */
+        site?: string
+        /** @description SamplingStratigraphicUnit site[] */
+        'site[]'?: string[]
       }
       header?: never
       path: {
@@ -48760,50 +53352,83 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        number?: number
-        'number[]'?: number[]
+        /** @description SamplingStratigraphicUnit chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description SamplingStratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description SamplingStratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description SamplingStratigraphicUnit description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
-        interpretation?: string
+        /** @description SamplingStratigraphicUnit exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[description] */
         'exists[description]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description SamplingStratigraphicUnit interpretation */
+        interpretation?: string
+        /** @description SamplingStratigraphicUnit number */
+        number?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[between]'?: string
+        /** @description SamplingStratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description SamplingStratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
         search?: string
+        /** @description SamplingStratigraphicUnit site */
+        site?: string
+        /** @description SamplingStratigraphicUnit site[] */
+        'site[]'?: string[]
       }
       header?: never
       path?: never
@@ -48820,6 +53445,7 @@ export interface operations {
           'application/ld+json': components['schemas']['HydraCollectionBaseSchema'] & {
             member: components['schemas']['SamplingStratigraphicUnit.jsonld-sampling_su.acl.read'][]
           }
+          'text/csv': components['schemas']['SamplingStratigraphicUnit.csv-sampling_su.acl.read'][]
         }
       }
     }
@@ -49036,49 +53662,83 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'order[id]'?: 'asc' | 'desc'
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        number?: number
-        'number[]'?: number[]
+        /** @description SamplingStratigraphicUnit chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description SamplingStratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description SamplingStratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description SamplingStratigraphicUnit description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
-        interpretation?: string
+        /** @description SamplingStratigraphicUnit exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[description] */
         'exists[description]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description SamplingStratigraphicUnit interpretation */
+        interpretation?: string
+        /** @description SamplingStratigraphicUnit number */
+        number?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[between]'?: string
+        /** @description SamplingStratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description SamplingStratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        search?: string
+        /** @description SamplingStratigraphicUnit site */
+        site?: string
+        /** @description SamplingStratigraphicUnit site[] */
+        'site[]'?: string[]
       }
       header?: never
       path?: never
@@ -49112,7 +53772,85 @@ export interface operations {
   }
   api_featuresextent_matchedsampling_stratigraphic_units_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        chronologyLower?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description SamplingStratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description SamplingStratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description SamplingStratigraphicUnit description */
+        description?: string
+        /** @description SamplingStratigraphicUnit exists[chronologyLower] */
+        'exists[chronologyLower]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[chronologyUpper] */
+        'exists[chronologyUpper]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[description] */
+        'exists[description]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description SamplingStratigraphicUnit interpretation */
+        interpretation?: string
+        /** @description SamplingStratigraphicUnit number */
+        number?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[between]'?: string
+        /** @description SamplingStratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description SamplingStratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        search?: string
+        /** @description SamplingStratigraphicUnit site */
+        site?: string
+        /** @description SamplingStratigraphicUnit site[] */
+        'site[]'?: string[]
+      }
       header?: never
       path?: never
       cookie?: never
@@ -49143,7 +53881,85 @@ export interface operations {
   }
   api_featuresnumber_matchedsampling_stratigraphic_units_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        chronologyLower?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description SamplingStratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description SamplingStratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description SamplingStratigraphicUnit description */
+        description?: string
+        /** @description SamplingStratigraphicUnit exists[chronologyLower] */
+        'exists[chronologyLower]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[chronologyUpper] */
+        'exists[chronologyUpper]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[description] */
+        'exists[description]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description SamplingStratigraphicUnit interpretation */
+        interpretation?: string
+        /** @description SamplingStratigraphicUnit number */
+        number?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[between]'?: string
+        /** @description SamplingStratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description SamplingStratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        search?: string
+        /** @description SamplingStratigraphicUnit site */
+        site?: string
+        /** @description SamplingStratigraphicUnit site[] */
+        'site[]'?: string[]
+      }
       header?: never
       path?: never
       cookie?: never
@@ -49177,49 +53993,83 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        number?: number
-        'number[]'?: number[]
+        /** @description SamplingStratigraphicUnit chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description SamplingStratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description SamplingStratigraphicUnit chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description SamplingStratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description SamplingStratigraphicUnit description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
-        interpretation?: string
+        /** @description SamplingStratigraphicUnit exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[description] */
         'exists[description]'?: boolean
+        /** @description SamplingStratigraphicUnit exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description SamplingStratigraphicUnit interpretation */
+        interpretation?: string
+        /** @description SamplingStratigraphicUnit number */
+        number?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description SamplingStratigraphicUnit number */
+        'number[between]'?: string
+        /** @description SamplingStratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description SamplingStratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SamplingStratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        search?: string
+        /** @description SamplingStratigraphicUnit site */
+        site?: string
+        /** @description SamplingStratigraphicUnit site[] */
+        'site[]'?: string[]
       }
       header?: never
       path?: never
@@ -49246,60 +54096,130 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description SedimentCore exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description SedimentCore mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
-        'mediaObjects.mediaObject.uploadDate[gt]'?: string
-        'mediaObjects.mediaObject.uploadDate[gte]'?: string
-        'mediaObjects.mediaObject.uploadDate[lt]'?: string
-        'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[year]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        'sedimentCoreDepths.stratigraphicUnit'?: string
-        'sedimentCoreDepths.stratigraphicUnit[]'?: string[]
-        number?: number
-        'number[]'?: number[]
-        year?: number
-        'year[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
-        'year[between]'?: string
-        'year[gt]'?: string
-        'year[gte]'?: string
-        'year[lt]'?: string
-        'year[lte]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description SedimentCore mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
         /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
          */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description SedimentCore description */
         description?: string
+        /** @description SedimentCore exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description SedimentCore number */
+        number?: number
+        /** @description SedimentCore number */
+        'number[gt]'?: number
+        /** @description SedimentCore number */
+        'number[gte]'?: number
+        /** @description SedimentCore number */
+        'number[lt]'?: number
+        /** @description SedimentCore number */
+        'number[lte]'?: number
+        /** @description SedimentCore number */
+        'number[ne]'?: number
+        /** @description SedimentCore number */
+        'number[between]'?: string
+        /** @description SedimentCore number[] */
+        'number[]'?: number[]
+        /** @description SedimentCore order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[year] */
+        'order[year]'?: 'asc' | 'desc'
         search?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit */
+        'sedimentCoreDepths.stratigraphicUnit'?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit[] */
+        'sedimentCoreDepths.stratigraphicUnit[]'?: string[]
+        /** @description SedimentCore site */
+        site?: string
+        /** @description SedimentCore site[] */
+        'site[]'?: string[]
+        /** @description SedimentCore year */
+        year?: number
+        /** @description SedimentCore year */
+        'year[gt]'?: number
+        /** @description SedimentCore year */
+        'year[gte]'?: number
+        /** @description SedimentCore year */
+        'year[lt]'?: number
+        /** @description SedimentCore year */
+        'year[lte]'?: number
+        /** @description SedimentCore year */
+        'year[ne]'?: number
+        /** @description SedimentCore year */
+        'year[between]'?: string
+        /** @description SedimentCore year[] */
+        'year[]'?: number[]
       }
       header?: never
       path: {
@@ -49331,60 +54251,130 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description SedimentCore exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description SedimentCore mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
-        'mediaObjects.mediaObject.uploadDate[gt]'?: string
-        'mediaObjects.mediaObject.uploadDate[gte]'?: string
-        'mediaObjects.mediaObject.uploadDate[lt]'?: string
-        'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[year]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        'sedimentCoreDepths.stratigraphicUnit'?: string
-        'sedimentCoreDepths.stratigraphicUnit[]'?: string[]
-        number?: number
-        'number[]'?: number[]
-        year?: number
-        'year[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
-        'year[between]'?: string
-        'year[gt]'?: string
-        'year[gte]'?: string
-        'year[lt]'?: string
-        'year[lte]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description SedimentCore mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
         /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
          */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description SedimentCore description */
         description?: string
+        /** @description SedimentCore exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description SedimentCore number */
+        number?: number
+        /** @description SedimentCore number */
+        'number[gt]'?: number
+        /** @description SedimentCore number */
+        'number[gte]'?: number
+        /** @description SedimentCore number */
+        'number[lt]'?: number
+        /** @description SedimentCore number */
+        'number[lte]'?: number
+        /** @description SedimentCore number */
+        'number[ne]'?: number
+        /** @description SedimentCore number */
+        'number[between]'?: string
+        /** @description SedimentCore number[] */
+        'number[]'?: number[]
+        /** @description SedimentCore order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[year] */
+        'order[year]'?: 'asc' | 'desc'
         search?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit */
+        'sedimentCoreDepths.stratigraphicUnit'?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit[] */
+        'sedimentCoreDepths.stratigraphicUnit[]'?: string[]
+        /** @description SedimentCore site */
+        site?: string
+        /** @description SedimentCore site[] */
+        'site[]'?: string[]
+        /** @description SedimentCore year */
+        year?: number
+        /** @description SedimentCore year */
+        'year[gt]'?: number
+        /** @description SedimentCore year */
+        'year[gte]'?: number
+        /** @description SedimentCore year */
+        'year[lt]'?: number
+        /** @description SedimentCore year */
+        'year[lte]'?: number
+        /** @description SedimentCore year */
+        'year[ne]'?: number
+        /** @description SedimentCore year */
+        'year[between]'?: string
+        /** @description SedimentCore year[] */
+        'year[]'?: number[]
       }
       header?: never
       path?: never
@@ -49618,59 +54608,130 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description SedimentCore exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description SedimentCore mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
-        'mediaObjects.mediaObject.uploadDate[gt]'?: string
-        'mediaObjects.mediaObject.uploadDate[gte]'?: string
-        'mediaObjects.mediaObject.uploadDate[lt]'?: string
-        'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[year]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        'sedimentCoreDepths.stratigraphicUnit'?: string
-        'sedimentCoreDepths.stratigraphicUnit[]'?: string[]
-        number?: number
-        'number[]'?: number[]
-        year?: number
-        'year[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
-        'year[between]'?: string
-        'year[gt]'?: string
-        'year[gte]'?: string
-        'year[lt]'?: string
-        'year[lte]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description SedimentCore mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
         /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
          */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description SedimentCore description */
         description?: string
+        /** @description SedimentCore exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description SedimentCore number */
+        number?: number
+        /** @description SedimentCore number */
+        'number[gt]'?: number
+        /** @description SedimentCore number */
+        'number[gte]'?: number
+        /** @description SedimentCore number */
+        'number[lt]'?: number
+        /** @description SedimentCore number */
+        'number[lte]'?: number
+        /** @description SedimentCore number */
+        'number[ne]'?: number
+        /** @description SedimentCore number */
+        'number[between]'?: string
+        /** @description SedimentCore number[] */
+        'number[]'?: number[]
+        /** @description SedimentCore order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        search?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit */
+        'sedimentCoreDepths.stratigraphicUnit'?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit[] */
+        'sedimentCoreDepths.stratigraphicUnit[]'?: string[]
+        /** @description SedimentCore site */
+        site?: string
+        /** @description SedimentCore site[] */
+        'site[]'?: string[]
+        /** @description SedimentCore year */
+        year?: number
+        /** @description SedimentCore year */
+        'year[gt]'?: number
+        /** @description SedimentCore year */
+        'year[gte]'?: number
+        /** @description SedimentCore year */
+        'year[lt]'?: number
+        /** @description SedimentCore year */
+        'year[lte]'?: number
+        /** @description SedimentCore year */
+        'year[ne]'?: number
+        /** @description SedimentCore year */
+        'year[between]'?: string
+        /** @description SedimentCore year[] */
+        'year[]'?: number[]
       }
       header?: never
       path?: never
@@ -49704,7 +54765,132 @@ export interface operations {
   }
   api_featuresextent_matchedsediment_cores_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description SedimentCore exists[mediaObjects.mediaObject.description] */
+        'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description SedimentCore mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description SedimentCore mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description SedimentCore mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description SedimentCore description */
+        description?: string
+        /** @description SedimentCore exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description SedimentCore number */
+        number?: number
+        /** @description SedimentCore number */
+        'number[gt]'?: number
+        /** @description SedimentCore number */
+        'number[gte]'?: number
+        /** @description SedimentCore number */
+        'number[lt]'?: number
+        /** @description SedimentCore number */
+        'number[lte]'?: number
+        /** @description SedimentCore number */
+        'number[ne]'?: number
+        /** @description SedimentCore number */
+        'number[between]'?: string
+        /** @description SedimentCore number[] */
+        'number[]'?: number[]
+        /** @description SedimentCore order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        search?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit */
+        'sedimentCoreDepths.stratigraphicUnit'?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit[] */
+        'sedimentCoreDepths.stratigraphicUnit[]'?: string[]
+        /** @description SedimentCore site */
+        site?: string
+        /** @description SedimentCore site[] */
+        'site[]'?: string[]
+        /** @description SedimentCore year */
+        year?: number
+        /** @description SedimentCore year */
+        'year[gt]'?: number
+        /** @description SedimentCore year */
+        'year[gte]'?: number
+        /** @description SedimentCore year */
+        'year[lt]'?: number
+        /** @description SedimentCore year */
+        'year[lte]'?: number
+        /** @description SedimentCore year */
+        'year[ne]'?: number
+        /** @description SedimentCore year */
+        'year[between]'?: string
+        /** @description SedimentCore year[] */
+        'year[]'?: number[]
+      }
       header?: never
       path?: never
       cookie?: never
@@ -49735,7 +54921,132 @@ export interface operations {
   }
   api_featuresnumber_matchedsediment_cores_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description SedimentCore exists[mediaObjects.mediaObject.description] */
+        'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description SedimentCore mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description SedimentCore mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description SedimentCore mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description SedimentCore description */
+        description?: string
+        /** @description SedimentCore exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description SedimentCore number */
+        number?: number
+        /** @description SedimentCore number */
+        'number[gt]'?: number
+        /** @description SedimentCore number */
+        'number[gte]'?: number
+        /** @description SedimentCore number */
+        'number[lt]'?: number
+        /** @description SedimentCore number */
+        'number[lte]'?: number
+        /** @description SedimentCore number */
+        'number[ne]'?: number
+        /** @description SedimentCore number */
+        'number[between]'?: string
+        /** @description SedimentCore number[] */
+        'number[]'?: number[]
+        /** @description SedimentCore order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        search?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit */
+        'sedimentCoreDepths.stratigraphicUnit'?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit[] */
+        'sedimentCoreDepths.stratigraphicUnit[]'?: string[]
+        /** @description SedimentCore site */
+        site?: string
+        /** @description SedimentCore site[] */
+        'site[]'?: string[]
+        /** @description SedimentCore year */
+        year?: number
+        /** @description SedimentCore year */
+        'year[gt]'?: number
+        /** @description SedimentCore year */
+        'year[gte]'?: number
+        /** @description SedimentCore year */
+        'year[lt]'?: number
+        /** @description SedimentCore year */
+        'year[lte]'?: number
+        /** @description SedimentCore year */
+        'year[ne]'?: number
+        /** @description SedimentCore year */
+        'year[between]'?: string
+        /** @description SedimentCore year[] */
+        'year[]'?: number[]
+      }
       header?: never
       path?: never
       cookie?: never
@@ -49769,59 +55080,130 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description SedimentCore exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
-        'mediaObjects.mediaObject.sha256'?: string
-        'mediaObjects.mediaObject.sha256[]'?: string[]
-        'mediaObjects.mediaObject.originalFilename'?: string
-        'mediaObjects.mediaObject.mimeType'?: string
-        'mediaObjects.mediaObject.type.group'?: string
-        'mediaObjects.mediaObject.type.group[]'?: string[]
-        'mediaObjects.mediaObject.type'?: string
-        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
-        'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description SedimentCore mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description SedimentCore mediaObjects.mediaObject.size */
         'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
-        'mediaObjects.mediaObject.uploadDate[gt]'?: string
-        'mediaObjects.mediaObject.uploadDate[gte]'?: string
-        'mediaObjects.mediaObject.uploadDate[lt]'?: string
-        'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[id]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[year]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        site?: string
-        'site[]'?: string[]
-        'sedimentCoreDepths.stratigraphicUnit'?: string
-        'sedimentCoreDepths.stratigraphicUnit[]'?: string[]
-        number?: number
-        'number[]'?: number[]
-        year?: number
-        'year[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
-        'year[between]'?: string
-        'year[gt]'?: string
-        'year[gte]'?: string
-        'year[lt]'?: string
-        'year[lte]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description SedimentCore mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
         /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
          */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description SedimentCore mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description SedimentCore mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
+        /** @description SedimentCore mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description SedimentCore description */
         description?: string
+        /** @description SedimentCore exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
+        /** @description SedimentCore number */
+        number?: number
+        /** @description SedimentCore number */
+        'number[gt]'?: number
+        /** @description SedimentCore number */
+        'number[gte]'?: number
+        /** @description SedimentCore number */
+        'number[lt]'?: number
+        /** @description SedimentCore number */
+        'number[lte]'?: number
+        /** @description SedimentCore number */
+        'number[ne]'?: number
+        /** @description SedimentCore number */
+        'number[between]'?: string
+        /** @description SedimentCore number[] */
+        'number[]'?: number[]
+        /** @description SedimentCore order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description SedimentCore order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        search?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit */
+        'sedimentCoreDepths.stratigraphicUnit'?: string
+        /** @description SedimentCore sedimentCoreDepths.stratigraphicUnit[] */
+        'sedimentCoreDepths.stratigraphicUnit[]'?: string[]
+        /** @description SedimentCore site */
+        site?: string
+        /** @description SedimentCore site[] */
+        'site[]'?: string[]
+        /** @description SedimentCore year */
+        year?: number
+        /** @description SedimentCore year */
+        'year[gt]'?: number
+        /** @description SedimentCore year */
+        'year[gte]'?: number
+        /** @description SedimentCore year */
+        'year[lt]'?: number
+        /** @description SedimentCore year */
+        'year[lte]'?: number
+        /** @description SedimentCore year */
+        'year[ne]'?: number
+        /** @description SedimentCore year */
+        'year[between]'?: string
+        /** @description SedimentCore year[] */
+        'year[]'?: number[]
       }
       header?: never
       path?: never
@@ -51520,7 +56902,7 @@ export interface operations {
          */
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
         'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */
@@ -51739,7 +57121,7 @@ export interface operations {
          */
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
         'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */
@@ -52160,7 +57542,7 @@ export interface operations {
          */
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
         'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */
@@ -52381,7 +57763,7 @@ export interface operations {
          */
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
         'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */
@@ -52600,7 +57982,7 @@ export interface operations {
          */
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
         'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */
@@ -52821,7 +58203,7 @@ export interface operations {
          */
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
-        'mediaObjects.mediaObject.uploadDate[]'?: string
+        'mediaObjects.mediaObject.uploadDate[]'?: string[]
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
         'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */

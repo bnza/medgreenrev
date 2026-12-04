@@ -2,12 +2,6 @@
 
 namespace App\Entity\Data;
 
-use ApiPlatform\Doctrine\Orm\Filter\BooleanFilter;
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -18,6 +12,16 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\OpenApi\Model;
 use App\Entity\Auth\User;
 use App\Entity\Vocabulary\MediaObject\Type;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\BooleanQueryParameter;
+use App\Metadata\QueryParameter\DateTimeRangeQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\PartialStringQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\Service\MediaObjectThumbnailer;
 use App\State\MediaObjectPostProcessor;
 use Doctrine\ORM\Mapping as ORM;
@@ -46,7 +50,37 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
                 'sha256' => '^[a-f0-9]{64}$',
             ],
         ),
-        new GetCollection(),
+        new GetCollection(
+            parameters: [
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'mimeType' => new PartialStringQueryParameter(property: 'mimeType'),
+                'originalFilename' => new PartialStringQueryParameter(property: 'originalFilename'),
+                'public' => new BooleanQueryParameter(property: 'public'),
+                'sha256' => new ExactStringQueryParameter(property: 'sha256'),
+                'sha256[]' => new ArrayQueryParameter(property: 'sha256'),
+                'size' => new IntegerRangeQueryParameter(property: 'size'),
+                'size[]' => new ArrayQueryParameter(property: 'size', itemsSchema: ['type' => 'integer']),
+                'type' => new IriQueryParameter(property: 'type', targetClass: Type::class),
+                'type[]' => new ArrayQueryParameter(property: 'type'),
+                'type.group' => new ExactStringQueryParameter(property: 'type.group'),
+                'type.group[]' => new ArrayQueryParameter(property: 'type.group'),
+                'uploadDate' => new DateTimeRangeQueryParameter(property: 'uploadDate'),
+                'uploadDate[]' => new ArrayQueryParameter(property: 'uploadDate'),
+                'uploadedBy.email' => new PartialStringQueryParameter(property: 'uploadedBy.email'),
+                'order[description]' => new RequestedOrderQueryParameter(property: 'description'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[mimeType]' => new RequestedOrderQueryParameter(property: 'mimeType'),
+                'order[originalFilename]' => new RequestedOrderQueryParameter(property: 'originalFilename'),
+                'order[public]' => new RequestedOrderQueryParameter(property: 'public'),
+                'order[sha256]' => new RequestedOrderQueryParameter(property: 'sha256'),
+                'order[size]' => new RequestedOrderQueryParameter(property: 'size'),
+                'order[type.group]' => new RequestedOrderQueryParameter(property: 'type.group'),
+                'order[type.value]' => new RequestedOrderQueryParameter(property: 'type.value'),
+                'order[uploadDate]' => new RequestedOrderQueryParameter(property: 'uploadDate'),
+                'order[uploadedBy.email]' => new RequestedOrderQueryParameter(property: 'uploadedBy.email'),
+            ],
+        ),
         new Post(
             inputFormats: ['multipart' => ['multipart/form-data']],
             openapi: new Model\Operation(
@@ -98,50 +132,6 @@ use Vich\UploaderBundle\Mapping\Attribute as Vich;
     order: ['id' => 'DESC'],
 )]
 #[Vich\Uploadable]
-#[ApiFilter(OrderFilter::class, properties: [
-    'id',
-    'mimeType',
-    'originalFilename',
-    'public',
-    'sha256',
-    'type',
-    'type.group',
-    'type.value',
-    'size',
-    'description',
-    'uploadedBy.email',
-    'uploadDate',
-])]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'sha256' => 'exact',
-        'originalFilename' => 'ipartial',
-        'mimeType' => 'ipartial',
-        'type.group' => 'exact',
-        'type' => 'exact',
-        'description' => 'ipartial',
-        'uploadedBy.email' => 'ipartial',
-        'uploadDate' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    BooleanFilter::class,
-    properties: ['public']
-)]
-#[ApiFilter(
-    RangeFilter::class,
-    properties: [
-        'size',
-        'uploadDate',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'description',
-    ]
-)]
 #[UniqueEntity(
     fields: ['sha256'],
     message: 'Duplicate media.',

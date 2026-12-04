@@ -278,6 +278,71 @@ class ApiResourceSamplingSiteTest extends AbstractApiTestCase
         $this->assertSame(404, $response->getStatusCode());
     }
 
+    public function testGetCollectionCsvExport(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/sampling_sites', [
+            'headers' => ['Accept' => 'text/csv'],
+        ]);
+        $this->assertSame(200, $response->getStatusCode());
+        $this->assertStringStartsWith('text/csv', $response->getHeaders()['content-type'][0]);
+        $this->assertNotEmpty($response->getContent());
+    }
+
+    public function testCollectionFilters(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/sampling_sites');
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertNotEmpty($data['member']);
+
+        $item = $data['member'][0];
+        $code = $item['code'];
+        $regionIri = $item['region']['@id'];
+        $regionValue = $item['region']['value'];
+
+        // Filter by region IRI
+        $res = $this->apiRequest($client, 'GET', '/api/data/sampling_sites?region='.$regionIri);
+        $this->assertResponseIsSuccessful();
+        $this->assertGreaterThan(0, $res->toArray()['totalItems']);
+
+        // Filter by region[] array
+        $res = $this->apiRequest($client, 'GET', '/api/data/sampling_sites?region[]='.$regionIri);
+        $this->assertResponseIsSuccessful();
+        $this->assertGreaterThan(0, $res->toArray()['totalItems']);
+
+        // Filter by region.value
+        $res = $this->apiRequest($client, 'GET', '/api/data/sampling_sites?region.value='.$regionValue);
+        $this->assertResponseIsSuccessful();
+        $this->assertGreaterThan(0, $res->toArray()['totalItems']);
+
+        // Filter by code[] array
+        $res = $this->apiRequest($client, 'GET', '/api/data/sampling_sites?code[]='.$code);
+        $this->assertResponseIsSuccessful();
+        $this->assertGreaterThan(0, $res->toArray()['totalItems']);
+
+        // Filter by exists[description]
+        $res = $this->apiRequest($client, 'GET', '/api/data/sampling_sites?exists[description]=true');
+        $this->assertResponseIsSuccessful();
+
+        $res = $this->apiRequest($client, 'GET', '/api/data/sampling_sites?exists[description]=false');
+        $this->assertResponseIsSuccessful();
+    }
+
+    public function testCollectionOrdering(): void
+    {
+        $client = self::createClient();
+
+        foreach (['order[code]=ASC', 'order[name]=DESC', 'order[region.value]=ASC', 'order[id]=ASC'] as $orderParam) {
+            $response = $this->apiRequest($client, 'GET', '/api/data/sampling_sites?'.$orderParam);
+            $this->assertResponseIsSuccessful();
+            $this->assertArrayHasKey('member', $response->toArray());
+        }
+    }
+
     private function createUser(string $email, string $password, array $roles): void
     {
         $container = self::getContainer();

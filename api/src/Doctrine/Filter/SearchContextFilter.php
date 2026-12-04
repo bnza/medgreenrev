@@ -19,7 +19,7 @@ final class SearchContextFilter extends AbstractFilter
     public function __construct(
         ?ManagerRegistry $managerRegistry = null,
         ?LoggerInterface $logger = null,
-        ?array $properties = ['search'],
+        ?array $properties = ['search' => null],
         ?NameConverterInterface $nameConverter = null,
     ) {
         parent::__construct($managerRegistry, $logger, $properties, $nameConverter);

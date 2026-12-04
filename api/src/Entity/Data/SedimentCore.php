@@ -2,11 +2,6 @@
 
 namespace App\Entity\Data;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -16,15 +11,24 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Dto\Output\WfsGetFeatureCollectionExtentMatched;
 use App\Dto\Output\WfsGetFeatureCollectionNumberMatched;
 use App\Entity\Data\Join\MediaObject\MediaObjectSedimentCore;
 use App\Entity\Data\Join\SedimentCoreDepth;
 use App\Entity\Data\View\Code\SedimentCoreCodeView;
-use App\Metadata\Attribute\SubResourceFilters\ApiMediaObjectSubresourceFilters;
+use App\Entity\Vocabulary\MediaObject\Type as MediaObjectType;
 use App\Metadata\ExportFeatureCollection;
 use App\Metadata\GetAggregatedFeatureCollection;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\BooleanQueryParameter;
+use App\Metadata\QueryParameter\DateTimeRangeQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\PartialStringQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\State\GeoserverAggregatedExtentMatchedProvider;
 use App\State\GeoserverAggregatedNumberMatchedProvider;
 use App\Validator as AppAssert;
@@ -53,11 +57,44 @@ use Symfony\Component\Validator\Constraints as Assert;
             uriTemplate: '/data/sediment_cores',
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
             parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
                 'search' => new QueryParameter(
                     filter: 'app.filter.sediment_core_code_search',
                     property: 'codeView.code',
                 ),
-            ]
+                'sedimentCoreDepths.stratigraphicUnit' => new IriQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit', targetClass: SamplingStratigraphicUnit::class),
+                'sedimentCoreDepths.stratigraphicUnit[]' => new ArrayQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit'),
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'year' => new IntegerRangeQueryParameter(property: 'year'),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/data/sampling_sites/{parentId}/sediment_cores',
@@ -69,11 +106,44 @@ use Symfony\Component\Validator\Constraints as Assert;
                 ),
             ],
             parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
                 'search' => new QueryParameter(
                     filter: 'app.filter.sediment_core_code_search',
                     property: 'codeView.code',
                 ),
-            ]
+                'sedimentCoreDepths.stratigraphicUnit' => new IriQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit', targetClass: SamplingStratigraphicUnit::class),
+                'sedimentCoreDepths.stratigraphicUnit[]' => new ArrayQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit'),
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'year' => new IntegerRangeQueryParameter(property: 'year'),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+            ],
         ),
         new Post(
             uriTemplate: '/data/sediment_cores',
@@ -96,6 +166,46 @@ use Symfony\Component\Validator\Constraints as Assert;
             parentAccessor: 'site',
             entityTypeName: 'mgr:sediment_cores',
             propertyNames: ['id', 'code', 'name'],
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'search' => new QueryParameter(
+                    filter: 'app.filter.sediment_core_code_search',
+                    property: 'codeView.code',
+                    hydra: false,
+                ),
+                'sedimentCoreDepths.stratigraphicUnit' => new IriQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit', targetClass: SamplingStratigraphicUnit::class, hydra: false),
+                'sedimentCoreDepths.stratigraphicUnit[]' => new ArrayQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit'),
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'year' => new IntegerRangeQueryParameter(property: 'year', hydra: false),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+            ],
         ),
 
         // Number of matched features (aggregated)
@@ -105,6 +215,46 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_number_matched:read']],
             output: WfsGetFeatureCollectionNumberMatched::class,
             provider: GeoserverAggregatedNumberMatchedProvider::class,
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'search' => new QueryParameter(
+                    filter: 'app.filter.sediment_core_code_search',
+                    property: 'codeView.code',
+                    hydra: false,
+                ),
+                'sedimentCoreDepths.stratigraphicUnit' => new IriQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit', targetClass: SamplingStratigraphicUnit::class, hydra: false),
+                'sedimentCoreDepths.stratigraphicUnit[]' => new ArrayQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit'),
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'year' => new IntegerRangeQueryParameter(property: 'year', hydra: false),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+            ],
         ),
 
         // Bounding box extent of matched features (aggregated)
@@ -114,51 +264,97 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_extent_matched:read']],
             output: WfsGetFeatureCollectionExtentMatched::class,
             provider: GeoserverAggregatedExtentMatchedProvider::class,
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'search' => new QueryParameter(
+                    filter: 'app.filter.sediment_core_code_search',
+                    property: 'codeView.code',
+                    hydra: false,
+                ),
+                'sedimentCoreDepths.stratigraphicUnit' => new IriQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit', targetClass: SamplingStratigraphicUnit::class, hydra: false),
+                'sedimentCoreDepths.stratigraphicUnit[]' => new ArrayQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit'),
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'year' => new IntegerRangeQueryParameter(property: 'year', hydra: false),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+            ],
         ),
 
         // Export feature collection
         new ExportFeatureCollection(
             uriTemplate: '/features/export/sediment_cores',
             typeName: 'mgr:sediment_cores',
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'search' => new QueryParameter(
+                    filter: 'app.filter.sediment_core_code_search',
+                    property: 'codeView.code',
+                    hydra: false,
+                ),
+                'sedimentCoreDepths.stratigraphicUnit' => new IriQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit', targetClass: SamplingStratigraphicUnit::class, hydra: false),
+                'sedimentCoreDepths.stratigraphicUnit[]' => new ArrayQueryParameter(property: 'sedimentCoreDepths.stratigraphicUnit'),
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'year' => new IntegerRangeQueryParameter(property: 'year', hydra: false),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+            ],
         ),
     ],
     normalizationContext: ['groups' => ['sediment_core:acl:read']],
     order: ['id' => 'DESC'],
 )]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: [
-        'codeView.code', 'id', 'site.code', 'year', 'number']
-)]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'site' => 'exact',
-        'sedimentCoreDepths.stratigraphicUnit' => 'exact',
-        'number' => 'exact',
-        'year' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    RangeFilter::class,
-    properties: [
-        'number',
-        'year',
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'description',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'mediaObjects',
-    ]
-)]
-#[ApiMediaObjectSubresourceFilters('mediaObjects.mediaObject')]
 #[UniqueEntity(
     fields: ['site', 'year', 'number'],
     message: 'Duplicate [site, year, number] combination.',

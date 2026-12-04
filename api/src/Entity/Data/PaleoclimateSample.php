@@ -2,13 +2,6 @@
 
 namespace App\Entity\Data;
 
-use ApiPlatform\Doctrine\Orm\Filter\BooleanFilter;
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\NumericFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -17,14 +10,23 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Dto\Output\WfsGetFeatureCollectionExtentMatched;
 use App\Dto\Output\WfsGetFeatureCollectionNumberMatched;
 use App\Entity\Data\Join\MediaObject\MediaObjectPaleoclimateSample;
 use App\Entity\Data\View\Code\PaleoclimateSampleCodeView;
-use App\Metadata\Attribute\SubResourceFilters\ApiMediaObjectSubresourceFilters;
+use App\Entity\Vocabulary\MediaObject\Type as MediaObjectType;
 use App\Metadata\ExportFeatureCollection;
 use App\Metadata\GetAggregatedFeatureCollection;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\BooleanQueryParameter;
+use App\Metadata\QueryParameter\DateTimeRangeQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\PartialStringQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\State\GeoserverFeatureCollectionExtentMatchedProvider;
 use App\State\GeoserverFeatureCollectionNumberMatchedProvider;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -49,6 +51,60 @@ use Symfony\Component\Validator\Constraints as Assert;
         new GetCollection(
             uriTemplate: '/data/paleoclimate_samples',
             normalizationContext: ['groups' => ['paleoclimate_sample:acl:read', 'paleoclimate_sampling_sites:acl:read']],
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower'),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'fluidInclusions' => new BooleanQueryParameter(property: 'fluidInclusions'),
+                'length' => new IntegerRangeQueryParameter(property: 'length'),
+                'length[]' => new ArrayQueryParameter(property: 'length', itemsSchema: ['type' => 'integer']),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[fluidInclusions]' => new RequestedOrderQueryParameter(property: 'fluidInclusions'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[length]' => new RequestedOrderQueryParameter(property: 'length'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[petrographicDescriptions]' => new RequestedOrderQueryParameter(property: 'petrographicDescriptions'),
+                'order[precipitationRecord]' => new RequestedOrderQueryParameter(property: 'precipitationRecord'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[stableIsotopes]' => new RequestedOrderQueryParameter(property: 'stableIsotopes'),
+                'order[temperatureRecord]' => new RequestedOrderQueryParameter(property: 'temperatureRecord'),
+                'order[traceElements]' => new RequestedOrderQueryParameter(property: 'traceElements'),
+                'petrographicDescriptions' => new BooleanQueryParameter(property: 'petrographicDescriptions'),
+                'precipitationRecord' => new BooleanQueryParameter(property: 'precipitationRecord'),
+                'site' => new IriQueryParameter(property: 'site', targetClass: PaleoclimateSamplingSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'stableIsotopes' => new BooleanQueryParameter(property: 'stableIsotopes'),
+                'temperatureRecord' => new BooleanQueryParameter(property: 'temperatureRecord'),
+                'traceElements' => new BooleanQueryParameter(property: 'traceElements'),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/data/paleoclimate_sampling_sites/{parentId}/samples',
@@ -58,7 +114,61 @@ use Symfony\Component\Validator\Constraints as Assert;
                     toProperty: 'site',
                     fromClass: PaleoclimateSamplingSite::class,
                 ),
-            ]
+            ],
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower'),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'fluidInclusions' => new BooleanQueryParameter(property: 'fluidInclusions'),
+                'length' => new IntegerRangeQueryParameter(property: 'length'),
+                'length[]' => new ArrayQueryParameter(property: 'length', itemsSchema: ['type' => 'integer']),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[fluidInclusions]' => new RequestedOrderQueryParameter(property: 'fluidInclusions'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[length]' => new RequestedOrderQueryParameter(property: 'length'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[petrographicDescriptions]' => new RequestedOrderQueryParameter(property: 'petrographicDescriptions'),
+                'order[precipitationRecord]' => new RequestedOrderQueryParameter(property: 'precipitationRecord'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[stableIsotopes]' => new RequestedOrderQueryParameter(property: 'stableIsotopes'),
+                'order[temperatureRecord]' => new RequestedOrderQueryParameter(property: 'temperatureRecord'),
+                'order[traceElements]' => new RequestedOrderQueryParameter(property: 'traceElements'),
+                'petrographicDescriptions' => new BooleanQueryParameter(property: 'petrographicDescriptions'),
+                'precipitationRecord' => new BooleanQueryParameter(property: 'precipitationRecord'),
+                'site' => new IriQueryParameter(property: 'site', targetClass: PaleoclimateSamplingSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'stableIsotopes' => new BooleanQueryParameter(property: 'stableIsotopes'),
+                'temperatureRecord' => new BooleanQueryParameter(property: 'temperatureRecord'),
+                'traceElements' => new BooleanQueryParameter(property: 'traceElements'),
+            ],
         ),
         new Get(
             uriTemplate: '/features/number_matched/paleoclimate_samples',
@@ -66,6 +176,60 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_number_matched:read']],
             output: WfsGetFeatureCollectionNumberMatched::class,
             provider: GeoserverFeatureCollectionNumberMatchedProvider::class,
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'fluidInclusions' => new BooleanQueryParameter(property: 'fluidInclusions', hydra: false),
+                'length' => new IntegerRangeQueryParameter(property: 'length', hydra: false),
+                'length[]' => new ArrayQueryParameter(property: 'length', itemsSchema: ['type' => 'integer']),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[fluidInclusions]' => new RequestedOrderQueryParameter(property: 'fluidInclusions'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[length]' => new RequestedOrderQueryParameter(property: 'length'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[petrographicDescriptions]' => new RequestedOrderQueryParameter(property: 'petrographicDescriptions'),
+                'order[precipitationRecord]' => new RequestedOrderQueryParameter(property: 'precipitationRecord'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[stableIsotopes]' => new RequestedOrderQueryParameter(property: 'stableIsotopes'),
+                'order[temperatureRecord]' => new RequestedOrderQueryParameter(property: 'temperatureRecord'),
+                'order[traceElements]' => new RequestedOrderQueryParameter(property: 'traceElements'),
+                'petrographicDescriptions' => new BooleanQueryParameter(property: 'petrographicDescriptions', hydra: false),
+                'precipitationRecord' => new BooleanQueryParameter(property: 'precipitationRecord', hydra: false),
+                'site' => new IriQueryParameter(property: 'site', targetClass: PaleoclimateSamplingSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'stableIsotopes' => new BooleanQueryParameter(property: 'stableIsotopes', hydra: false),
+                'temperatureRecord' => new BooleanQueryParameter(property: 'temperatureRecord', hydra: false),
+                'traceElements' => new BooleanQueryParameter(property: 'traceElements', hydra: false),
+            ],
         ),
         new Get(
             uriTemplate: '/features/extent_matched/paleoclimate_samples',
@@ -73,6 +237,60 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_extent_matched:read']],
             output: WfsGetFeatureCollectionExtentMatched::class,
             provider: GeoserverFeatureCollectionExtentMatchedProvider::class,
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'fluidInclusions' => new BooleanQueryParameter(property: 'fluidInclusions', hydra: false),
+                'length' => new IntegerRangeQueryParameter(property: 'length', hydra: false),
+                'length[]' => new ArrayQueryParameter(property: 'length', itemsSchema: ['type' => 'integer']),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[fluidInclusions]' => new RequestedOrderQueryParameter(property: 'fluidInclusions'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[length]' => new RequestedOrderQueryParameter(property: 'length'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[petrographicDescriptions]' => new RequestedOrderQueryParameter(property: 'petrographicDescriptions'),
+                'order[precipitationRecord]' => new RequestedOrderQueryParameter(property: 'precipitationRecord'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[stableIsotopes]' => new RequestedOrderQueryParameter(property: 'stableIsotopes'),
+                'order[temperatureRecord]' => new RequestedOrderQueryParameter(property: 'temperatureRecord'),
+                'order[traceElements]' => new RequestedOrderQueryParameter(property: 'traceElements'),
+                'petrographicDescriptions' => new BooleanQueryParameter(property: 'petrographicDescriptions', hydra: false),
+                'precipitationRecord' => new BooleanQueryParameter(property: 'precipitationRecord', hydra: false),
+                'site' => new IriQueryParameter(property: 'site', targetClass: PaleoclimateSamplingSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'stableIsotopes' => new BooleanQueryParameter(property: 'stableIsotopes', hydra: false),
+                'temperatureRecord' => new BooleanQueryParameter(property: 'temperatureRecord', hydra: false),
+                'traceElements' => new BooleanQueryParameter(property: 'traceElements', hydra: false),
+            ],
         ),
         new GetAggregatedFeatureCollection(
             uriTemplate: '/features/paleoclimate_samples.{_format}',
@@ -80,10 +298,118 @@ use Symfony\Component\Validator\Constraints as Assert;
             parentAccessor: 'site',
             entityTypeName: 'mgr:paleoclimate_samples',
             propertyNames: ['id', 'code', 'name'],
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower'),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'fluidInclusions' => new BooleanQueryParameter(property: 'fluidInclusions'),
+                'length' => new IntegerRangeQueryParameter(property: 'length'),
+                'length[]' => new ArrayQueryParameter(property: 'length', itemsSchema: ['type' => 'integer']),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[fluidInclusions]' => new RequestedOrderQueryParameter(property: 'fluidInclusions'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[length]' => new RequestedOrderQueryParameter(property: 'length'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[petrographicDescriptions]' => new RequestedOrderQueryParameter(property: 'petrographicDescriptions'),
+                'order[precipitationRecord]' => new RequestedOrderQueryParameter(property: 'precipitationRecord'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[stableIsotopes]' => new RequestedOrderQueryParameter(property: 'stableIsotopes'),
+                'order[temperatureRecord]' => new RequestedOrderQueryParameter(property: 'temperatureRecord'),
+                'order[traceElements]' => new RequestedOrderQueryParameter(property: 'traceElements'),
+                'petrographicDescriptions' => new BooleanQueryParameter(property: 'petrographicDescriptions'),
+                'precipitationRecord' => new BooleanQueryParameter(property: 'precipitationRecord'),
+                'site' => new IriQueryParameter(property: 'site', targetClass: PaleoclimateSamplingSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'stableIsotopes' => new BooleanQueryParameter(property: 'stableIsotopes'),
+                'temperatureRecord' => new BooleanQueryParameter(property: 'temperatureRecord'),
+                'traceElements' => new BooleanQueryParameter(property: 'traceElements'),
+            ],
         ),
         new ExportFeatureCollection(
             uriTemplate: '/features/export/paleoclimate_samples',
             typeName: 'mgr:sampling_sites',
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower'),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'fluidInclusions' => new BooleanQueryParameter(property: 'fluidInclusions'),
+                'length' => new IntegerRangeQueryParameter(property: 'length'),
+                'length[]' => new ArrayQueryParameter(property: 'length', itemsSchema: ['type' => 'integer']),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[fluidInclusions]' => new RequestedOrderQueryParameter(property: 'fluidInclusions'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[length]' => new RequestedOrderQueryParameter(property: 'length'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[petrographicDescriptions]' => new RequestedOrderQueryParameter(property: 'petrographicDescriptions'),
+                'order[precipitationRecord]' => new RequestedOrderQueryParameter(property: 'precipitationRecord'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[stableIsotopes]' => new RequestedOrderQueryParameter(property: 'stableIsotopes'),
+                'order[temperatureRecord]' => new RequestedOrderQueryParameter(property: 'temperatureRecord'),
+                'order[traceElements]' => new RequestedOrderQueryParameter(property: 'traceElements'),
+                'petrographicDescriptions' => new BooleanQueryParameter(property: 'petrographicDescriptions'),
+                'precipitationRecord' => new BooleanQueryParameter(property: 'precipitationRecord'),
+                'site' => new IriQueryParameter(property: 'site', targetClass: PaleoclimateSamplingSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'stableIsotopes' => new BooleanQueryParameter(property: 'stableIsotopes'),
+                'temperatureRecord' => new BooleanQueryParameter(property: 'temperatureRecord'),
+                'traceElements' => new BooleanQueryParameter(property: 'traceElements'),
+            ],
         ),
         new Delete(
             uriTemplate: '/data/paleoclimate_samples/{id}',
@@ -99,80 +425,10 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['paleoclimate_sample:create']],
     order: ['id' => 'DESC'],
 )]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: [
-        'codeView.code',
-        'id',
-        'length',
-        'site.code',
-        'number',
-        'chronologyLower',
-        'chronologyUpper',
-        'temperatureRecord',
-        'precipitationRecord',
-        'stableIsotopes',
-        'traceElements',
-        'petrographicDescriptions',
-        'fluidInclusions',
-    ])]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'site' => 'exact',
-        'number' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    NumericFilter::class,
-    properties: [
-        'number',
-        'chronologyLower',
-        'chronologyUpper',
-        'length',
-    ]
-)]
-#[ApiFilter(
-    RangeFilter::class,
-    properties: [
-        'number',
-        'chronologyLower',
-        'chronologyUpper',
-        'length',
-    ]
-)]
-#[ApiFilter(
-    BooleanFilter::class,
-    properties: [
-        'temperatureRecord',
-        'precipitationRecord',
-        'stableIsotopes',
-        'traceElements',
-        'petrographicDescriptions',
-        'fluidInclusions',
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'description',
-        'interpretation',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'chronologyLower',
-        'chronologyUpper',
-        'description',
-        'mediaObjects',
-    ]
-)]
 #[UniqueEntity(
     fields: ['site', 'number'],
     message: 'Duplicate [site, number] combination.',
 )]
-#[ApiMediaObjectSubresourceFilters('mediaObjects.mediaObject')]
 class PaleoclimateSample
 {
     #[ORM\OneToOne(

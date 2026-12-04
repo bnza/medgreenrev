@@ -4,10 +4,6 @@ declare(strict_types=1);
 
 namespace App\Entity\Data;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -15,13 +11,19 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\SearchSiteFilter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Dto\Output\WfsGetFeatureCollectionExtentMatched;
 use App\Dto\Output\WfsGetFeatureCollectionNumberMatched;
 use App\Entity\Vocabulary\Region;
 use App\Metadata\ExportFeatureCollection;
 use App\Metadata\GetFeatureCollection;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\Repository\SamplingSiteRepository;
 use App\State\GeoserverFeatureCollectionExtentMatchedProvider;
 use App\State\GeoserverFeatureCollectionNumberMatchedProvider;
@@ -48,6 +50,25 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_number_matched:read']],
             output: WfsGetFeatureCollectionNumberMatched::class,
             provider: GeoserverFeatureCollectionNumberMatchedProvider::class,
+            parameters: [
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+            ],
         ),
         new Get(
             uriTemplate: '/features/extent_matched/sampling_sites',
@@ -55,19 +76,94 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_extent_matched:read']],
             output: WfsGetFeatureCollectionExtentMatched::class,
             provider: GeoserverFeatureCollectionExtentMatchedProvider::class,
+            parameters: [
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/data/sampling_sites',
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
+            parameters: [
+                'code' => new ExactStringQueryParameter(property: 'code'),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'name' => new UnaccentedQueryParameter(property: 'name'),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value'),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                ),
+            ],
         ),
         new GetFeatureCollection(
             uriTemplate: '/features/sampling_sites.{_format}',
             typeName: 'mgr:sampling_sites',
             propertyNames: ['id', 'code', 'name'],
+            parameters: [
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+            ],
         ),
         new ExportFeatureCollection(
             uriTemplate: '/features/export/sampling_sites',
             typeName: 'mgr:sampling_sites',
+            parameters: [
+                'code' => new ExactStringQueryParameter(property: 'code', hydra: false),
+                'code[]' => new ArrayQueryParameter(property: 'code'),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'name' => new UnaccentedQueryParameter(property: 'name', hydra: false),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[region.value]' => new RequestedOrderQueryParameter(property: 'region.value'),
+                'region' => new IriQueryParameter(property: 'region', targetClass: Region::class, hydra: false),
+                'region[]' => new ArrayQueryParameter(property: 'region'),
+                'region.value' => new UnaccentedQueryParameter(property: 'region.value', hydra: false),
+                'search' => new QueryParameter(
+                    filter: SearchSiteFilter::class,
+                    property: 'search',
+                    hydra: false,
+                ),
+            ],
         ),
         new Delete(
             uriTemplate: '/data/sampling_sites/{id}',
@@ -90,32 +186,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['sampling_site:create']],
     order: ['id' => 'DESC'],
 )]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: ['id', 'code', 'name', 'region.value']
-)]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'code' => 'exact',
-        'region' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'name',
-        'description',
-        'region.value',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'description',
-    ]
-)]
-#[ApiFilter(SearchSiteFilter::class)]
 #[UniqueEntity(
     fields: ['code'],
     message: 'Duplicate sampling site code.',

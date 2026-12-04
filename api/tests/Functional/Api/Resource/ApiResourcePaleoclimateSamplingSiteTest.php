@@ -202,6 +202,68 @@ class ApiResourcePaleoclimateSamplingSiteTest extends AbstractApiTestCase
         $this->assertJsonContains(['violations' => [['propertyPath' => 'code', 'message' => 'Duplicate paleoclimate sampling site code.']]]);
     }
 
+    public function testCollectionCsvExport(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_sampling_sites', [
+            'headers' => ['Accept' => 'text/csv'],
+        ]);
+        $this->assertResponseIsSuccessful();
+        $this->assertStringContainsString('text/csv', $response->getHeaders()['content-type'][0]);
+        $csvContent = $response->getContent();
+        $this->assertStringContainsStringIgnoringCase('code', $csvContent);
+        $this->assertStringContainsStringIgnoringCase('name', $csvContent);
+    }
+
+    public function testCollectionFilteringByRegionAndArrayAndExists(): void
+    {
+        $client = self::createClient();
+
+        $response = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_sampling_sites');
+        $this->assertResponseIsSuccessful();
+        $data = $response->toArray();
+        $this->assertNotEmpty($data['member']);
+        $item = $data['member'][0];
+        $code = $item['code'];
+        $regionIri = $item['region']['@id'];
+        $regionValue = $item['region']['value'];
+
+        // Filter by region IRI
+        $res = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_sampling_sites?region='.$regionIri);
+        $this->assertResponseIsSuccessful();
+        $this->assertGreaterThan(0, $res->toArray()['totalItems']);
+
+        // Filter by region.value
+        $res = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_sampling_sites?region.value='.$regionValue);
+        $this->assertResponseIsSuccessful();
+        $this->assertGreaterThan(0, $res->toArray()['totalItems']);
+
+        // Filter by code[] array
+        $res = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_sampling_sites?code[]='.$code);
+        $this->assertResponseIsSuccessful();
+        $this->assertGreaterThan(0, $res->toArray()['totalItems']);
+
+        // Filter by exists[description]
+        $res = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_sampling_sites?exists[description]=true');
+        $this->assertResponseIsSuccessful();
+
+        // Filter by exists[mediaObjects]
+        $res = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_sampling_sites?exists[mediaObjects]=false');
+        $this->assertResponseIsSuccessful();
+    }
+
+    public function testCollectionOrdering(): void
+    {
+        $client = self::createClient();
+
+        foreach (['order[code]=ASC', 'order[name]=DESC', 'order[region.value]=ASC', 'order[id]=ASC'] as $orderParam) {
+            $response = $this->apiRequest($client, 'GET', '/api/data/paleoclimate_sampling_sites?'.$orderParam);
+            $this->assertResponseIsSuccessful();
+            $this->assertArrayHasKey('member', $response->toArray());
+        }
+    }
+
     public function testDeletePaleoclimateSamplingSiteIsBlockedWhenReferencedByOtherEntities(): void
     {
         $client = self::createClient();

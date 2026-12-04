@@ -2,10 +2,6 @@
 
 namespace App\Entity\Data;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -14,14 +10,20 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use App\Doctrine\Filter\Granted\GrantedParentSiteFilter;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\SearchContextFilter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Entity\Data\Join\Analysis\AnalysisContextBotany;
 use App\Entity\Data\Join\Analysis\AnalysisContextZoo;
 use App\Entity\Data\Join\ContextStratigraphicUnit;
 use App\Entity\Data\View\Code\ContextCodeView;
-use App\Metadata\Attribute\SubResourceFilters\ApiStratigraphicUnitSubresourceFilters;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\GrantedParentSiteQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\State\ContextPostProcessor;
 use App\Validator as AppAssert;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -45,6 +47,46 @@ use Symfony\Component\Validator\Constraints as Assert;
         new Get(),
         new GetCollection(
             formats: ['csv' => 'text/csv', 'jsonld' => 'application/ld+json'],
+            parameters: [
+                // ------ stratigraphicUnit subresource (prefix: `contextStratigraphicUnits.stratigraphicUnit`)
+                'contextStratigraphicUnits.stratigraphicUnit.area' => new ExactStringQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.area'),
+                'contextStratigraphicUnits.stratigraphicUnit.area[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.area'),
+                'contextStratigraphicUnits.stratigraphicUnit.building' => new ExactStringQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.building'),
+                'contextStratigraphicUnits.stratigraphicUnit.building[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.building'),
+                'contextStratigraphicUnits.stratigraphicUnit.chronologyLower' => new IntegerRangeQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyLower'),
+                'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyLower', itemsSchema: ['type' => 'integer']),
+                'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper' => new IntegerRangeQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'),
+                'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'contextStratigraphicUnits.stratigraphicUnit.description' => new UnaccentedQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.description'),
+                'contextStratigraphicUnits.stratigraphicUnit.interpretation' => new UnaccentedQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.interpretation'),
+                'contextStratigraphicUnits.stratigraphicUnit.number' => new IntegerRangeQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.number'),
+                'contextStratigraphicUnits.stratigraphicUnit.number[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.number', itemsSchema: ['type' => 'integer']),
+                'contextStratigraphicUnits.stratigraphicUnit.site' => new IriQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.site', targetClass: ArchaeologicalSite::class),
+                'contextStratigraphicUnits.stratigraphicUnit.site[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.site'),
+                'contextStratigraphicUnits.stratigraphicUnit.year' => new IntegerRangeQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.year'),
+                'contextStratigraphicUnits.stratigraphicUnit.year[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.year', itemsSchema: ['type' => 'integer']),
+                'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyLower]' => new ExistsQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyLower'),
+                'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]' => new ExistsQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'),
+                'exists[contextStratigraphicUnits.stratigraphicUnit.description]' => new ExistsQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.description'),
+                'exists[contextStratigraphicUnits.stratigraphicUnit.interpretation]' => new ExistsQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.interpretation'),
+                // ------
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'granted' => new GrantedParentSiteQueryParameter('contexts'),
+                'name' => new UnaccentedQueryParameter(property: 'name'),
+                'search' => new QueryParameter(
+                    filter: SearchContextFilter::class,
+                    property: 'search',
+                ),
+                'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'type' => new ExactStringQueryParameter(property: 'type'),
+                'type[]' => new ArrayQueryParameter(property: 'type'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[type]' => new RequestedOrderQueryParameter(property: 'type'),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/archaeological_sites/{parentId}/contexts',
@@ -54,7 +96,47 @@ use Symfony\Component\Validator\Constraints as Assert;
                     toProperty: 'site',
                     fromClass: ArchaeologicalSite::class,
                 ),
-            ]
+            ],
+            parameters: [
+                // ------ stratigraphicUnit subresource (prefix: `contextStratigraphicUnits.stratigraphicUnit`)
+                'contextStratigraphicUnits.stratigraphicUnit.area' => new ExactStringQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.area'),
+                'contextStratigraphicUnits.stratigraphicUnit.area[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.area'),
+                'contextStratigraphicUnits.stratigraphicUnit.building' => new ExactStringQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.building'),
+                'contextStratigraphicUnits.stratigraphicUnit.building[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.building'),
+                'contextStratigraphicUnits.stratigraphicUnit.chronologyLower' => new IntegerRangeQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyLower'),
+                'contextStratigraphicUnits.stratigraphicUnit.chronologyLower[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyLower', itemsSchema: ['type' => 'integer']),
+                'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper' => new IntegerRangeQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'),
+                'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'contextStratigraphicUnits.stratigraphicUnit.description' => new UnaccentedQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.description'),
+                'contextStratigraphicUnits.stratigraphicUnit.interpretation' => new UnaccentedQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.interpretation'),
+                'contextStratigraphicUnits.stratigraphicUnit.number' => new IntegerRangeQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.number'),
+                'contextStratigraphicUnits.stratigraphicUnit.number[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.number', itemsSchema: ['type' => 'integer']),
+                'contextStratigraphicUnits.stratigraphicUnit.site' => new IriQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.site', targetClass: ArchaeologicalSite::class),
+                'contextStratigraphicUnits.stratigraphicUnit.site[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.site'),
+                'contextStratigraphicUnits.stratigraphicUnit.year' => new IntegerRangeQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.year'),
+                'contextStratigraphicUnits.stratigraphicUnit.year[]' => new ArrayQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.year', itemsSchema: ['type' => 'integer']),
+                'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyLower]' => new ExistsQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyLower'),
+                'exists[contextStratigraphicUnits.stratigraphicUnit.chronologyUpper]' => new ExistsQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.chronologyUpper'),
+                'exists[contextStratigraphicUnits.stratigraphicUnit.description]' => new ExistsQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.description'),
+                'exists[contextStratigraphicUnits.stratigraphicUnit.interpretation]' => new ExistsQueryParameter(property: 'contextStratigraphicUnits.stratigraphicUnit.interpretation'),
+                // ------
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'granted' => new GrantedParentSiteQueryParameter('contexts'),
+                'name' => new UnaccentedQueryParameter(property: 'name'),
+                'search' => new QueryParameter(
+                    filter: SearchContextFilter::class,
+                    property: 'search',
+                ),
+                'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'type' => new ExactStringQueryParameter(property: 'type'),
+                'type[]' => new ArrayQueryParameter(property: 'type'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[name]' => new RequestedOrderQueryParameter(property: 'name'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[type]' => new RequestedOrderQueryParameter(property: 'type'),
+            ],
         ),
         new Post(
             denormalizationContext: ['groups' => ['context:create']],
@@ -77,40 +159,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     normalizationContext: ['groups' => ['context:acl:read']],
     order: ['id' => 'DESC'],
 )]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: ['id', 'site.code', 'name', 'type']
-)]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'site' => 'exact',
-        'type' => 'exact',
-        'contextsStratigraphicUnits.stratigraphicUnit' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'description',
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'name',
-        'description',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'description',
-    ]
-)]
-#[ApiFilter(SearchContextFilter::class)]
-#[ApiFilter(GrantedParentSiteFilter::class)]
-#[ApiStratigraphicUnitSubresourceFilters('contextStratigraphicUnits.stratigraphicUnit')]
 #[UniqueEntity(
     fields: ['site', 'name'],
     message: 'Duplicate [site, name] combination.',

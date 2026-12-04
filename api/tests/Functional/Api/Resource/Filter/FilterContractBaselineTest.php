@@ -39,8 +39,8 @@ class FilterContractBaselineTest extends AbstractApiTestCase
             $this->getIds($client, '/api/data/analyses?itemsPerPage=100&year%5Bbetween%5D=2024..2025'),
         );
 
-        $allIds = $this->getIds($client, '/api/data/analyses?itemsPerPage=100');
-        $this->assertSame($allIds, $this->getIds($client, '/api/data/analyses?itemsPerPage=100&year%5Bgte%5D=not-a-number'));
+        $invalidYear = $this->apiRequest($client, 'GET', '/api/data/analyses?itemsPerPage=100&year%5Bgte%5D=not-a-number');
+        $this->assertSame(422, $invalidYear->getStatusCode());
 
         $this->assertSame(
             [58, 59, 60],
@@ -52,7 +52,7 @@ class FilterContractBaselineTest extends AbstractApiTestCase
         );
     }
 
-    public function testExactAssociationSearchAcceptsIrisAndArrays(): void
+    public function testExactAssociationSearchRequiresMatchingIriResourceAndAcceptsArrays(): void
     {
         $client = self::createClient();
 
@@ -60,14 +60,23 @@ class FilterContractBaselineTest extends AbstractApiTestCase
             [24, 31, 32, 33, 34, 35, 36, 37, 38],
             $this->getIds($client, '/api/data/analyses?itemsPerPage=100&type=%2Fapi%2Fvocabulary%2Fanalysis%2Ftypes%2F101'),
         );
-        $this->assertSame(
-            [24, 31, 32, 33, 34, 35, 36, 37, 38],
-            $this->getIds($client, '/api/data/analyses?itemsPerPage=100&type=%2Fapi%2Fvocabulary%2Fmedia_object%2Ftypes%2F101'),
+        $wrongResourceIri = $this->apiRequest(
+            $client,
+            'GET',
+            '/api/data/analyses?itemsPerPage=100&type=%2Fapi%2Fvocabulary%2Fmedia_object%2Ftypes%2F101',
         );
+        $this->assertSame(422, $wrongResourceIri->getStatusCode());
         $this->assertSame(
             [24, 31, 32, 33, 34, 35, 36, 37, 38, 56, 57, 58],
             $this->getIds($client, '/api/data/analyses?itemsPerPage=100&type%5B%5D=%2Fapi%2Fvocabulary%2Fanalysis%2Ftypes%2F101&type%5B%5D=%2Fapi%2Fvocabulary%2Fanalysis%2Ftypes%2F103'),
         );
+
+        $wrongResourceIriArray = $this->apiRequest(
+            $client,
+            'GET',
+            '/api/data/analyses?itemsPerPage=100&type%5B%5D=%2Fapi%2Fvocabulary%2Fanalysis%2Ftypes%2F101&type%5B%5D=%2Fapi%2Fvocabulary%2Fmedia_object%2Ftypes%2F101',
+        );
+        $this->assertSame(422, $wrongResourceIriArray->getStatusCode());
     }
 
     public function testIriQueryParameterMetadataAndTargetTypeConstraint(): void
@@ -260,7 +269,7 @@ class FilterContractBaselineTest extends AbstractApiTestCase
         );
     }
 
-    public function testDirectAnalysisMediaDescriptionSearchBaseline(): void
+    public function testDirectAnalysisMediaDescriptionSearchIsAccentInsensitive(): void
     {
         $client = self::createClient();
         $connection = self::getContainer()->get('doctrine')->getConnection();
@@ -268,9 +277,9 @@ class FilterContractBaselineTest extends AbstractApiTestCase
         $this->assertSame(1, $connection->executeStatement('UPDATE media_objects SET description = ? WHERE id = ?', ['Baseline cafe marker', 18]));
 
         $prefix = '/api/data/analyses?itemsPerPage=100&mediaObjects.mediaObject.description=';
-        $this->assertSame([2, 3], $this->getIds($client, $prefix.'cafe%20marker'));
-        $this->assertSame([1], $this->getIds($client, $prefix.'caf%C3%A9%20marker'));
-        $this->assertSame([2, 3], $this->getIds($client, $prefix.'CAFE%20MARKER'));
+        $this->assertSame([1, 2, 3], $this->getIds($client, $prefix.'cafe%20marker'));
+        $this->assertSame([1, 2, 3], $this->getIds($client, $prefix.'caf%C3%A9%20marker'));
+        $this->assertSame([1, 2, 3], $this->getIds($client, $prefix.'CAFE%20MARKER'));
     }
 
     public function testSharedMediaExactArrayRangeAndExistence(): void
@@ -617,6 +626,7 @@ class FilterContractBaselineTest extends AbstractApiTestCase
             'mediaObjects.mediaObject.sha256[]' => ['type' => 'string'],
             'mediaObjects.mediaObject.type.group[]' => ['type' => 'string'],
             'mediaObjects.mediaObject.type[]' => ['type' => 'string'],
+            'mediaObjects.mediaObject.uploadDate[]' => ['type' => 'string'],
             'mediaObjects.mediaObject.size[]' => ['type' => 'integer'],
             'site[]' => ['type' => 'string'],
             'area[]' => ['type' => 'string'],
@@ -656,12 +666,6 @@ class FilterContractBaselineTest extends AbstractApiTestCase
                 $this->assertSame($itemsSchema, $matches[0]['schema']['items'], sprintf('%s has an incorrect item schema on %s.', $name, $path));
             }
 
-            $uploadDateArrayKey = array_values(array_filter(
-                $parameters,
-                static fn (array $parameter): bool => 'mediaObjects.mediaObject.uploadDate[]' === $parameter['name'],
-            ));
-            $this->assertCount(1, $uploadDateArrayKey, sprintf('Expected the existing upload-date key on %s.', $path));
-            $this->assertSame('string', $uploadDateArrayKey[0]['schema']['type']);
         }
     }
 

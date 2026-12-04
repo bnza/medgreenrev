@@ -78,7 +78,7 @@ use Symfony\Component\Validator\Constraints as Assert;
                 'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
                 'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
                 'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
-                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
                 'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
                 // ------
                 'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),
@@ -147,7 +147,7 @@ use Symfony\Component\Validator\Constraints as Assert;
                 'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
                 'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
                 'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
-                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
                 'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
                 // ------
                 'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),
@@ -227,7 +227,7 @@ use Symfony\Component\Validator\Constraints as Assert;
                 'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
                 'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
                 'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
-                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
                 'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
                 // ------
                 'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),
@@ -289,7 +289,7 @@ use Symfony\Component\Validator\Constraints as Assert;
                 'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
                 'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
                 'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
-                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
                 'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
                 // ------
                 'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class, hydra: false),
@@ -351,7 +351,7 @@ use Symfony\Component\Validator\Constraints as Assert;
                 'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
                 'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
                 'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
-                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
                 'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
                 // ------
                 'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class, hydra: false),
@@ -410,7 +410,7 @@ use Symfony\Component\Validator\Constraints as Assert;
                 'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
                 'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
                 'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
-                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
                 'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
                 // ------
                 'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),

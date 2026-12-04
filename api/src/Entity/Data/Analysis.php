@@ -2,12 +2,6 @@
 
 namespace App\Entity\Data;
 
-use ApiPlatform\Doctrine\Orm\Filter\BooleanFilter;
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -16,8 +10,6 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use App\Doctrine\Filter\Granted\GrantedAnalysisFilter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Entity\Auth\User;
 use App\Entity\Data\Join\Analysis\AnalysisBotanyCharcoal;
 use App\Entity\Data\Join\Analysis\AnalysisBotanySeed;
@@ -36,6 +28,19 @@ use App\Entity\Data\Join\Analysis\AnalysisZooTooth;
 use App\Entity\Data\Join\MediaObject\MediaObjectAnalysis;
 use App\Entity\Data\View\Code\AnalysisCodeView;
 use App\Entity\Vocabulary\Analysis\Type;
+use App\Entity\Vocabulary\MediaObject\Type as MediaObjectType;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\BooleanQueryParameter;
+use App\Metadata\QueryParameter\DateTimeRangeQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\GrantedAnalysisQueryParameter;
+use App\Metadata\QueryParameter\IntegerExactQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\PartialStringQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\Repository\AnalysisRepository;
 use App\State\AnalysisPostProcessor;
 use App\Validator as AppAssert;
@@ -62,6 +67,55 @@ use Symfony\Component\Validator\Constraints as Assert;
         new GetCollection(
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
             parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'createdBy.email' => new ExactStringQueryParameter(property: 'createdBy.email'),
+                'createdBy.email[]' => new ArrayQueryParameter(property: 'createdBy.email'),
+                'identifier' => new PartialStringQueryParameter(property: 'identifier'),
+                'laboratory' => new PartialStringQueryParameter(property: 'laboratory'),
+                'responsible' => new PartialStringQueryParameter(property: 'responsible'),
+                'status' => new IntegerExactQueryParameter(property: 'status'),
+                'status[]' => new ArrayQueryParameter(property: 'status', itemsSchema: ['type' => 'integer']),
+                'type' => new IriQueryParameter(property: 'type', targetClass: Type::class),
+                'type[]' => new ArrayQueryParameter(property: 'type'),
+                'type.code' => new ExactStringQueryParameter(property: 'type.code'),
+                'type.code[]' => new ArrayQueryParameter(property: 'type.code'),
+                'type.group' => new ExactStringQueryParameter(property: 'type.group'),
+                'type.group[]' => new ArrayQueryParameter(property: 'type.group'),
+                'year' => new IntegerRangeQueryParameter(property: 'year'),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+                'summary' => new UnaccentedQueryParameter(property: 'summary'),
+                'exists[laboratory]' => new ExistsQueryParameter(property: 'laboratory'),
+                'exists[responsible]' => new ExistsQueryParameter(property: 'responsible'),
+                'exists[summary]' => new ExistsQueryParameter(property: 'summary'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'granted' => new GrantedAnalysisQueryParameter(),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[createdBy.email]' => new RequestedOrderQueryParameter(property: 'createdBy.email'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[identifier]' => new RequestedOrderQueryParameter(property: 'identifier'),
+                'order[laboratory]' => new RequestedOrderQueryParameter(property: 'laboratory'),
+                'order[responsible]' => new RequestedOrderQueryParameter(property: 'responsible'),
+                'order[status]' => new RequestedOrderQueryParameter(property: 'status'),
+                'order[summary]' => new RequestedOrderQueryParameter(property: 'summary'),
+                'order[type.value]' => new RequestedOrderQueryParameter(property: 'type.value'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
                 'search' => new QueryParameter(
                     filter: 'app.filter.analysis_code_search',
                     property: 'codeView.code',
@@ -87,68 +141,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['analysis:create']],
     order: ['id' => 'DESC'],
 )]
-#[ApiFilter(OrderFilter::class, properties: [
-    'codeView.code',
-    'createdBy.email',
-    'id',
-    'identifier',
-    'laboratory',
-    'responsible',
-    'status',
-    'summary',
-    'type.value',
-    'year',
-])]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'createdBy.email' => 'exact',
-        'identifier' => 'ipartial',
-        'laboratory' => 'ipartial',
-        'responsible' => 'ipartial',
-        'status' => 'exact',
-        'type' => 'exact',
-        'type.code' => 'exact',
-        'type.group' => 'exact',
-        'year' => 'exact',
-        'mediaObjects.mediaObject.description' => 'ipartial',
-        'mediaObjects.mediaObject.mimeType' => 'ipartial',
-        'mediaObjects.mediaObject.originalFilename' => 'ipartial',
-        'mediaObjects.mediaObject.type' => 'exact',
-        'mediaObjects.mediaObject.type.group' => 'exact',
-        'mediaObjects.mediaObject.uploadDate' => 'exact',
-        'mediaObjects.mediaObject.uploadedBy.email' => 'ipartial',
-    ]
-)]
-#[ApiFilter(
-    BooleanFilter::class,
-    properties: [
-        'mediaObjects.mediaObject.public',
-    ]
-)]
-#[ApiFilter(
-    RangeFilter::class,
-    properties: [
-        'year',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'laboratory',
-        'responsible',
-        'summary',
-        'mediaObjects',
-        'mediaObjects.mediaObject.description',
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'summary',
-    ]
-)]
-#[ApiFilter(GrantedAnalysisFilter::class)]
 #[UniqueEntity(
     fields: ['type', 'year', 'identifier'],
     message: 'Duplicate [type, year, identifier] combination.',

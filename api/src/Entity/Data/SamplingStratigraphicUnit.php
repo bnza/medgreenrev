@@ -2,12 +2,6 @@
 
 namespace App\Entity\Data;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\NumericFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -17,7 +11,6 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Dto\Output\WfsGetFeatureCollectionExtentMatched;
 use App\Dto\Output\WfsGetFeatureCollectionNumberMatched;
 use App\Entity\Data\Join\MediaObject\MediaObjectSamplingStratigraphicUnit;
@@ -25,6 +18,12 @@ use App\Entity\Data\Join\SedimentCoreDepth;
 use App\Entity\Data\View\Code\SamplingStratigraphicUnitCodeView;
 use App\Metadata\ExportFeatureCollection;
 use App\Metadata\GetAggregatedFeatureCollection;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\Repository\SamplingStratigraphicUnitRepository;
 use App\State\GeoserverAggregatedExtentMatchedProvider;
 use App\State\GeoserverAggregatedNumberMatchedProvider;
@@ -48,12 +47,34 @@ use Symfony\Component\Validator\Constraints as Assert;
         ),
         new GetCollection(
             uriTemplate: '/data/sampling_stratigraphic_units',
+            formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
             parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower'),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation'),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
                 'search' => new QueryParameter(
                     filter: 'app.filter.sampling_su_code_search',
                     property: 'codeView.code',
                 ),
-            ]),
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+            ],
+        ),
         new GetCollection(
             uriTemplate: '/data/sampling_sites/{parentId}/stratigraphic_units',
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
@@ -64,11 +85,31 @@ use Symfony\Component\Validator\Constraints as Assert;
                 ),
             ],
             parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower'),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation'),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
                 'search' => new QueryParameter(
                     filter: 'app.filter.sampling_su_code_search',
                     property: 'codeView.code',
                 ),
-            ]
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+            ],
         ),
         new Delete(
             uriTemplate: '/data/sampling_stratigraphic_units/{id}',
@@ -87,6 +128,33 @@ use Symfony\Component\Validator\Constraints as Assert;
             typeName: 'mgr:sampling_sites',
             parentAccessor: 'site',
             entityTypeName: 'mgr:sampling_stratigraphic_units',
+            parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation', hydra: false),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'search' => new QueryParameter(
+                    filter: 'app.filter.sampling_su_code_search',
+                    property: 'codeView.code',
+                    hydra: false,
+                ),
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+            ],
         ),
         new Get(
             uriTemplate: '/features/number_matched/sampling_stratigraphic_units',
@@ -94,6 +162,33 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_number_matched:read']],
             output: WfsGetFeatureCollectionNumberMatched::class,
             provider: GeoserverAggregatedNumberMatchedProvider::class,
+            parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation', hydra: false),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'search' => new QueryParameter(
+                    filter: 'app.filter.sampling_su_code_search',
+                    property: 'codeView.code',
+                    hydra: false,
+                ),
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+            ],
         ),
         new Get(
             uriTemplate: '/features/extent_matched/sampling_stratigraphic_units',
@@ -101,64 +196,69 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_extent_matched:read']],
             output: WfsGetFeatureCollectionExtentMatched::class,
             provider: GeoserverAggregatedExtentMatchedProvider::class,
+            parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation', hydra: false),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'search' => new QueryParameter(
+                    filter: 'app.filter.sampling_su_code_search',
+                    property: 'codeView.code',
+                    hydra: false,
+                ),
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+            ],
         ),
         new ExportFeatureCollection(
             uriTemplate: '/features/export/sampling_stratigraphic_units',
             typeName: 'mgr:sampling_stratigraphic_units',
+            parameters: [
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation', hydra: false),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'search' => new QueryParameter(
+                    filter: 'app.filter.sampling_su_code_search',
+                    property: 'codeView.code',
+                    hydra: false,
+                ),
+                'site' => new IriQueryParameter(property: 'site', targetClass: SamplingSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+            ],
         ),
     ],
     normalizationContext: ['groups' => ['sampling_su:acl:read']],
     denormalizationContext: ['groups' => ['sampling_su:create']],
     order: ['id' => 'DESC'],
-)]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: [
-        'id',
-        'codeView.code',
-        'number',
-        'chronologyLower',
-        'chronologyUpper',
-        'site.code',
-    ])]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'site' => 'exact',
-        'number' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    NumericFilter::class,
-    properties: [
-        'number',
-        'chronologyLower',
-        'chronologyUpper',
-    ]
-)]
-#[ApiFilter(
-    RangeFilter::class,
-    properties: [
-        'number',
-        'chronologyLower',
-        'chronologyUpper',
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'description',
-        'interpretation',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'chronologyLower',
-        'chronologyUpper',
-        'description',
-        'mediaObjects',
-    ]
 )]
 #[UniqueEntity(
     fields: ['site', 'number'],
