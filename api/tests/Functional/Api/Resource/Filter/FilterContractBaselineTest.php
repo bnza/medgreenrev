@@ -1651,8 +1651,14 @@ class FilterContractBaselineTest extends AbstractApiTestCase
         $this->assertSame($exact, $this->getIds($client, $base.$year.'%5Bgte%5D=2025'.$year.'%5Blte%5D=2025'));
         $this->assertSame($exact, $this->getIds($client, $base.$year.'%5Bgte%5D=2026'.$year.'=2025'));
         $this->assertSame($this->getIds($client, $base.$year.'%5Bgte%5D=2026'), $this->getIds($client, $base.$year.'=2025'.$year.'%5Bgte%5D=2026'));
-        $this->assertSame($this->getIds($client, $base), $this->getIds($client, $base.$year.'%5Bne%5D=2025'));
-        $this->assertSame([63, 87], $this->getIds($client, $base.$year.'%5Bgte%5D=invalid'));
+        $connection = self::getContainer()->get('doctrine')->getConnection();
+        $notEqual = array_map('intval', $connection->fetchFirstColumn(
+            'SELECT DISTINCT j.subject_id FROM analysis_zoo_bones j JOIN analyses a ON a.id = j.analysis_id WHERE a.year <> ? ORDER BY j.subject_id',
+            [2025],
+        ));
+        $this->assertSame($notEqual, $this->getIds($client, $base.$year.'%5Bne%5D=2025'));
+        $response = $this->apiRequest($client, 'GET', $base.$year.'%5Bgte%5D=invalid');
+        $this->assertSame(422, $response->getStatusCode(), $response->getContent(false));
     }
 
     private function getIds(Client $client, string $url, ?string $token = null): array

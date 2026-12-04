@@ -12,11 +12,13 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 final class IntegerRangeQueryParameter extends QueryParameter
 {
+    /** @param bool $smallInteger restrict values to PostgreSQL SMALLINT (-32768 to 32767) */
     public function __construct(
         string $property,
         ?string $name = null,
         OpenApiParameter|false|null $openApi = null,
         ?false $hydra = null,
+        bool $smallInteger = false,
     ) {
         parent::__construct(
             schema: ['type' => 'integer'],
@@ -24,7 +26,7 @@ final class IntegerRangeQueryParameter extends QueryParameter
             filter: new ChainFilter([new ExactFilter(), new ComparisonFilter(new ExactFilter())]),
             property: $property,
             hydra: $hydra,
-            constraints: [new Assert\Callback([NumericRangeQueryParameterValidator::class, 'validate'])],
+            constraints: [new Assert\Callback([NumericRangeQueryParameterValidator::class, $smallInteger ? 'validateSmallInteger' : 'validate'])],
             castToNativeType: false,
         );
     }

@@ -16,7 +16,7 @@ class ApiResourceZooBoneTest extends AbstractApiTestCase
         // Get total bones count
         $totalCount = $this->getTotalItemsCount($client, '/api/data/zoo/bones');
 
-        // Filter with BitmapFilter any strategy for distal (id=1)
+        // Filter with the AND bitmap strategy for distal (id=1)
         // This should match bones with endsPreserved = distal (1) AND both (3)
         // because BIT_AND(1, 1) > 0 and BIT_AND(3, 1) > 0
         $response = $this->apiRequest($client, 'GET', '/api/data/zoo/bones', [
@@ -52,7 +52,7 @@ class ApiResourceZooBoneTest extends AbstractApiTestCase
         $client = self::createClient();
         $token = $this->getUserToken($client, 'user_admin');
 
-        // Filter with BitmapFilter any strategy for both (id=3)
+        // Filter with the AND bitmap strategy for both (id=3)
         // BIT_AND(1, 3) = 1 > 0, BIT_AND(2, 3) = 2 > 0, BIT_AND(3, 3) = 3 > 0
         // So "any=3" would match all three. Use "and" strategy instead:
         // BIT_AND(1, 3) = 1 != 3, BIT_AND(2, 3) = 2 != 3, BIT_AND(3, 3) = 3 == 3
