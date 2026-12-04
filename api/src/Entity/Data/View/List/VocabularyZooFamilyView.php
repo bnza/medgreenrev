@@ -2,12 +2,11 @@
 
 namespace App\Entity\Data\View\List;
 
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use App\Metadata\QueryParameter\PartialStringQueryParameter;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity]
@@ -23,16 +22,13 @@ use Doctrine\ORM\Mapping as ORM;
         ),
         new GetCollection(
             uriTemplate: '/zoo/taxonomy_families',
+            parameters: [
+                'value' => new PartialStringQueryParameter(property: 'value'),
+            ],
         ),
     ],
     routePrefix: 'list/vocabulary',
     order: ['value' => 'ASC'],
-)]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'value' => 'ipartial',
-    ]
 )]
 class VocabularyZooFamilyView
 {

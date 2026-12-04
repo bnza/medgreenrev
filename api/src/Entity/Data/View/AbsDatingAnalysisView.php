@@ -2,19 +2,23 @@
 
 namespace App\Entity\Data\View;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Entity\Data\Analysis;
+use App\Entity\Data\ArchaeologicalSite;
 use App\Entity\Data\StratigraphicUnit;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\DecimalRangeQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\PartialStringQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -33,6 +37,50 @@ use Symfony\Component\Serializer\Attribute\Groups;
             uriTemplate: '/analyses/absolute_dating',
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
             order: ['id' => 'DESC'],
+            parameters: [
+                // ------ analysis subresource (prefix: `analysis`)
+                'analysis.identifier' => new PartialStringQueryParameter(property: 'analysis.identifier'),
+                'analysis.laboratory' => new UnaccentedQueryParameter(property: 'analysis.laboratory'),
+                'analysis.responsible' => new UnaccentedQueryParameter(property: 'analysis.responsible'),
+                'analysis.type.value' => new ExactStringQueryParameter(property: 'analysis.type.value'),
+                'analysis.type.value[]' => new ArrayQueryParameter(property: 'analysis.type.value'),
+                'analysis.year' => new IntegerRangeQueryParameter(property: 'analysis.year'),
+                'analysis.year[]' => new ArrayQueryParameter(property: 'analysis.year', itemsSchema: ['type' => 'integer']),
+                // ------
+                // ------ stratigraphicUnit subresource (prefix: `stratigraphicUnit`)
+                'stratigraphicUnit' => new IriQueryParameter(property: 'stratigraphicUnit', targetClass: StratigraphicUnit::class),
+                'stratigraphicUnit[]' => new ArrayQueryParameter(property: 'stratigraphicUnit'),
+                'stratigraphicUnit.site' => new IriQueryParameter(property: 'stratigraphicUnit.site', targetClass: ArchaeologicalSite::class),
+                'stratigraphicUnit.site[]' => new ArrayQueryParameter(property: 'stratigraphicUnit.site'),
+                // ------
+                'datingLower' => new IntegerRangeQueryParameter(property: 'datingLower'),
+                'datingLower[]' => new ArrayQueryParameter(property: 'datingLower', itemsSchema: ['type' => 'integer']),
+                'datingUpper' => new IntegerRangeQueryParameter(property: 'datingUpper'),
+                'datingUpper[]' => new ArrayQueryParameter(property: 'datingUpper', itemsSchema: ['type' => 'integer']),
+                'error' => new IntegerRangeQueryParameter(property: 'error'),
+                'error[]' => new ArrayQueryParameter(property: 'error', itemsSchema: ['type' => 'integer']),
+                'exists[probability]' => new ExistsQueryParameter(property: 'probability'),
+                'order[analysis.identifier]' => new RequestedOrderQueryParameter(property: 'analysis.identifier'),
+                'order[analysis.laboratory]' => new RequestedOrderQueryParameter(property: 'analysis.laboratory'),
+                'order[analysis.responsible]' => new RequestedOrderQueryParameter(property: 'analysis.responsible'),
+                'order[analysis.status]' => new RequestedOrderQueryParameter(property: 'analysis.status'),
+                'order[analysis.type.value]' => new RequestedOrderQueryParameter(property: 'analysis.type.value'),
+                'order[analysis.year]' => new RequestedOrderQueryParameter(property: 'analysis.year'),
+                'order[calibrationCurve]' => new RequestedOrderQueryParameter(property: 'calibrationCurve'),
+                'order[datingLower]' => new RequestedOrderQueryParameter(property: 'datingLower'),
+                'order[datingUpper]' => new RequestedOrderQueryParameter(property: 'datingUpper'),
+                'order[error]' => new RequestedOrderQueryParameter(property: 'error'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[probability]' => new RequestedOrderQueryParameter(property: 'probability'),
+                'order[resourceLabel]' => new RequestedOrderQueryParameter(property: 'resourceLabel'),
+                'order[stratigraphicUnit.codeView.code]' => new RequestedOrderQueryParameter(property: 'stratigraphicUnit.codeView.code'),
+                'order[stratigraphicUnit.site.code]' => new RequestedOrderQueryParameter(property: 'stratigraphicUnit.site.code'),
+                'order[uncalibratedDating]' => new RequestedOrderQueryParameter(property: 'uncalibratedDating'),
+                'probability' => new DecimalRangeQueryParameter(property: 'probability'),
+                'probability[]' => new ArrayQueryParameter(property: 'probability'),
+                'uncalibratedDating' => new IntegerRangeQueryParameter(property: 'uncalibratedDating'),
+                'uncalibratedDating[]' => new ArrayQueryParameter(property: 'uncalibratedDating', itemsSchema: ['type' => 'integer']),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/analyses/{parentId}/absolute_dating',
@@ -44,68 +92,55 @@ use Symfony\Component\Serializer\Attribute\Groups;
                 ),
             ],
             requirements: ['parentId' => '\d+'],
+            parameters: [
+                // ------ analysis subresource (prefix: `analysis`)
+                'analysis.identifier' => new PartialStringQueryParameter(property: 'analysis.identifier'),
+                'analysis.laboratory' => new UnaccentedQueryParameter(property: 'analysis.laboratory'),
+                'analysis.responsible' => new UnaccentedQueryParameter(property: 'analysis.responsible'),
+                'analysis.type.value' => new ExactStringQueryParameter(property: 'analysis.type.value'),
+                'analysis.type.value[]' => new ArrayQueryParameter(property: 'analysis.type.value'),
+                'analysis.year' => new IntegerRangeQueryParameter(property: 'analysis.year'),
+                'analysis.year[]' => new ArrayQueryParameter(property: 'analysis.year', itemsSchema: ['type' => 'integer']),
+                // ------
+                // ------ stratigraphicUnit subresource (prefix: `stratigraphicUnit`)
+                'stratigraphicUnit' => new IriQueryParameter(property: 'stratigraphicUnit', targetClass: StratigraphicUnit::class),
+                'stratigraphicUnit[]' => new ArrayQueryParameter(property: 'stratigraphicUnit'),
+                'stratigraphicUnit.site' => new IriQueryParameter(property: 'stratigraphicUnit.site', targetClass: ArchaeologicalSite::class),
+                'stratigraphicUnit.site[]' => new ArrayQueryParameter(property: 'stratigraphicUnit.site'),
+                // ------
+                'datingLower' => new IntegerRangeQueryParameter(property: 'datingLower'),
+                'datingLower[]' => new ArrayQueryParameter(property: 'datingLower', itemsSchema: ['type' => 'integer']),
+                'datingUpper' => new IntegerRangeQueryParameter(property: 'datingUpper'),
+                'datingUpper[]' => new ArrayQueryParameter(property: 'datingUpper', itemsSchema: ['type' => 'integer']),
+                'error' => new IntegerRangeQueryParameter(property: 'error'),
+                'error[]' => new ArrayQueryParameter(property: 'error', itemsSchema: ['type' => 'integer']),
+                'exists[probability]' => new ExistsQueryParameter(property: 'probability'),
+                'order[analysis.identifier]' => new RequestedOrderQueryParameter(property: 'analysis.identifier'),
+                'order[analysis.laboratory]' => new RequestedOrderQueryParameter(property: 'analysis.laboratory'),
+                'order[analysis.responsible]' => new RequestedOrderQueryParameter(property: 'analysis.responsible'),
+                'order[analysis.status]' => new RequestedOrderQueryParameter(property: 'analysis.status'),
+                'order[analysis.type.value]' => new RequestedOrderQueryParameter(property: 'analysis.type.value'),
+                'order[analysis.year]' => new RequestedOrderQueryParameter(property: 'analysis.year'),
+                'order[calibrationCurve]' => new RequestedOrderQueryParameter(property: 'calibrationCurve'),
+                'order[datingLower]' => new RequestedOrderQueryParameter(property: 'datingLower'),
+                'order[datingUpper]' => new RequestedOrderQueryParameter(property: 'datingUpper'),
+                'order[error]' => new RequestedOrderQueryParameter(property: 'error'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[probability]' => new RequestedOrderQueryParameter(property: 'probability'),
+                'order[resourceLabel]' => new RequestedOrderQueryParameter(property: 'resourceLabel'),
+                'order[stratigraphicUnit.codeView.code]' => new RequestedOrderQueryParameter(property: 'stratigraphicUnit.codeView.code'),
+                'order[stratigraphicUnit.site.code]' => new RequestedOrderQueryParameter(property: 'stratigraphicUnit.site.code'),
+                'order[uncalibratedDating]' => new RequestedOrderQueryParameter(property: 'uncalibratedDating'),
+                'probability' => new DecimalRangeQueryParameter(property: 'probability'),
+                'probability[]' => new ArrayQueryParameter(property: 'probability'),
+                'uncalibratedDating' => new IntegerRangeQueryParameter(property: 'uncalibratedDating'),
+                'uncalibratedDating[]' => new ArrayQueryParameter(property: 'uncalibratedDating', itemsSchema: ['type' => 'integer']),
+            ],
         ),
     ],
     routePrefix: 'data',
     normalizationContext: [
         'groups' => ['abs_dating_analysis:read'],
-    ]
-)]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: [
-        'id',
-        'resourceLabel',
-        'analysis.status',
-        'analysis.identifier',
-        'analysis.laboratory',
-        'analysis.responsible',
-        'analysis.type.value',
-        'analysis.year',
-        'datingLower',
-        'datingUpper',
-        'probability',
-        'uncalibratedDating',
-        'error',
-        'calibrationCurve',
-        'stratigraphicUnit.site.code',
-        'stratigraphicUnit.codeView.code',
-    ]
-)]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'analysis.year' => 'exact',
-        'datingLower' => 'exact',
-        'datingUpper' => 'exact',
-        'error' => 'exact',
-        'probability' => 'exact',
-        'stratigraphicUnit' => 'exact',
-        'stratigraphicUnit.site' => 'exact',
-        'analysis.type.value' => 'exact',
-        'analysis.identifier' => 'ipartial',
-        'uncalibratedDating' => 'exact',
-    ]
-)]
-#[ApiFilter(RangeFilter::class,
-    properties: [
-        'analysis.year',
-        'datingLower',
-        'datingUpper',
-        'uncalibratedDating',
-        'probability',
-        'error',
-    ]
-)]
-#[ApiFilter(ExistsFilter::class,
-    properties: [
-        'probability',
-    ]
-)]
-#[ApiFilter(UnaccentedSearchFilter::class,
-    properties: [
-        'analysis.laboratory',
-        'analysis.responsible',
     ]
 )]
 class AbsDatingAnalysisView

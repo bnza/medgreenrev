@@ -2,14 +2,13 @@
 
 namespace App\Entity\Data\View;
 
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use App\Entity\Data\Analysis;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -21,7 +20,17 @@ use Symfony\Component\Serializer\Attribute\Groups;
     shortName: 'AnalysisSubject',
     operations: [
         new Get(),
-        new GetCollection(),
+        new GetCollection(
+            parameters: [
+                'order[analysis.identifier]' => new RequestedOrderQueryParameter(property: 'analysis.identifier'),
+                'order[analysis.laboratory]' => new RequestedOrderQueryParameter(property: 'analysis.laboratory'),
+                'order[analysis.responsible]' => new RequestedOrderQueryParameter(property: 'analysis.responsible'),
+                'order[analysis.type.value]' => new RequestedOrderQueryParameter(property: 'analysis.type.value'),
+                'order[analysis.year]' => new RequestedOrderQueryParameter(property: 'analysis.year'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[resourceName]' => new RequestedOrderQueryParameter(property: 'resourceName'),
+            ],
+        ),
         new GetCollection(
             uriTemplate: '/analyses/{parentId}/subjects',
             uriVariables: [
@@ -31,23 +40,20 @@ use Symfony\Component\Serializer\Attribute\Groups;
                 ),
             ],
             requirements: ['parentId' => '\d+'],
+            parameters: [
+                'order[analysis.identifier]' => new RequestedOrderQueryParameter(property: 'analysis.identifier'),
+                'order[analysis.laboratory]' => new RequestedOrderQueryParameter(property: 'analysis.laboratory'),
+                'order[analysis.responsible]' => new RequestedOrderQueryParameter(property: 'analysis.responsible'),
+                'order[analysis.type.value]' => new RequestedOrderQueryParameter(property: 'analysis.type.value'),
+                'order[analysis.year]' => new RequestedOrderQueryParameter(property: 'analysis.year'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[resourceName]' => new RequestedOrderQueryParameter(property: 'resourceName'),
+            ],
         ),
     ],
     routePrefix: 'data',
     normalizationContext: [
         'groups' => ['analysis_subject:read'],
-    ]
-)]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: [
-        'id',
-        'resourceName',
-        'analysis.identifier',
-        'analysis.laboratory',
-        'analysis.responsible',
-        'analysis.type.value',
-        'analysis.year',
     ]
 )]
 class AnalysisSubjectView

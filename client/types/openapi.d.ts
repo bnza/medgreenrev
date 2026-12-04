@@ -21574,82 +21574,154 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[resourceLabel]'?: 'asc' | 'desc'
-        'order[analysis.status]'?: 'asc' | 'desc'
-        'order[analysis.identifier]'?: 'asc' | 'desc'
-        'order[analysis.laboratory]'?: 'asc' | 'desc'
-        'order[analysis.responsible]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
-        'order[analysis.year]'?: 'asc' | 'desc'
-        'order[datingLower]'?: 'asc' | 'desc'
-        'order[datingUpper]'?: 'asc' | 'desc'
-        'order[probability]'?: 'asc' | 'desc'
-        'order[uncalibratedDating]'?: 'asc' | 'desc'
-        'order[error]'?: 'asc' | 'desc'
-        'order[calibrationCurve]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        datingLower?: number
-        'datingLower[]'?: number[]
-        datingUpper?: number
-        'datingUpper[]'?: number[]
-        error?: number
-        'error[]'?: number[]
-        probability?: string
-        'probability[]'?: string[]
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'analysis.type.value'?: string
-        'analysis.type.value[]'?: string[]
+        /** @description AbsDatingAnalysis analysis.identifier */
         'analysis.identifier'?: string
-        uncalibratedDating?: number
-        'uncalibratedDating[]'?: number[]
-        'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        'datingLower[between]'?: string
-        'datingLower[gt]'?: string
-        'datingLower[gte]'?: string
-        'datingLower[lt]'?: string
-        'datingLower[lte]'?: string
-        'datingUpper[between]'?: string
-        'datingUpper[gt]'?: string
-        'datingUpper[gte]'?: string
-        'datingUpper[lt]'?: string
-        'datingUpper[lte]'?: string
-        'uncalibratedDating[between]'?: string
-        'uncalibratedDating[gt]'?: string
-        'uncalibratedDating[gte]'?: string
-        'uncalibratedDating[lt]'?: string
-        'uncalibratedDating[lte]'?: string
-        'probability[between]'?: string
-        'probability[gt]'?: string
-        'probability[gte]'?: string
-        'probability[lt]'?: string
-        'probability[lte]'?: string
-        'error[between]'?: string
-        'error[gt]'?: string
-        'error[gte]'?: string
-        'error[lt]'?: string
-        'error[lte]'?: string
-        'exists[probability]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.laboratory
-         * @example cafè
-         */
+        /** @description AbsDatingAnalysis analysis.laboratory */
         'analysis.laboratory'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.responsible
-         * @example cafè
-         */
+        /** @description AbsDatingAnalysis analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AbsDatingAnalysis analysis.type.value */
+        'analysis.type.value'?: string
+        /** @description AbsDatingAnalysis analysis.type.value[] */
+        'analysis.type.value[]'?: string[]
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[between]'?: string
+        /** @description AbsDatingAnalysis analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AbsDatingAnalysis stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description AbsDatingAnalysis stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description AbsDatingAnalysis stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description AbsDatingAnalysis stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description AbsDatingAnalysis datingLower */
+        datingLower?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[gt]'?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[gte]'?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[lt]'?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[lte]'?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[ne]'?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[between]'?: string
+        /** @description AbsDatingAnalysis datingLower[] */
+        'datingLower[]'?: number[]
+        /** @description AbsDatingAnalysis datingUpper */
+        datingUpper?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[gt]'?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[gte]'?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[lt]'?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[lte]'?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[ne]'?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[between]'?: string
+        /** @description AbsDatingAnalysis datingUpper[] */
+        'datingUpper[]'?: number[]
+        /** @description AbsDatingAnalysis error */
+        error?: number
+        /** @description AbsDatingAnalysis error */
+        'error[gt]'?: number
+        /** @description AbsDatingAnalysis error */
+        'error[gte]'?: number
+        /** @description AbsDatingAnalysis error */
+        'error[lt]'?: number
+        /** @description AbsDatingAnalysis error */
+        'error[lte]'?: number
+        /** @description AbsDatingAnalysis error */
+        'error[ne]'?: number
+        /** @description AbsDatingAnalysis error */
+        'error[between]'?: string
+        /** @description AbsDatingAnalysis error[] */
+        'error[]'?: number[]
+        /** @description AbsDatingAnalysis exists[probability] */
+        'exists[probability]'?: boolean
+        /** @description AbsDatingAnalysis order[analysis.identifier] */
+        'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[analysis.laboratory] */
+        'order[analysis.laboratory]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[analysis.responsible] */
+        'order[analysis.responsible]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[analysis.status] */
+        'order[analysis.status]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[analysis.year] */
+        'order[analysis.year]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[calibrationCurve] */
+        'order[calibrationCurve]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[datingLower] */
+        'order[datingLower]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[datingUpper] */
+        'order[datingUpper]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[error] */
+        'order[error]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[probability] */
+        'order[probability]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[resourceLabel] */
+        'order[resourceLabel]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[uncalibratedDating] */
+        'order[uncalibratedDating]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis probability */
+        probability?: string
+        /** @description AbsDatingAnalysis probability[] */
+        'probability[]'?: string[]
+        /** @description AbsDatingAnalysis probability */
+        'probability[gt]'?: string
+        /** @description AbsDatingAnalysis probability */
+        'probability[gte]'?: string
+        /** @description AbsDatingAnalysis probability */
+        'probability[lt]'?: string
+        /** @description AbsDatingAnalysis probability */
+        'probability[lte]'?: string
+        /** @description AbsDatingAnalysis probability */
+        'probability[ne]'?: string
+        /** @description AbsDatingAnalysis probability */
+        'probability[between]'?: string
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        uncalibratedDating?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[gt]'?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[gte]'?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[lt]'?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[lte]'?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[ne]'?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[between]'?: string
+        /** @description AbsDatingAnalysis uncalibratedDating[] */
+        'uncalibratedDating[]'?: number[]
       }
       header?: never
       path?: never
@@ -21712,82 +21784,154 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[resourceLabel]'?: 'asc' | 'desc'
-        'order[analysis.status]'?: 'asc' | 'desc'
-        'order[analysis.identifier]'?: 'asc' | 'desc'
-        'order[analysis.laboratory]'?: 'asc' | 'desc'
-        'order[analysis.responsible]'?: 'asc' | 'desc'
-        'order[analysis.type.value]'?: 'asc' | 'desc'
-        'order[analysis.year]'?: 'asc' | 'desc'
-        'order[datingLower]'?: 'asc' | 'desc'
-        'order[datingUpper]'?: 'asc' | 'desc'
-        'order[probability]'?: 'asc' | 'desc'
-        'order[uncalibratedDating]'?: 'asc' | 'desc'
-        'order[error]'?: 'asc' | 'desc'
-        'order[calibrationCurve]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
-        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
-        'analysis.year'?: number
-        'analysis.year[]'?: number[]
-        datingLower?: number
-        'datingLower[]'?: number[]
-        datingUpper?: number
-        'datingUpper[]'?: number[]
-        error?: number
-        'error[]'?: number[]
-        probability?: string
-        'probability[]'?: string[]
-        stratigraphicUnit?: string
-        'stratigraphicUnit[]'?: string[]
-        'stratigraphicUnit.site'?: string
-        'stratigraphicUnit.site[]'?: string[]
-        'analysis.type.value'?: string
-        'analysis.type.value[]'?: string[]
+        /** @description AbsDatingAnalysis analysis.identifier */
         'analysis.identifier'?: string
-        uncalibratedDating?: number
-        'uncalibratedDating[]'?: number[]
-        'analysis.year[between]'?: string
-        'analysis.year[gt]'?: string
-        'analysis.year[gte]'?: string
-        'analysis.year[lt]'?: string
-        'analysis.year[lte]'?: string
-        'datingLower[between]'?: string
-        'datingLower[gt]'?: string
-        'datingLower[gte]'?: string
-        'datingLower[lt]'?: string
-        'datingLower[lte]'?: string
-        'datingUpper[between]'?: string
-        'datingUpper[gt]'?: string
-        'datingUpper[gte]'?: string
-        'datingUpper[lt]'?: string
-        'datingUpper[lte]'?: string
-        'uncalibratedDating[between]'?: string
-        'uncalibratedDating[gt]'?: string
-        'uncalibratedDating[gte]'?: string
-        'uncalibratedDating[lt]'?: string
-        'uncalibratedDating[lte]'?: string
-        'probability[between]'?: string
-        'probability[gt]'?: string
-        'probability[gte]'?: string
-        'probability[lt]'?: string
-        'probability[lte]'?: string
-        'error[between]'?: string
-        'error[gt]'?: string
-        'error[gte]'?: string
-        'error[lt]'?: string
-        'error[lte]'?: string
-        'exists[probability]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.laboratory
-         * @example cafè
-         */
+        /** @description AbsDatingAnalysis analysis.laboratory */
         'analysis.laboratory'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: analysis.responsible
-         * @example cafè
-         */
+        /** @description AbsDatingAnalysis analysis.responsible */
         'analysis.responsible'?: string
+        /** @description AbsDatingAnalysis analysis.type.value */
+        'analysis.type.value'?: string
+        /** @description AbsDatingAnalysis analysis.type.value[] */
+        'analysis.type.value[]'?: string[]
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[gt]'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[gte]'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[lt]'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[lte]'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[ne]'?: number
+        /** @description AbsDatingAnalysis analysis.year */
+        'analysis.year[between]'?: string
+        /** @description AbsDatingAnalysis analysis.year[] */
+        'analysis.year[]'?: number[]
+        /** @description AbsDatingAnalysis stratigraphicUnit */
+        stratigraphicUnit?: string
+        /** @description AbsDatingAnalysis stratigraphicUnit[] */
+        'stratigraphicUnit[]'?: string[]
+        /** @description AbsDatingAnalysis stratigraphicUnit.site */
+        'stratigraphicUnit.site'?: string
+        /** @description AbsDatingAnalysis stratigraphicUnit.site[] */
+        'stratigraphicUnit.site[]'?: string[]
+        /** @description AbsDatingAnalysis datingLower */
+        datingLower?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[gt]'?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[gte]'?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[lt]'?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[lte]'?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[ne]'?: number
+        /** @description AbsDatingAnalysis datingLower */
+        'datingLower[between]'?: string
+        /** @description AbsDatingAnalysis datingLower[] */
+        'datingLower[]'?: number[]
+        /** @description AbsDatingAnalysis datingUpper */
+        datingUpper?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[gt]'?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[gte]'?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[lt]'?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[lte]'?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[ne]'?: number
+        /** @description AbsDatingAnalysis datingUpper */
+        'datingUpper[between]'?: string
+        /** @description AbsDatingAnalysis datingUpper[] */
+        'datingUpper[]'?: number[]
+        /** @description AbsDatingAnalysis error */
+        error?: number
+        /** @description AbsDatingAnalysis error */
+        'error[gt]'?: number
+        /** @description AbsDatingAnalysis error */
+        'error[gte]'?: number
+        /** @description AbsDatingAnalysis error */
+        'error[lt]'?: number
+        /** @description AbsDatingAnalysis error */
+        'error[lte]'?: number
+        /** @description AbsDatingAnalysis error */
+        'error[ne]'?: number
+        /** @description AbsDatingAnalysis error */
+        'error[between]'?: string
+        /** @description AbsDatingAnalysis error[] */
+        'error[]'?: number[]
+        /** @description AbsDatingAnalysis exists[probability] */
+        'exists[probability]'?: boolean
+        /** @description AbsDatingAnalysis order[analysis.identifier] */
+        'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[analysis.laboratory] */
+        'order[analysis.laboratory]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[analysis.responsible] */
+        'order[analysis.responsible]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[analysis.status] */
+        'order[analysis.status]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[analysis.type.value] */
+        'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[analysis.year] */
+        'order[analysis.year]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[calibrationCurve] */
+        'order[calibrationCurve]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[datingLower] */
+        'order[datingLower]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[datingUpper] */
+        'order[datingUpper]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[error] */
+        'order[error]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[probability] */
+        'order[probability]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[resourceLabel] */
+        'order[resourceLabel]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[stratigraphicUnit.codeView.code] */
+        'order[stratigraphicUnit.codeView.code]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[stratigraphicUnit.site.code] */
+        'order[stratigraphicUnit.site.code]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis order[uncalibratedDating] */
+        'order[uncalibratedDating]'?: 'asc' | 'desc'
+        /** @description AbsDatingAnalysis probability */
+        probability?: string
+        /** @description AbsDatingAnalysis probability[] */
+        'probability[]'?: string[]
+        /** @description AbsDatingAnalysis probability */
+        'probability[gt]'?: string
+        /** @description AbsDatingAnalysis probability */
+        'probability[gte]'?: string
+        /** @description AbsDatingAnalysis probability */
+        'probability[lt]'?: string
+        /** @description AbsDatingAnalysis probability */
+        'probability[lte]'?: string
+        /** @description AbsDatingAnalysis probability */
+        'probability[ne]'?: string
+        /** @description AbsDatingAnalysis probability */
+        'probability[between]'?: string
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        uncalibratedDating?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[gt]'?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[gte]'?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[lt]'?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[lte]'?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[ne]'?: number
+        /** @description AbsDatingAnalysis uncalibratedDating */
+        'uncalibratedDating[between]'?: string
+        /** @description AbsDatingAnalysis uncalibratedDating[] */
+        'uncalibratedDating[]'?: number[]
       }
       header?: never
       path: {
@@ -33066,13 +33210,20 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[resourceName]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[analysis.laboratory] */
         'order[analysis.laboratory]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[analysis.responsible] */
         'order[analysis.responsible]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[analysis.type.value] */
         'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[analysis.year] */
         'order[analysis.year]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[resourceName] */
+        'order[resourceName]'?: 'asc' | 'desc'
       }
       header?: never
       path: {
@@ -33103,13 +33254,20 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[resourceName]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[analysis.identifier] */
         'order[analysis.identifier]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[analysis.laboratory] */
         'order[analysis.laboratory]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[analysis.responsible] */
         'order[analysis.responsible]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[analysis.type.value] */
         'order[analysis.type.value]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[analysis.year] */
         'order[analysis.year]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description AnalysisSubject order[resourceName] */
+        'order[resourceName]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -40908,6 +41066,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListAnalysisLaboratory value */
         value?: string
       }
       header?: never
@@ -40970,10 +41129,10 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListArea site */
         site?: string
-        'site[]'?: string[]
+        /** @description ListArea value */
         value?: string
-        'value[]'?: string[]
       }
       header?: never
       path?: never
@@ -41035,12 +41194,12 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListBuildings site */
         site?: string
-        'site[]'?: string[]
+        /** @description ListBuildings area */
         area?: string
-        'area[]'?: string[]
+        /** @description ListBuildings value */
         value?: string
-        'value[]'?: string[]
       }
       header?: never
       path?: never
@@ -41102,6 +41261,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListCalibrationCurve value */
         value?: string
       }
       header?: never
@@ -41164,6 +41324,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListContextType value */
         value?: string
       }
       header?: never
@@ -41226,6 +41387,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListHistoryAnimal value */
         value?: string
       }
       header?: never
@@ -41288,6 +41450,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListHistoryAnimalTerm value */
         value?: string
       }
       header?: never
@@ -41350,6 +41513,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListHistoryPlant value */
         value?: string
       }
       header?: never
@@ -41412,6 +41576,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListHistoryPlantTerm value */
         value?: string
       }
       header?: never
@@ -41474,6 +41639,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListHistoryReference value */
         value?: string
       }
       header?: never
@@ -41536,6 +41702,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListPerson value */
         value?: string
       }
       header?: never
@@ -41598,6 +41765,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListPotteryColor value */
         value?: string
       }
       header?: never
@@ -41660,6 +41828,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListVocZooTaxonomyClass value */
         value?: string
       }
       header?: never
@@ -41722,6 +41891,7 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description ListVocZooTaxonomyFamily value */
         value?: string
       }
       header?: never
