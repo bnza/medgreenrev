@@ -2,11 +2,11 @@
 
 namespace App\Entity\Vocabulary\Pottery;
 
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\SearchPropertyAliasFilter;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -22,6 +22,12 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new GetCollection(
             uriTemplate: '/pottery/functional_forms',
             order: ['value' => 'ASC'],
+            parameters: [
+                'search' => new QueryParameter(
+                    filter: new SearchPropertyAliasFilter(properties: ['search' => 'value']),
+                    property: 'search',
+                ),
+            ],
         ),
         new Get(
             uriTemplate: '/pottery/functional_forms/{id}',
@@ -30,12 +36,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
     routePrefix: 'vocabulary',
     normalizationContext: ['groups' => ['vocabulary:pottery:functional_form:read']],
     paginationEnabled: false,
-)]
-#[ApiFilter(
-    SearchPropertyAliasFilter::class,
-    properties: [
-        'search' => 'value',
-    ]
 )]
 class FunctionalForm
 {

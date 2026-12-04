@@ -2,11 +2,11 @@
 
 namespace App\Entity\Vocabulary\Zoo;
 
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\SearchPropertyAliasFilter;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -24,6 +24,12 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new GetCollection(
             uriTemplate: '/zoo/bone_parts',
             order: ['value' => 'ASC'],
+            parameters: [
+                'search' => new QueryParameter(
+                    filter: new SearchPropertyAliasFilter(properties: ['search' => 'value']),
+                    property: 'search',
+                ),
+            ],
         ),
         new Get(
             uriTemplate: '/zoo/bone_parts/{id}',
@@ -31,12 +37,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
     ],
     routePrefix: 'vocabulary',
     paginationEnabled: false
-)]
-#[ApiFilter(
-    SearchPropertyAliasFilter::class,
-    properties: [
-        'search' => 'value',
-    ]
 )]
 class BonePart
 {

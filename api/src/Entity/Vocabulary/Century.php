@@ -2,12 +2,11 @@
 
 namespace App\Entity\Vocabulary;
 
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -23,6 +22,9 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new GetCollection(
             uriTemplate: '/centuries',
             order: ['id' => 'ASC'],
+            parameters: [
+                'value' => new ExactStringQueryParameter(property: 'value'),
+            ],
         ),
         new Get(
             uriTemplate: '/centuries/{id}',
@@ -30,12 +32,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
     ],
     routePrefix: 'vocabulary',
     paginationEnabled: false
-)]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'value' => 'exact',
-    ]
 )]
 class Century
 {

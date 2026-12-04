@@ -2,11 +2,11 @@
 
 namespace App\Entity\Vocabulary\MediaObject;
 
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\SearchHierarchicalVocabularyFilter;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -22,6 +22,12 @@ use Doctrine\ORM\Mapping as ORM;
         new GetCollection(
             uriTemplate: '/media_object/types',
             order: ['group' => 'ASC', 'value' => 'ASC'],
+            parameters: [
+                'search' => new QueryParameter(
+                    filter: new SearchHierarchicalVocabularyFilter(),
+                    property: 'search',
+                ),
+            ],
         ),
         new Get(
             uriTemplate: '/media_object/types/{id}',
@@ -29,9 +35,6 @@ use Doctrine\ORM\Mapping as ORM;
     ],
     routePrefix: 'vocabulary',
     paginationEnabled: false
-)]
-#[ApiFilter(
-    SearchHierarchicalVocabularyFilter::class,
 )]
 class Type
 {

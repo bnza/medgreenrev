@@ -17,6 +17,7 @@ class GetFeatureCollection extends HttpOperation implements CollectionOperationI
         string $typeName,
         array $normalizationContext = ['groups' => ['feature_collection:json:read']],
         array $propertyNames = [],
+        ?array $parameters = null,
     ) {
         parent::__construct(
             method: 'GET',
@@ -65,7 +66,8 @@ class GetFeatureCollection extends HttpOperation implements CollectionOperationI
             ),
             paginationEnabled: false,
             normalizationContext: $normalizationContext,
-            provider: GeoserverFeatureCollectionProvider::class
+            provider: GeoserverFeatureCollectionProvider::class,
+            parameters: $parameters
         );
     }
 }

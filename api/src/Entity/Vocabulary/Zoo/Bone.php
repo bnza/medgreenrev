@@ -2,11 +2,11 @@
 
 namespace App\Entity\Vocabulary\Zoo;
 
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\BoneTeethFilter;
 use App\Doctrine\Filter\SearchPropertyAliasFilter;
 use Doctrine\ORM\Mapping as ORM;
@@ -28,18 +28,21 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new GetCollection(
             uriTemplate: '/zoo/bones',
             order: ['value' => 'ASC'],
+            parameters: [
+                'search' => new QueryParameter(
+                    filter: new SearchPropertyAliasFilter(properties: ['search' => 'value']),
+                    property: 'search',
+                ),
+                'teeth' => new QueryParameter(
+                    filter: new BoneTeethFilter(properties: ['teeth' => null]),
+                    property: 'teeth',
+                ),
+            ],
         ),
     ],
     routePrefix: 'vocabulary',
     paginationEnabled: false
 )]
-#[ApiFilter(
-    SearchPropertyAliasFilter::class,
-    properties: [
-        'search' => 'value',
-    ]
-)]
-#[ApiFilter(BoneTeethFilter::class, properties: ['teeth'])]
 class Bone
 {
     #[ORM\Id,

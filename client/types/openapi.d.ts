@@ -51284,30 +51284,44 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
-        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
         'mediaObjects.mediaObject.sha256'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
         'mediaObjects.mediaObject.sha256[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
-        'mediaObjects.mediaObject.originalFilename'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
-        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
         'mediaObjects.mediaObject.type.group'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
         'mediaObjects.mediaObject.type.group[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
-        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
         'mediaObjects.mediaObject.type[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
-        'mediaObjects.mediaObject.description'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
         'mediaObjects.mediaObject.uploadDate'?: string
         /**
@@ -51337,22 +51351,8 @@ export interface operations {
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
         'mediaObjects.mediaObject.uploadDate[]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[ne]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[between]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
-        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */
         site?: string
         /** @description StratigraphicUnit site[] */
@@ -51503,30 +51503,44 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
-        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
         'mediaObjects.mediaObject.sha256'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
         'mediaObjects.mediaObject.sha256[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
-        'mediaObjects.mediaObject.originalFilename'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
-        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
         'mediaObjects.mediaObject.type.group'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
         'mediaObjects.mediaObject.type.group[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
-        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
         'mediaObjects.mediaObject.type[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
-        'mediaObjects.mediaObject.description'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
         'mediaObjects.mediaObject.uploadDate'?: string
         /**
@@ -51556,22 +51570,8 @@ export interface operations {
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
         'mediaObjects.mediaObject.uploadDate[]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[ne]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[between]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
-        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */
         site?: string
         /** @description StratigraphicUnit site[] */
@@ -51924,30 +51924,44 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
-        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
         'mediaObjects.mediaObject.sha256'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
         'mediaObjects.mediaObject.sha256[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
-        'mediaObjects.mediaObject.originalFilename'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
-        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
         'mediaObjects.mediaObject.type.group'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
         'mediaObjects.mediaObject.type.group[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
-        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
         'mediaObjects.mediaObject.type[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
-        'mediaObjects.mediaObject.description'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
         'mediaObjects.mediaObject.uploadDate'?: string
         /**
@@ -51977,22 +51991,8 @@ export interface operations {
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
         'mediaObjects.mediaObject.uploadDate[]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[ne]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[between]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
-        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */
         site?: string
         /** @description StratigraphicUnit site[] */
@@ -52145,30 +52145,44 @@ export interface operations {
   api_featuresextent_matchedstratigraphic_units_get: {
     parameters: {
       query?: {
-        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
-        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
         'mediaObjects.mediaObject.sha256'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
         'mediaObjects.mediaObject.sha256[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
-        'mediaObjects.mediaObject.originalFilename'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
-        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
         'mediaObjects.mediaObject.type.group'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
         'mediaObjects.mediaObject.type.group[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
-        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
         'mediaObjects.mediaObject.type[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
-        'mediaObjects.mediaObject.description'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
         'mediaObjects.mediaObject.uploadDate'?: string
         /**
@@ -52198,22 +52212,8 @@ export interface operations {
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
         'mediaObjects.mediaObject.uploadDate[]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[ne]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[between]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
-        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */
         site?: string
         /** @description StratigraphicUnit site[] */
@@ -52364,30 +52364,44 @@ export interface operations {
   api_featuresnumber_matchedstratigraphic_units_get: {
     parameters: {
       query?: {
-        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
-        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
         'mediaObjects.mediaObject.sha256'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
         'mediaObjects.mediaObject.sha256[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
-        'mediaObjects.mediaObject.originalFilename'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
-        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
         'mediaObjects.mediaObject.type.group'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
         'mediaObjects.mediaObject.type.group[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
-        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
         'mediaObjects.mediaObject.type[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
-        'mediaObjects.mediaObject.description'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
         'mediaObjects.mediaObject.uploadDate'?: string
         /**
@@ -52417,22 +52431,8 @@ export interface operations {
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
         'mediaObjects.mediaObject.uploadDate[]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[ne]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[between]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
-        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */
         site?: string
         /** @description StratigraphicUnit site[] */
@@ -52585,30 +52585,44 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
-        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
         'mediaObjects.mediaObject.sha256'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
         'mediaObjects.mediaObject.sha256[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
-        'mediaObjects.mediaObject.originalFilename'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
-        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
         'mediaObjects.mediaObject.type.group'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
         'mediaObjects.mediaObject.type.group[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
-        'mediaObjects.mediaObject.type'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
         'mediaObjects.mediaObject.type[]'?: string[]
-        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
-        'mediaObjects.mediaObject.description'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
-        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
         'mediaObjects.mediaObject.uploadDate'?: string
         /**
@@ -52638,22 +52652,8 @@ export interface operations {
         'mediaObjects.mediaObject.uploadDate[ne]'?: string
         /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
         'mediaObjects.mediaObject.uploadDate[]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[gte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lt]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[lte]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[ne]'?: number
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
-        'mediaObjects.mediaObject.size[between]'?: string
-        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
-        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
         /** @description StratigraphicUnit site */
         site?: string
         /** @description StratigraphicUnit site[] */
@@ -54866,7 +54866,7 @@ export interface operations {
   api_vocabularyanalysistypes_get_collection: {
     parameters: {
       query?: {
-        /** @description Search case insensitive match across group and value fields */
+        /** @description VocAnalysisType search */
         search?: string
       }
       header?: never
@@ -54926,7 +54926,7 @@ export interface operations {
     parameters: {
       query?: {
         /**
-         * @description Case-insensitive contains search; alias 'search' targets 'value'. Supports dot-notation for nested relations.
+         * @description VocBotanyElement search
          * @example oak
          */
         search?: string
@@ -54988,7 +54988,7 @@ export interface operations {
     parameters: {
       query?: {
         /**
-         * @description Case-insensitive contains search; alias 'search' targets 'value'. Supports dot-notation for nested relations.
+         * @description VocBotanyElementPart search
          * @example oak
          */
         search?: string
@@ -55053,32 +55053,59 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[value]'?: 'asc' | 'desc'
-        'order[level]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[spanishName]'?: 'asc' | 'desc'
-        'order[flat.rank]'?: 'asc' | 'desc'
-        'order[flat.family]'?: 'asc' | 'desc'
-        'order[flat.class]'?: 'asc' | 'desc'
-        'order[flat.genus]'?: 'asc' | 'desc'
-        'order[flat.species]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy id */
         id?: number
+        /** @description VocBotanyTaxonomy id[] */
         'id[]'?: number[]
-        level?: string
-        'level[]'?: string[]
+        /** @description VocBotanyTaxonomy level */
+        level?: number
+        /** @description VocBotanyTaxonomy level[] */
+        'level[]'?: number[]
+        /** @description VocBotanyTaxonomy parent */
         parent?: string
+        /** @description VocBotanyTaxonomy parent[] */
         'parent[]'?: string[]
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank[gt]'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank[gte]'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank[lt]'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank[lte]'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank[ne]'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
         'flat.rank[between]'?: string
-        'flat.rank[gt]'?: string
-        'flat.rank[gte]'?: string
-        'flat.rank[lt]'?: string
-        'flat.rank[lte]'?: string
+        /** @description VocBotanyTaxonomy flat.rank[] */
+        'flat.rank[]'?: number[]
         /**
-         * @description Case-insensitive, accent-insensitive contains search; alias 'search' matches any of: flat.value, englishName. Supports dot-notation for nested relations.
+         * @description VocBotanyTaxonomy search
          * @example oak
          */
         search?: string
+        /** @description VocBotanyTaxonomy order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[level] */
+        'order[level]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[spanishName] */
+        'order[spanishName]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[flat.rank] */
+        'order[flat.rank]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[flat.family] */
+        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[flat.class] */
+        'order[flat.class]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[flat.genus] */
+        'order[flat.genus]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[flat.species] */
+        'order[flat.species]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -55106,32 +55133,59 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[value]'?: 'asc' | 'desc'
-        'order[level]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[spanishName]'?: 'asc' | 'desc'
-        'order[flat.rank]'?: 'asc' | 'desc'
-        'order[flat.family]'?: 'asc' | 'desc'
-        'order[flat.class]'?: 'asc' | 'desc'
-        'order[flat.genus]'?: 'asc' | 'desc'
-        'order[flat.species]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy id */
         id?: number
+        /** @description VocBotanyTaxonomy id[] */
         'id[]'?: number[]
-        level?: string
-        'level[]'?: string[]
+        /** @description VocBotanyTaxonomy level */
+        level?: number
+        /** @description VocBotanyTaxonomy level[] */
+        'level[]'?: number[]
+        /** @description VocBotanyTaxonomy parent */
         parent?: string
+        /** @description VocBotanyTaxonomy parent[] */
         'parent[]'?: string[]
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank[gt]'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank[gte]'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank[lt]'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank[lte]'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
+        'flat.rank[ne]'?: number
+        /** @description VocBotanyTaxonomy flat.rank */
         'flat.rank[between]'?: string
-        'flat.rank[gt]'?: string
-        'flat.rank[gte]'?: string
-        'flat.rank[lt]'?: string
-        'flat.rank[lte]'?: string
+        /** @description VocBotanyTaxonomy flat.rank[] */
+        'flat.rank[]'?: number[]
         /**
-         * @description Case-insensitive, accent-insensitive contains search; alias 'search' matches any of: flat.value, englishName. Supports dot-notation for nested relations.
+         * @description VocBotanyTaxonomy search
          * @example oak
          */
         search?: string
+        /** @description VocBotanyTaxonomy order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[level] */
+        'order[level]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[spanishName] */
+        'order[spanishName]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[flat.rank] */
+        'order[flat.rank]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[flat.family] */
+        'order[flat.family]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[flat.class] */
+        'order[flat.class]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[flat.genus] */
+        'order[flat.genus]'?: 'asc' | 'desc'
+        /** @description VocBotanyTaxonomy order[flat.species] */
+        'order[flat.species]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -55362,8 +55416,8 @@ export interface operations {
   api_vocabularycenturies_get_collection: {
     parameters: {
       query?: {
+        /** @description VocCentury value */
         value?: string
-        'value[]'?: string[]
       }
       header?: never
       path?: never
@@ -55421,10 +55475,7 @@ export interface operations {
   api_vocabularycultural_contexts_get_collection: {
     parameters: {
       query?: {
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: value
-         * @example cafè
-         */
+        /** @description VocCulturalContext value */
         value?: string
       }
       header?: never
@@ -55487,21 +55538,20 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[value]'?: 'asc' | 'desc'
-        'order[variant]'?: 'asc' | 'desc'
+        /** @description VocHistoryAuthor id */
         id?: number
+        /** @description VocHistoryAuthor id[] */
         'id[]'?: number[]
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: value
-         * @example cafè
-         */
+        /** @description VocHistoryAuthor value */
         value?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: variant
-         * @example cafè
-         */
+        /** @description VocHistoryAuthor variant */
         variant?: string
+        /** @description VocHistoryAuthor order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocHistoryAuthor order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocHistoryAuthor order[variant] */
+        'order[variant]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -55529,21 +55579,20 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[value]'?: 'asc' | 'desc'
-        'order[variant]'?: 'asc' | 'desc'
+        /** @description VocHistoryAuthor id */
         id?: number
+        /** @description VocHistoryAuthor id[] */
         'id[]'?: number[]
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: value
-         * @example cafè
-         */
+        /** @description VocHistoryAuthor value */
         value?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: variant
-         * @example cafè
-         */
+        /** @description VocHistoryAuthor variant */
         variant?: string
+        /** @description VocHistoryAuthor order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocHistoryAuthor order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocHistoryAuthor order[variant] */
+        'order[variant]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -55702,6 +55751,7 @@ export interface operations {
   api_vocabularyhistorycited_works_get_collection: {
     parameters: {
       query?: {
+        /** @description VocHistoryHistoryCitedWork value */
         value?: string
       }
       header?: never
@@ -55760,6 +55810,7 @@ export interface operations {
   api_vocabularyhistorylanguages_get_collection: {
     parameters: {
       query?: {
+        /** @description VocHistoryLanguage value */
         value?: string
       }
       header?: never
@@ -55822,111 +55873,167 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[value]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation id */
         id?: number
+        /** @description VocHistoryLocation id[] */
         'id[]'?: number[]
+        /** @description VocHistoryLocation animals.animal */
         'animals.animal'?: string
+        /** @description VocHistoryLocation animals.flat.taxonomyId */
         'animals.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation animals.flat.taxonomyId[] */
         'animals.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation animals.flat.class */
         'animals.flat.class'?: string
+        /** @description VocHistoryLocation animals.flat.class[] */
         'animals.flat.class[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.family */
         'animals.flat.family'?: string
+        /** @description VocHistoryLocation animals.flat.family[] */
         'animals.flat.family[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.englishName */
         'animals.flat.englishName'?: string
+        /** @description VocHistoryLocation animals.chronologyLower */
         'animals.chronologyLower'?: number
-        'animals.chronologyLower[]'?: number[]
-        'animals.chronologyUpper'?: number
-        'animals.chronologyUpper[]'?: number[]
-        'animals.createdBy.email'?: string
-        'animals.createdBy.email[]'?: string[]
-        'animals.language'?: string
-        'animals.language[]'?: string[]
-        'plants.plant'?: string
-        'plants.flat.taxonomyId'?: number
-        'plants.flat.taxonomyId[]'?: number[]
-        'plants.flat.classId'?: number
-        'plants.flat.classId[]'?: number[]
-        'plants.flat.familyId'?: number
-        'plants.flat.familyId[]'?: number[]
-        'plants.flat.genusId'?: number
-        'plants.flat.genusId[]'?: number[]
-        'plants.language'?: string
-        'plants.language[]'?: string[]
-        'plants.chronologyLower'?: number
-        'plants.chronologyLower[]'?: number[]
-        'plants.chronologyUpper'?: number
-        'plants.chronologyUpper[]'?: number[]
-        'plants.createdBy.email'?: string
-        'plants.createdBy.email[]'?: string[]
-        region?: string
-        'region[]'?: string[]
-        'plants.chronologyLower[between]'?: string
-        'plants.chronologyLower[gt]'?: string
-        'plants.chronologyLower[gte]'?: string
-        'plants.chronologyLower[lt]'?: string
-        'plants.chronologyLower[lte]'?: string
-        'plants.chronologyUpper[between]'?: string
-        'plants.chronologyUpper[gt]'?: string
-        'plants.chronologyUpper[gte]'?: string
-        'plants.chronologyUpper[lt]'?: string
-        'plants.chronologyUpper[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
         'animals.chronologyLower[between]'?: string
-        'animals.chronologyLower[gt]'?: string
-        'animals.chronologyLower[gte]'?: string
-        'animals.chronologyLower[lt]'?: string
-        'animals.chronologyLower[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyLower[] */
+        'animals.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
         'animals.chronologyUpper[between]'?: string
-        'animals.chronologyUpper[gt]'?: string
-        'animals.chronologyUpper[gte]'?: string
-        'animals.chronologyUpper[lt]'?: string
-        'animals.chronologyUpper[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyUpper[] */
+        'animals.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation animals.createdBy.email */
+        'animals.createdBy.email'?: string
+        /** @description VocHistoryLocation animals.createdBy.email[] */
+        'animals.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation animals.language */
+        'animals.language'?: string
+        /** @description VocHistoryLocation animals.language[] */
+        'animals.language[]'?: string[]
+        /** @description VocHistoryLocation plants.plant */
+        'plants.plant'?: string
+        /** @description VocHistoryLocation plants.flat.taxonomyId */
+        'plants.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation plants.flat.taxonomyId[] */
+        'plants.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.classId */
+        'plants.flat.classId'?: number
+        /** @description VocHistoryLocation plants.flat.classId[] */
+        'plants.flat.classId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.familyId */
+        'plants.flat.familyId'?: number
+        /** @description VocHistoryLocation plants.flat.familyId[] */
+        'plants.flat.familyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.genusId */
+        'plants.flat.genusId'?: number
+        /** @description VocHistoryLocation plants.flat.genusId[] */
+        'plants.flat.genusId[]'?: number[]
+        /** @description VocHistoryLocation plants.language */
+        'plants.language'?: string
+        /** @description VocHistoryLocation plants.language[] */
+        'plants.language[]'?: string[]
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyLower[] */
+        'plants.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyUpper[] */
+        'plants.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation plants.createdBy.email */
+        'plants.createdBy.email'?: string
+        /** @description VocHistoryLocation plants.createdBy.email[] */
+        'plants.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation region */
+        region?: string
+        /** @description VocHistoryLocation region[] */
+        'region[]'?: string[]
+        /** @description VocHistoryLocation exists[animals.flat.taxonomyId] */
         'exists[animals.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[animals.flat.family] */
         'exists[animals.flat.family]'?: boolean
+        /** @description VocHistoryLocation exists[animals.notes] */
         'exists[animals.notes]'?: boolean
+        /** @description VocHistoryLocation exists[plants.flat.taxonomyId] */
         'exists[plants.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[plants.notes] */
         'exists[plants.notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: value
-         * @example cafè
-         */
+        /** @description VocHistoryLocation value */
         value?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.reference
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.reference */
         'animals.reference'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.notes
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.notes */
         'animals.notes'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: plants.reference
-         * @example cafè
-         */
+        /** @description VocHistoryLocation plants.reference */
         'plants.reference'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: plants.notes
-         * @example cafè
-         */
+        /** @description VocHistoryLocation plants.notes */
         'plants.notes'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
+        /** @description VocHistoryLocation region.value */
         'region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.flat.spanishName
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.flat.spanishName */
         'animals.flat.spanishName'?: string
         /**
-         * @description Case-insensitive contains search; alias 'search' targets 'value'. Supports dot-notation for nested relations.
+         * @description VocHistoryLocation search
          * @example oak
          */
         search?: string
+        /** @description VocHistoryLocation order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.y] */
+        'order[point.y]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.x] */
+        'order[point.x]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -55952,111 +56059,167 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'order[id]'?: 'asc' | 'desc'
-        'order[value]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation id */
         id?: number
+        /** @description VocHistoryLocation id[] */
         'id[]'?: number[]
+        /** @description VocHistoryLocation animals.animal */
         'animals.animal'?: string
+        /** @description VocHistoryLocation animals.flat.taxonomyId */
         'animals.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation animals.flat.taxonomyId[] */
         'animals.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation animals.flat.class */
         'animals.flat.class'?: string
+        /** @description VocHistoryLocation animals.flat.class[] */
         'animals.flat.class[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.family */
         'animals.flat.family'?: string
+        /** @description VocHistoryLocation animals.flat.family[] */
         'animals.flat.family[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.englishName */
         'animals.flat.englishName'?: string
+        /** @description VocHistoryLocation animals.chronologyLower */
         'animals.chronologyLower'?: number
-        'animals.chronologyLower[]'?: number[]
-        'animals.chronologyUpper'?: number
-        'animals.chronologyUpper[]'?: number[]
-        'animals.createdBy.email'?: string
-        'animals.createdBy.email[]'?: string[]
-        'animals.language'?: string
-        'animals.language[]'?: string[]
-        'plants.plant'?: string
-        'plants.flat.taxonomyId'?: number
-        'plants.flat.taxonomyId[]'?: number[]
-        'plants.flat.classId'?: number
-        'plants.flat.classId[]'?: number[]
-        'plants.flat.familyId'?: number
-        'plants.flat.familyId[]'?: number[]
-        'plants.flat.genusId'?: number
-        'plants.flat.genusId[]'?: number[]
-        'plants.language'?: string
-        'plants.language[]'?: string[]
-        'plants.chronologyLower'?: number
-        'plants.chronologyLower[]'?: number[]
-        'plants.chronologyUpper'?: number
-        'plants.chronologyUpper[]'?: number[]
-        'plants.createdBy.email'?: string
-        'plants.createdBy.email[]'?: string[]
-        region?: string
-        'region[]'?: string[]
-        'plants.chronologyLower[between]'?: string
-        'plants.chronologyLower[gt]'?: string
-        'plants.chronologyLower[gte]'?: string
-        'plants.chronologyLower[lt]'?: string
-        'plants.chronologyLower[lte]'?: string
-        'plants.chronologyUpper[between]'?: string
-        'plants.chronologyUpper[gt]'?: string
-        'plants.chronologyUpper[gte]'?: string
-        'plants.chronologyUpper[lt]'?: string
-        'plants.chronologyUpper[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
         'animals.chronologyLower[between]'?: string
-        'animals.chronologyLower[gt]'?: string
-        'animals.chronologyLower[gte]'?: string
-        'animals.chronologyLower[lt]'?: string
-        'animals.chronologyLower[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyLower[] */
+        'animals.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
         'animals.chronologyUpper[between]'?: string
-        'animals.chronologyUpper[gt]'?: string
-        'animals.chronologyUpper[gte]'?: string
-        'animals.chronologyUpper[lt]'?: string
-        'animals.chronologyUpper[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyUpper[] */
+        'animals.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation animals.createdBy.email */
+        'animals.createdBy.email'?: string
+        /** @description VocHistoryLocation animals.createdBy.email[] */
+        'animals.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation animals.language */
+        'animals.language'?: string
+        /** @description VocHistoryLocation animals.language[] */
+        'animals.language[]'?: string[]
+        /** @description VocHistoryLocation plants.plant */
+        'plants.plant'?: string
+        /** @description VocHistoryLocation plants.flat.taxonomyId */
+        'plants.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation plants.flat.taxonomyId[] */
+        'plants.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.classId */
+        'plants.flat.classId'?: number
+        /** @description VocHistoryLocation plants.flat.classId[] */
+        'plants.flat.classId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.familyId */
+        'plants.flat.familyId'?: number
+        /** @description VocHistoryLocation plants.flat.familyId[] */
+        'plants.flat.familyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.genusId */
+        'plants.flat.genusId'?: number
+        /** @description VocHistoryLocation plants.flat.genusId[] */
+        'plants.flat.genusId[]'?: number[]
+        /** @description VocHistoryLocation plants.language */
+        'plants.language'?: string
+        /** @description VocHistoryLocation plants.language[] */
+        'plants.language[]'?: string[]
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyLower[] */
+        'plants.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyUpper[] */
+        'plants.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation plants.createdBy.email */
+        'plants.createdBy.email'?: string
+        /** @description VocHistoryLocation plants.createdBy.email[] */
+        'plants.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation region */
+        region?: string
+        /** @description VocHistoryLocation region[] */
+        'region[]'?: string[]
+        /** @description VocHistoryLocation exists[animals.flat.taxonomyId] */
         'exists[animals.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[animals.flat.family] */
         'exists[animals.flat.family]'?: boolean
+        /** @description VocHistoryLocation exists[animals.notes] */
         'exists[animals.notes]'?: boolean
+        /** @description VocHistoryLocation exists[plants.flat.taxonomyId] */
         'exists[plants.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[plants.notes] */
         'exists[plants.notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: value
-         * @example cafè
-         */
+        /** @description VocHistoryLocation value */
         value?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.reference
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.reference */
         'animals.reference'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.notes
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.notes */
         'animals.notes'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: plants.reference
-         * @example cafè
-         */
+        /** @description VocHistoryLocation plants.reference */
         'plants.reference'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: plants.notes
-         * @example cafè
-         */
+        /** @description VocHistoryLocation plants.notes */
         'plants.notes'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
+        /** @description VocHistoryLocation region.value */
         'region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.flat.spanishName
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.flat.spanishName */
         'animals.flat.spanishName'?: string
         /**
-         * @description Case-insensitive contains search; alias 'search' targets 'value'. Supports dot-notation for nested relations.
+         * @description VocHistoryLocation search
          * @example oak
          */
         search?: string
+        /** @description VocHistoryLocation order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.y] */
+        'order[point.y]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.x] */
+        'order[point.x]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -56090,7 +56253,169 @@ export interface operations {
   }
   api_featuresextent_matchedhistorylocations_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description VocHistoryLocation id */
+        id?: number
+        /** @description VocHistoryLocation id[] */
+        'id[]'?: number[]
+        /** @description VocHistoryLocation animals.animal */
+        'animals.animal'?: string
+        /** @description VocHistoryLocation animals.flat.taxonomyId */
+        'animals.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation animals.flat.taxonomyId[] */
+        'animals.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation animals.flat.class */
+        'animals.flat.class'?: string
+        /** @description VocHistoryLocation animals.flat.class[] */
+        'animals.flat.class[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.family */
+        'animals.flat.family'?: string
+        /** @description VocHistoryLocation animals.flat.family[] */
+        'animals.flat.family[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.englishName */
+        'animals.flat.englishName'?: string
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[between]'?: string
+        /** @description VocHistoryLocation animals.chronologyLower[] */
+        'animals.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[between]'?: string
+        /** @description VocHistoryLocation animals.chronologyUpper[] */
+        'animals.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation animals.createdBy.email */
+        'animals.createdBy.email'?: string
+        /** @description VocHistoryLocation animals.createdBy.email[] */
+        'animals.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation animals.language */
+        'animals.language'?: string
+        /** @description VocHistoryLocation animals.language[] */
+        'animals.language[]'?: string[]
+        /** @description VocHistoryLocation plants.plant */
+        'plants.plant'?: string
+        /** @description VocHistoryLocation plants.flat.taxonomyId */
+        'plants.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation plants.flat.taxonomyId[] */
+        'plants.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.classId */
+        'plants.flat.classId'?: number
+        /** @description VocHistoryLocation plants.flat.classId[] */
+        'plants.flat.classId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.familyId */
+        'plants.flat.familyId'?: number
+        /** @description VocHistoryLocation plants.flat.familyId[] */
+        'plants.flat.familyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.genusId */
+        'plants.flat.genusId'?: number
+        /** @description VocHistoryLocation plants.flat.genusId[] */
+        'plants.flat.genusId[]'?: number[]
+        /** @description VocHistoryLocation plants.language */
+        'plants.language'?: string
+        /** @description VocHistoryLocation plants.language[] */
+        'plants.language[]'?: string[]
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyLower[] */
+        'plants.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyUpper[] */
+        'plants.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation plants.createdBy.email */
+        'plants.createdBy.email'?: string
+        /** @description VocHistoryLocation plants.createdBy.email[] */
+        'plants.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation region */
+        region?: string
+        /** @description VocHistoryLocation region[] */
+        'region[]'?: string[]
+        /** @description VocHistoryLocation exists[animals.flat.taxonomyId] */
+        'exists[animals.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[animals.flat.family] */
+        'exists[animals.flat.family]'?: boolean
+        /** @description VocHistoryLocation exists[animals.notes] */
+        'exists[animals.notes]'?: boolean
+        /** @description VocHistoryLocation exists[plants.flat.taxonomyId] */
+        'exists[plants.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[plants.notes] */
+        'exists[plants.notes]'?: boolean
+        /** @description VocHistoryLocation value */
+        value?: string
+        /** @description VocHistoryLocation animals.reference */
+        'animals.reference'?: string
+        /** @description VocHistoryLocation animals.notes */
+        'animals.notes'?: string
+        /** @description VocHistoryLocation plants.reference */
+        'plants.reference'?: string
+        /** @description VocHistoryLocation plants.notes */
+        'plants.notes'?: string
+        /** @description VocHistoryLocation region.value */
+        'region.value'?: string
+        /** @description VocHistoryLocation animals.flat.spanishName */
+        'animals.flat.spanishName'?: string
+        /**
+         * @description VocHistoryLocation search
+         * @example oak
+         */
+        search?: string
+        /** @description VocHistoryLocation order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.y] */
+        'order[point.y]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.x] */
+        'order[point.x]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+      }
       header?: never
       path?: never
       cookie?: never
@@ -56124,111 +56449,167 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[value]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation id */
         id?: number
+        /** @description VocHistoryLocation id[] */
         'id[]'?: number[]
+        /** @description VocHistoryLocation animals.animal */
         'animals.animal'?: string
+        /** @description VocHistoryLocation animals.flat.taxonomyId */
         'animals.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation animals.flat.taxonomyId[] */
         'animals.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation animals.flat.class */
         'animals.flat.class'?: string
+        /** @description VocHistoryLocation animals.flat.class[] */
         'animals.flat.class[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.family */
         'animals.flat.family'?: string
+        /** @description VocHistoryLocation animals.flat.family[] */
         'animals.flat.family[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.englishName */
         'animals.flat.englishName'?: string
+        /** @description VocHistoryLocation animals.chronologyLower */
         'animals.chronologyLower'?: number
-        'animals.chronologyLower[]'?: number[]
-        'animals.chronologyUpper'?: number
-        'animals.chronologyUpper[]'?: number[]
-        'animals.createdBy.email'?: string
-        'animals.createdBy.email[]'?: string[]
-        'animals.language'?: string
-        'animals.language[]'?: string[]
-        'plants.plant'?: string
-        'plants.flat.taxonomyId'?: number
-        'plants.flat.taxonomyId[]'?: number[]
-        'plants.flat.classId'?: number
-        'plants.flat.classId[]'?: number[]
-        'plants.flat.familyId'?: number
-        'plants.flat.familyId[]'?: number[]
-        'plants.flat.genusId'?: number
-        'plants.flat.genusId[]'?: number[]
-        'plants.language'?: string
-        'plants.language[]'?: string[]
-        'plants.chronologyLower'?: number
-        'plants.chronologyLower[]'?: number[]
-        'plants.chronologyUpper'?: number
-        'plants.chronologyUpper[]'?: number[]
-        'plants.createdBy.email'?: string
-        'plants.createdBy.email[]'?: string[]
-        region?: string
-        'region[]'?: string[]
-        'plants.chronologyLower[between]'?: string
-        'plants.chronologyLower[gt]'?: string
-        'plants.chronologyLower[gte]'?: string
-        'plants.chronologyLower[lt]'?: string
-        'plants.chronologyLower[lte]'?: string
-        'plants.chronologyUpper[between]'?: string
-        'plants.chronologyUpper[gt]'?: string
-        'plants.chronologyUpper[gte]'?: string
-        'plants.chronologyUpper[lt]'?: string
-        'plants.chronologyUpper[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
         'animals.chronologyLower[between]'?: string
-        'animals.chronologyLower[gt]'?: string
-        'animals.chronologyLower[gte]'?: string
-        'animals.chronologyLower[lt]'?: string
-        'animals.chronologyLower[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyLower[] */
+        'animals.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
         'animals.chronologyUpper[between]'?: string
-        'animals.chronologyUpper[gt]'?: string
-        'animals.chronologyUpper[gte]'?: string
-        'animals.chronologyUpper[lt]'?: string
-        'animals.chronologyUpper[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyUpper[] */
+        'animals.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation animals.createdBy.email */
+        'animals.createdBy.email'?: string
+        /** @description VocHistoryLocation animals.createdBy.email[] */
+        'animals.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation animals.language */
+        'animals.language'?: string
+        /** @description VocHistoryLocation animals.language[] */
+        'animals.language[]'?: string[]
+        /** @description VocHistoryLocation plants.plant */
+        'plants.plant'?: string
+        /** @description VocHistoryLocation plants.flat.taxonomyId */
+        'plants.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation plants.flat.taxonomyId[] */
+        'plants.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.classId */
+        'plants.flat.classId'?: number
+        /** @description VocHistoryLocation plants.flat.classId[] */
+        'plants.flat.classId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.familyId */
+        'plants.flat.familyId'?: number
+        /** @description VocHistoryLocation plants.flat.familyId[] */
+        'plants.flat.familyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.genusId */
+        'plants.flat.genusId'?: number
+        /** @description VocHistoryLocation plants.flat.genusId[] */
+        'plants.flat.genusId[]'?: number[]
+        /** @description VocHistoryLocation plants.language */
+        'plants.language'?: string
+        /** @description VocHistoryLocation plants.language[] */
+        'plants.language[]'?: string[]
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyLower[] */
+        'plants.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyUpper[] */
+        'plants.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation plants.createdBy.email */
+        'plants.createdBy.email'?: string
+        /** @description VocHistoryLocation plants.createdBy.email[] */
+        'plants.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation region */
+        region?: string
+        /** @description VocHistoryLocation region[] */
+        'region[]'?: string[]
+        /** @description VocHistoryLocation exists[animals.flat.taxonomyId] */
         'exists[animals.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[animals.flat.family] */
         'exists[animals.flat.family]'?: boolean
+        /** @description VocHistoryLocation exists[animals.notes] */
         'exists[animals.notes]'?: boolean
+        /** @description VocHistoryLocation exists[plants.flat.taxonomyId] */
         'exists[plants.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[plants.notes] */
         'exists[plants.notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: value
-         * @example cafè
-         */
+        /** @description VocHistoryLocation value */
         value?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.reference
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.reference */
         'animals.reference'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.notes
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.notes */
         'animals.notes'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: plants.reference
-         * @example cafè
-         */
+        /** @description VocHistoryLocation plants.reference */
         'plants.reference'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: plants.notes
-         * @example cafè
-         */
+        /** @description VocHistoryLocation plants.notes */
         'plants.notes'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
+        /** @description VocHistoryLocation region.value */
         'region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.flat.spanishName
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.flat.spanishName */
         'animals.flat.spanishName'?: string
         /**
-         * @description Case-insensitive contains search; alias 'search' targets 'value'. Supports dot-notation for nested relations.
+         * @description VocHistoryLocation search
          * @example oak
          */
         search?: string
+        /** @description VocHistoryLocation order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.y] */
+        'order[point.y]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.x] */
+        'order[point.x]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -56250,7 +56631,169 @@ export interface operations {
   }
   api_featuresnumber_matchedhistorylocations_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description VocHistoryLocation id */
+        id?: number
+        /** @description VocHistoryLocation id[] */
+        'id[]'?: number[]
+        /** @description VocHistoryLocation animals.animal */
+        'animals.animal'?: string
+        /** @description VocHistoryLocation animals.flat.taxonomyId */
+        'animals.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation animals.flat.taxonomyId[] */
+        'animals.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation animals.flat.class */
+        'animals.flat.class'?: string
+        /** @description VocHistoryLocation animals.flat.class[] */
+        'animals.flat.class[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.family */
+        'animals.flat.family'?: string
+        /** @description VocHistoryLocation animals.flat.family[] */
+        'animals.flat.family[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.englishName */
+        'animals.flat.englishName'?: string
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[between]'?: string
+        /** @description VocHistoryLocation animals.chronologyLower[] */
+        'animals.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[between]'?: string
+        /** @description VocHistoryLocation animals.chronologyUpper[] */
+        'animals.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation animals.createdBy.email */
+        'animals.createdBy.email'?: string
+        /** @description VocHistoryLocation animals.createdBy.email[] */
+        'animals.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation animals.language */
+        'animals.language'?: string
+        /** @description VocHistoryLocation animals.language[] */
+        'animals.language[]'?: string[]
+        /** @description VocHistoryLocation plants.plant */
+        'plants.plant'?: string
+        /** @description VocHistoryLocation plants.flat.taxonomyId */
+        'plants.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation plants.flat.taxonomyId[] */
+        'plants.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.classId */
+        'plants.flat.classId'?: number
+        /** @description VocHistoryLocation plants.flat.classId[] */
+        'plants.flat.classId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.familyId */
+        'plants.flat.familyId'?: number
+        /** @description VocHistoryLocation plants.flat.familyId[] */
+        'plants.flat.familyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.genusId */
+        'plants.flat.genusId'?: number
+        /** @description VocHistoryLocation plants.flat.genusId[] */
+        'plants.flat.genusId[]'?: number[]
+        /** @description VocHistoryLocation plants.language */
+        'plants.language'?: string
+        /** @description VocHistoryLocation plants.language[] */
+        'plants.language[]'?: string[]
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyLower[] */
+        'plants.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyUpper[] */
+        'plants.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation plants.createdBy.email */
+        'plants.createdBy.email'?: string
+        /** @description VocHistoryLocation plants.createdBy.email[] */
+        'plants.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation region */
+        region?: string
+        /** @description VocHistoryLocation region[] */
+        'region[]'?: string[]
+        /** @description VocHistoryLocation exists[animals.flat.taxonomyId] */
+        'exists[animals.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[animals.flat.family] */
+        'exists[animals.flat.family]'?: boolean
+        /** @description VocHistoryLocation exists[animals.notes] */
+        'exists[animals.notes]'?: boolean
+        /** @description VocHistoryLocation exists[plants.flat.taxonomyId] */
+        'exists[plants.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[plants.notes] */
+        'exists[plants.notes]'?: boolean
+        /** @description VocHistoryLocation value */
+        value?: string
+        /** @description VocHistoryLocation animals.reference */
+        'animals.reference'?: string
+        /** @description VocHistoryLocation animals.notes */
+        'animals.notes'?: string
+        /** @description VocHistoryLocation plants.reference */
+        'plants.reference'?: string
+        /** @description VocHistoryLocation plants.notes */
+        'plants.notes'?: string
+        /** @description VocHistoryLocation region.value */
+        'region.value'?: string
+        /** @description VocHistoryLocation animals.flat.spanishName */
+        'animals.flat.spanishName'?: string
+        /**
+         * @description VocHistoryLocation search
+         * @example oak
+         */
+        search?: string
+        /** @description VocHistoryLocation order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.y] */
+        'order[point.y]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.x] */
+        'order[point.x]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
+      }
       header?: never
       path?: never
       cookie?: never
@@ -56286,111 +56829,167 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[value]'?: 'asc' | 'desc'
-        'order[region.value]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation id */
         id?: number
+        /** @description VocHistoryLocation id[] */
         'id[]'?: number[]
+        /** @description VocHistoryLocation animals.animal */
         'animals.animal'?: string
+        /** @description VocHistoryLocation animals.flat.taxonomyId */
         'animals.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation animals.flat.taxonomyId[] */
         'animals.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation animals.flat.class */
         'animals.flat.class'?: string
+        /** @description VocHistoryLocation animals.flat.class[] */
         'animals.flat.class[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.family */
         'animals.flat.family'?: string
+        /** @description VocHistoryLocation animals.flat.family[] */
         'animals.flat.family[]'?: string[]
+        /** @description VocHistoryLocation animals.flat.englishName */
         'animals.flat.englishName'?: string
+        /** @description VocHistoryLocation animals.chronologyLower */
         'animals.chronologyLower'?: number
-        'animals.chronologyLower[]'?: number[]
-        'animals.chronologyUpper'?: number
-        'animals.chronologyUpper[]'?: number[]
-        'animals.createdBy.email'?: string
-        'animals.createdBy.email[]'?: string[]
-        'animals.language'?: string
-        'animals.language[]'?: string[]
-        'plants.plant'?: string
-        'plants.flat.taxonomyId'?: number
-        'plants.flat.taxonomyId[]'?: number[]
-        'plants.flat.classId'?: number
-        'plants.flat.classId[]'?: number[]
-        'plants.flat.familyId'?: number
-        'plants.flat.familyId[]'?: number[]
-        'plants.flat.genusId'?: number
-        'plants.flat.genusId[]'?: number[]
-        'plants.language'?: string
-        'plants.language[]'?: string[]
-        'plants.chronologyLower'?: number
-        'plants.chronologyLower[]'?: number[]
-        'plants.chronologyUpper'?: number
-        'plants.chronologyUpper[]'?: number[]
-        'plants.createdBy.email'?: string
-        'plants.createdBy.email[]'?: string[]
-        region?: string
-        'region[]'?: string[]
-        'plants.chronologyLower[between]'?: string
-        'plants.chronologyLower[gt]'?: string
-        'plants.chronologyLower[gte]'?: string
-        'plants.chronologyLower[lt]'?: string
-        'plants.chronologyLower[lte]'?: string
-        'plants.chronologyUpper[between]'?: string
-        'plants.chronologyUpper[gt]'?: string
-        'plants.chronologyUpper[gte]'?: string
-        'plants.chronologyUpper[lt]'?: string
-        'plants.chronologyUpper[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
+        'animals.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyLower */
         'animals.chronologyLower[between]'?: string
-        'animals.chronologyLower[gt]'?: string
-        'animals.chronologyLower[gte]'?: string
-        'animals.chronologyLower[lt]'?: string
-        'animals.chronologyLower[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyLower[] */
+        'animals.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
+        'animals.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation animals.chronologyUpper */
         'animals.chronologyUpper[between]'?: string
-        'animals.chronologyUpper[gt]'?: string
-        'animals.chronologyUpper[gte]'?: string
-        'animals.chronologyUpper[lt]'?: string
-        'animals.chronologyUpper[lte]'?: string
+        /** @description VocHistoryLocation animals.chronologyUpper[] */
+        'animals.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation animals.createdBy.email */
+        'animals.createdBy.email'?: string
+        /** @description VocHistoryLocation animals.createdBy.email[] */
+        'animals.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation animals.language */
+        'animals.language'?: string
+        /** @description VocHistoryLocation animals.language[] */
+        'animals.language[]'?: string[]
+        /** @description VocHistoryLocation plants.plant */
+        'plants.plant'?: string
+        /** @description VocHistoryLocation plants.flat.taxonomyId */
+        'plants.flat.taxonomyId'?: number
+        /** @description VocHistoryLocation plants.flat.taxonomyId[] */
+        'plants.flat.taxonomyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.classId */
+        'plants.flat.classId'?: number
+        /** @description VocHistoryLocation plants.flat.classId[] */
+        'plants.flat.classId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.familyId */
+        'plants.flat.familyId'?: number
+        /** @description VocHistoryLocation plants.flat.familyId[] */
+        'plants.flat.familyId[]'?: number[]
+        /** @description VocHistoryLocation plants.flat.genusId */
+        'plants.flat.genusId'?: number
+        /** @description VocHistoryLocation plants.flat.genusId[] */
+        'plants.flat.genusId[]'?: number[]
+        /** @description VocHistoryLocation plants.language */
+        'plants.language'?: string
+        /** @description VocHistoryLocation plants.language[] */
+        'plants.language[]'?: string[]
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyLower */
+        'plants.chronologyLower[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyLower[] */
+        'plants.chronologyLower[]'?: number[]
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[gte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lt]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[lte]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[ne]'?: number
+        /** @description VocHistoryLocation plants.chronologyUpper */
+        'plants.chronologyUpper[between]'?: string
+        /** @description VocHistoryLocation plants.chronologyUpper[] */
+        'plants.chronologyUpper[]'?: number[]
+        /** @description VocHistoryLocation plants.createdBy.email */
+        'plants.createdBy.email'?: string
+        /** @description VocHistoryLocation plants.createdBy.email[] */
+        'plants.createdBy.email[]'?: string[]
+        /** @description VocHistoryLocation region */
+        region?: string
+        /** @description VocHistoryLocation region[] */
+        'region[]'?: string[]
+        /** @description VocHistoryLocation exists[animals.flat.taxonomyId] */
         'exists[animals.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[animals.flat.family] */
         'exists[animals.flat.family]'?: boolean
+        /** @description VocHistoryLocation exists[animals.notes] */
         'exists[animals.notes]'?: boolean
+        /** @description VocHistoryLocation exists[plants.flat.taxonomyId] */
         'exists[plants.flat.taxonomyId]'?: boolean
+        /** @description VocHistoryLocation exists[plants.notes] */
         'exists[plants.notes]'?: boolean
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: value
-         * @example cafè
-         */
+        /** @description VocHistoryLocation value */
         value?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.reference
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.reference */
         'animals.reference'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.notes
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.notes */
         'animals.notes'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: plants.reference
-         * @example cafè
-         */
+        /** @description VocHistoryLocation plants.reference */
         'plants.reference'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: plants.notes
-         * @example cafè
-         */
+        /** @description VocHistoryLocation plants.notes */
         'plants.notes'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: region.value
-         * @example cafè
-         */
+        /** @description VocHistoryLocation region.value */
         'region.value'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: animals.flat.spanishName
-         * @example cafè
-         */
+        /** @description VocHistoryLocation animals.flat.spanishName */
         'animals.flat.spanishName'?: string
         /**
-         * @description Case-insensitive contains search; alias 'search' targets 'value'. Supports dot-notation for nested relations.
+         * @description VocHistoryLocation search
          * @example oak
          */
         search?: string
+        /** @description VocHistoryLocation order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.y] */
+        'order[point.y]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[point.x] */
+        'order[point.x]'?: 'asc' | 'desc'
+        /** @description VocHistoryLocation order[region.value] */
+        'order[region.value]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -56549,6 +57148,7 @@ export interface operations {
   api_vocabularyhistorywritten_source_types_get_collection: {
     parameters: {
       query?: {
+        /** @description VocHistoryWrittenSourceType value */
         value?: string
       }
       header?: never
@@ -56607,6 +57207,7 @@ export interface operations {
   api_vocabularyindividualage_get_collection: {
     parameters: {
       query?: {
+        /** @description VocIndividualAge value */
         value?: string
       }
       header?: never
@@ -56665,6 +57266,7 @@ export interface operations {
   api_vocabularyindividualsex_get_collection: {
     parameters: {
       query?: {
+        /** @description VocIndividualSex value */
         value?: string
       }
       header?: never
@@ -56723,7 +57325,7 @@ export interface operations {
   api_vocabularymedia_objecttypes_get_collection: {
     parameters: {
       query?: {
-        /** @description Search case insensitive match across group and value fields */
+        /** @description VocMediaObjectType search */
         search?: string
       }
       header?: never
@@ -56782,6 +57384,7 @@ export interface operations {
   api_vocabularypotterydecorations_get_collection: {
     parameters: {
       query?: {
+        /** @description VocPotteryDecoration value */
         value?: string
       }
       header?: never
@@ -56841,7 +57444,7 @@ export interface operations {
     parameters: {
       query?: {
         /**
-         * @description Case-insensitive contains search; alias 'search' targets 'value'. Supports dot-notation for nested relations.
+         * @description VocPotteryFunctionalForm search
          * @example oak
          */
         search?: string
@@ -57014,6 +57617,7 @@ export interface operations {
   api_vocabularypotterysurface_treatments_get_collection: {
     parameters: {
       query?: {
+        /** @description VocPotterySurfaceTreatment value */
         value?: string
       }
       header?: never
@@ -57072,10 +57676,7 @@ export interface operations {
   api_vocabularyregions_get_collection: {
     parameters: {
       query?: {
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: value
-         * @example cafè
-         */
+        /** @description VocRegions value */
         value?: string
       }
       header?: never
@@ -57134,10 +57735,7 @@ export interface operations {
   api_vocabularysampletypes_get_collection: {
     parameters: {
       query?: {
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: value
-         * @example cafè
-         */
+        /** @description VocSampleType value */
         value?: string
       }
       header?: never
@@ -57253,12 +57851,12 @@ export interface operations {
     parameters: {
       query?: {
         /**
-         * @description Case-insensitive contains search; alias 'search' targets 'value'. Supports dot-notation for nested relations.
+         * @description VocZooBone search
          * @example oak
          */
         search?: string
         /**
-         * @description Filter by teeth - when true, shows only items with code MAX or N
+         * @description VocZooBone teeth
          * @example true
          */
         teeth?: string
@@ -57320,7 +57918,7 @@ export interface operations {
     parameters: {
       query?: {
         /**
-         * @description Case-insensitive contains search; alias 'search' targets 'value'. Supports dot-notation for nested relations.
+         * @description VocZooBoneEndPreserved search
          * @example oak
          */
         search?: string
@@ -57382,7 +57980,7 @@ export interface operations {
     parameters: {
       query?: {
         /**
-         * @description Case-insensitive contains search; alias 'search' targets 'value'. Supports dot-notation for nested relations.
+         * @description VocZooBonePart search
          * @example oak
          */
         search?: string
@@ -57443,6 +58041,7 @@ export interface operations {
   'api_vocabularyzoobone-side_get_collection': {
     parameters: {
       query?: {
+        /** @description VocZooBoneSide value */
         value?: string
       }
       header?: never
@@ -57505,20 +58104,29 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[code]'?: 'asc' | 'desc'
-        'order[value]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[spanishName]'?: 'asc' | 'desc'
-        'order[class]'?: 'asc' | 'desc'
-        'order[family]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy id */
         id?: number
+        /** @description VocZooTaxonomy id[] */
         'id[]'?: number[]
         /**
-         * @description Case-insensitive, accent-insensitive contains search; alias 'search' matches any of: value, englishName. Supports dot-notation for nested relations.
+         * @description VocZooTaxonomy search
          * @example oak
          */
         search?: string
+        /** @description VocZooTaxonomy order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[spanishName] */
+        'order[spanishName]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[class] */
+        'order[class]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[family] */
+        'order[family]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -57546,20 +58154,29 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[code]'?: 'asc' | 'desc'
-        'order[value]'?: 'asc' | 'desc'
-        'order[englishName]'?: 'asc' | 'desc'
-        'order[spanishName]'?: 'asc' | 'desc'
-        'order[class]'?: 'asc' | 'desc'
-        'order[family]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy id */
         id?: number
+        /** @description VocZooTaxonomy id[] */
         'id[]'?: number[]
         /**
-         * @description Case-insensitive, accent-insensitive contains search; alias 'search' matches any of: value, englishName. Supports dot-notation for nested relations.
+         * @description VocZooTaxonomy search
          * @example oak
          */
         search?: string
+        /** @description VocZooTaxonomy order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[code] */
+        'order[code]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[value] */
+        'order[value]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[englishName] */
+        'order[englishName]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[spanishName] */
+        'order[spanishName]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[class] */
+        'order[class]'?: 'asc' | 'desc'
+        /** @description VocZooTaxonomy order[family] */
+        'order[family]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never

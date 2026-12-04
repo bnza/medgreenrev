@@ -2,11 +2,11 @@
 
 namespace App\Entity\Vocabulary\Analysis;
 
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\SearchHierarchicalVocabularyFilter;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -23,6 +23,12 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new GetCollection(
             uriTemplate: '/analysis/types',
             order: ['group' => 'ASC', 'value' => 'ASC'],
+            parameters: [
+                'search' => new QueryParameter(
+                    filter: new SearchHierarchicalVocabularyFilter(),
+                    property: 'search',
+                ),
+            ],
         ),
         new Get(
             uriTemplate: '/analysis/types/{id}',
@@ -30,9 +36,6 @@ use Symfony\Component\Serializer\Attribute\Groups;
     ],
     routePrefix: 'vocabulary',
     paginationEnabled: false
-)]
-#[ApiFilter(
-    SearchHierarchicalVocabularyFilter::class,
 )]
 class Type
 {

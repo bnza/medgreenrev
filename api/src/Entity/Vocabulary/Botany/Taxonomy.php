@@ -2,10 +2,6 @@
 
 namespace App\Entity\Vocabulary\Botany;
 
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -13,8 +9,14 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\SearchMultiPropertyAliasFilter;
 use App\Entity\Data\View\BotanyTaxonomyView;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\IntegerExactQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
 use App\Repository\BotanyTaxonomyRepository;
 use App\Validator as AppAssert;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -40,12 +42,60 @@ use Symfony\Component\Validator\Constraints as Assert;
             paginationItemsPerPage: 100,
             paginationClientItemsPerPage: true,
             order: ['id' => 'ASC'],
+            parameters: [
+                'id' => new IntegerExactQueryParameter(property: 'id'),
+                'id[]' => new ArrayQueryParameter(property: 'id', itemsSchema: ['type' => 'integer']),
+                'level' => new IntegerExactQueryParameter(property: 'level'),
+                'level[]' => new ArrayQueryParameter(property: 'level', itemsSchema: ['type' => 'integer']),
+                'parent' => new IriQueryParameter(property: 'parent', targetClass: Taxonomy::class),
+                'parent[]' => new ArrayQueryParameter(property: 'parent'),
+                'flat.rank' => new IntegerRangeQueryParameter(property: 'flat.rank'),
+                'flat.rank[]' => new ArrayQueryParameter(property: 'flat.rank', itemsSchema: ['type' => 'integer']),
+                'search' => new QueryParameter(
+                    filter: new SearchMultiPropertyAliasFilter(properties: ['search' => ['flat.value', 'englishName']]),
+                    property: 'search',
+                ),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[value]' => new RequestedOrderQueryParameter(property: 'value'),
+                'order[level]' => new RequestedOrderQueryParameter(property: 'level'),
+                'order[englishName]' => new RequestedOrderQueryParameter(property: 'englishName'),
+                'order[spanishName]' => new RequestedOrderQueryParameter(property: 'spanishName'),
+                'order[flat.rank]' => new RequestedOrderQueryParameter(property: 'flat.rank'),
+                'order[flat.family]' => new RequestedOrderQueryParameter(property: 'flat.family'),
+                'order[flat.class]' => new RequestedOrderQueryParameter(property: 'flat.class'),
+                'order[flat.genus]' => new RequestedOrderQueryParameter(property: 'flat.genus'),
+                'order[flat.species]' => new RequestedOrderQueryParameter(property: 'flat.species'),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/data/vocabulary/botany/taxonomies',
             paginationEnabled: true,
             order: ['id' => 'DESC'],
-            normalizationContext: ['groups' => ['voc_botany_taxonomy:acl:read']]
+            normalizationContext: ['groups' => ['voc_botany_taxonomy:acl:read']],
+            parameters: [
+                'id' => new IntegerExactQueryParameter(property: 'id'),
+                'id[]' => new ArrayQueryParameter(property: 'id', itemsSchema: ['type' => 'integer']),
+                'level' => new IntegerExactQueryParameter(property: 'level'),
+                'level[]' => new ArrayQueryParameter(property: 'level', itemsSchema: ['type' => 'integer']),
+                'parent' => new IriQueryParameter(property: 'parent', targetClass: Taxonomy::class),
+                'parent[]' => new ArrayQueryParameter(property: 'parent'),
+                'flat.rank' => new IntegerRangeQueryParameter(property: 'flat.rank'),
+                'flat.rank[]' => new ArrayQueryParameter(property: 'flat.rank', itemsSchema: ['type' => 'integer']),
+                'search' => new QueryParameter(
+                    filter: new SearchMultiPropertyAliasFilter(properties: ['search' => ['flat.value', 'englishName']]),
+                    property: 'search',
+                ),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[value]' => new RequestedOrderQueryParameter(property: 'value'),
+                'order[level]' => new RequestedOrderQueryParameter(property: 'level'),
+                'order[englishName]' => new RequestedOrderQueryParameter(property: 'englishName'),
+                'order[spanishName]' => new RequestedOrderQueryParameter(property: 'spanishName'),
+                'order[flat.rank]' => new RequestedOrderQueryParameter(property: 'flat.rank'),
+                'order[flat.family]' => new RequestedOrderQueryParameter(property: 'flat.family'),
+                'order[flat.class]' => new RequestedOrderQueryParameter(property: 'flat.class'),
+                'order[flat.genus]' => new RequestedOrderQueryParameter(property: 'flat.genus'),
+                'order[flat.species]' => new RequestedOrderQueryParameter(property: 'flat.species'),
+            ],
         ),
         new Get(
             uriTemplate: '/vocabulary/botany/taxonomies/{id}',
@@ -70,38 +120,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     ],
     normalizationContext: ['groups' => ['voc_botany_taxonomy:read']],
     paginationEnabled: false,
-)]
-#[ApiFilter(OrderFilter::class, properties: [
-    'id',
-    'value',
-    'level',
-    'englishName',
-    'spanishName',
-    'flat.rank',
-    'flat.family',
-    'flat.class',
-    'flat.genus',
-    'flat.species']
-)]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'id' => 'exact',
-        'level' => 'exact',
-        'parent' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    RangeFilter::class,
-    properties: [
-        'flat.rank',
-    ]
-)]
-#[ApiFilter(
-    SearchMultiPropertyAliasFilter::class,
-    properties: [
-        'search' => ['flat.value', 'englishName'],
-    ]
 )]
 #[UniqueEntity(
     fields: ['value', 'parent'],

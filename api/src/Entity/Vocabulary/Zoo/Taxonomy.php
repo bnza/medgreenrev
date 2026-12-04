@@ -2,9 +2,6 @@
 
 namespace App\Entity\Vocabulary\Zoo;
 
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -12,7 +9,11 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
 use App\Doctrine\Filter\SearchMultiPropertyAliasFilter;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\IntegerExactQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
 use App\Repository\ZooTaxonomyRepository;
 use App\Validator as AppAssert;
 use Doctrine\ORM\Mapping as ORM;
@@ -37,12 +38,42 @@ use Symfony\Component\Validator\Constraints as Assert;
             paginationItemsPerPage: 100,
             paginationClientItemsPerPage: true,
             order: ['id' => 'ASC'],
+            parameters: [
+                'id' => new IntegerExactQueryParameter(property: 'id'),
+                'id[]' => new ArrayQueryParameter(property: 'id', itemsSchema: ['type' => 'integer']),
+                'search' => new QueryParameter(
+                    filter: new SearchMultiPropertyAliasFilter(properties: ['search' => ['value', 'englishName']]),
+                    property: 'search',
+                ),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[value]' => new RequestedOrderQueryParameter(property: 'value'),
+                'order[englishName]' => new RequestedOrderQueryParameter(property: 'englishName'),
+                'order[spanishName]' => new RequestedOrderQueryParameter(property: 'spanishName'),
+                'order[class]' => new RequestedOrderQueryParameter(property: 'class'),
+                'order[family]' => new RequestedOrderQueryParameter(property: 'family'),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/data/vocabulary/zoo/taxonomies',
             paginationEnabled: true,
             order: ['id' => 'DESC'],
             normalizationContext: ['groups' => ['voc_zoo_taxonomy:acl:read']],
+            parameters: [
+                'id' => new IntegerExactQueryParameter(property: 'id'),
+                'id[]' => new ArrayQueryParameter(property: 'id', itemsSchema: ['type' => 'integer']),
+                'search' => new QueryParameter(
+                    filter: new SearchMultiPropertyAliasFilter(properties: ['search' => ['value', 'englishName']]),
+                    property: 'search',
+                ),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[code]' => new RequestedOrderQueryParameter(property: 'code'),
+                'order[value]' => new RequestedOrderQueryParameter(property: 'value'),
+                'order[englishName]' => new RequestedOrderQueryParameter(property: 'englishName'),
+                'order[spanishName]' => new RequestedOrderQueryParameter(property: 'spanishName'),
+                'order[class]' => new RequestedOrderQueryParameter(property: 'class'),
+                'order[family]' => new RequestedOrderQueryParameter(property: 'family'),
+            ],
         ),
         new Get(
             uriTemplate: '/vocabulary/zoo/taxonomies/{id}',
@@ -68,14 +99,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     ],
     normalizationContext: ['groups' => ['voc_zoo_taxonomy:read']],
     paginationEnabled: false,
-)]
-#[ApiFilter(OrderFilter::class, properties: ['id', 'code', 'value', 'englishName', 'spanishName', 'class', 'family'])]
-#[ApiFilter(SearchFilter::class, properties: ['id' => 'exact'])]
-#[ApiFilter(
-    SearchMultiPropertyAliasFilter::class,
-    properties: [
-        'search' => ['value', 'englishName'],
-    ]
 )]
 #[UniqueEntity(
     fields: ['value'],

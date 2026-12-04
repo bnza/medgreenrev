@@ -2,16 +2,16 @@
 
 namespace App\Entity\Vocabulary\History;
 
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Post;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\IntegerExactQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -35,12 +35,30 @@ use Symfony\Component\Validator\Constraints as Assert;
             paginationItemsPerPage: 100,
             paginationClientItemsPerPage: true,
             order: ['id' => 'ASC'],
+            parameters: [
+                'id' => new IntegerExactQueryParameter(property: 'id'),
+                'id[]' => new ArrayQueryParameter(property: 'id', itemsSchema: ['type' => 'integer']),
+                'value' => new UnaccentedQueryParameter(property: 'value'),
+                'variant' => new UnaccentedQueryParameter(property: 'variant'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[value]' => new RequestedOrderQueryParameter(property: 'value'),
+                'order[variant]' => new RequestedOrderQueryParameter(property: 'variant'),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/data/vocabulary/history/authors',
             paginationEnabled: true,
             order: ['id' => 'DESC'],
             normalizationContext: ['groups' => ['voc_history_author:acl:read']],
+            parameters: [
+                'id' => new IntegerExactQueryParameter(property: 'id'),
+                'id[]' => new ArrayQueryParameter(property: 'id', itemsSchema: ['type' => 'integer']),
+                'value' => new UnaccentedQueryParameter(property: 'value'),
+                'variant' => new UnaccentedQueryParameter(property: 'variant'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[value]' => new RequestedOrderQueryParameter(property: 'value'),
+                'order[variant]' => new RequestedOrderQueryParameter(property: 'variant'),
+            ],
         ),
         new Post(
             uriTemplate: '/vocabulary/history/authors',
@@ -55,15 +73,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     ],
     normalizationContext: ['groups' => ['voc_history_author:read']],
     paginationEnabled: false
-)]
-#[ApiFilter(OrderFilter::class, properties: ['id', 'value', 'variant'])]
-#[ApiFilter(SearchFilter::class, properties: ['id' => 'exact'])]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'value',
-        'variant',
-    ]
 )]
 #[UniqueEntity(
     fields: ['value'],
