@@ -78,7 +78,7 @@ abstract class AbstractGeoserverFeatureCollectionProvider implements ProviderInt
             'page' => 1,
             'itemsPerPage' => 0,
         ];
-        $unfilteredOperation = $operation->withPaginationEnabled(true);
+        $unfilteredOperation = $operation->withPaginationEnabled(true)->withParameters([]);
         $unfilteredCollection = $this->doctrineOrmCollectionProvider->provide($unfilteredOperation, $uriVariables, $unfilteredContext);
         if (!$unfilteredCollection instanceof Paginator) {
             throw new HttpException(500, 'Invalid collection type');

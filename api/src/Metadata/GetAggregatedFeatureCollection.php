@@ -19,6 +19,7 @@ class GetAggregatedFeatureCollection extends HttpOperation implements Collection
         string $entityTypeName,
         array $normalizationContext = ['groups' => ['feature_collection:json:read']],
         array $propertyNames = [],
+        ?array $parameters = null,
     ) {
         parent::__construct(
             method: 'GET',
@@ -71,6 +72,7 @@ class GetAggregatedFeatureCollection extends HttpOperation implements Collection
                 ]
             ),
             paginationEnabled: false,
+            parameters: $parameters,
             normalizationContext: $normalizationContext,
             provider: GeoserverAggregatedFeatureCollectionProvider::class
         );

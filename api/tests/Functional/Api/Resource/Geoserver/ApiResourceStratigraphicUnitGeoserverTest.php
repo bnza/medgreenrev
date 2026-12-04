@@ -175,6 +175,14 @@ class ApiResourceStratigraphicUnitGeoserverTest extends AbstractApiTestCase
         ksort($expectedCounts);
         ksort($aggCounts);
         $this->assertSame($expectedCounts, $aggCounts, 'Aggregated site counts must match data endpoint grouping by site');
+
+        $countResponse = $this->apiRequest($client, 'GET', '/api/features/number_matched/stratigraphic_units?'.$filterParam);
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertSame(count($expectedCounts), $countResponse->toArray()['numberMatched']);
+
+        $emptyCountResponse = $this->apiRequest($client, 'GET', '/api/features/number_matched/stratigraphic_units?year=9999');
+        $this->assertResponseStatusCodeSame(200);
+        $this->assertSame(0, $emptyCountResponse->toArray()['numberMatched']);
     }
 
     public function testGetExport(): void
@@ -187,5 +195,16 @@ class ApiResourceStratigraphicUnitGeoserverTest extends AbstractApiTestCase
             'token' => $token,
         ]);
         $this->assertResponseStatusCodeSame(200);
+    }
+
+    public function testExportWithNoMatchingUnitsIsEmpty(): void
+    {
+        $client = self::createClient();
+        $token = $this->getUserToken($client, 'user_editor');
+
+        $this->apiRequest($client, 'GET', '/api/features/export/stratigraphic_units?year=9999', [
+            'token' => $token,
+        ]);
+        $this->assertResponseStatusCodeSame(204);
     }
 }

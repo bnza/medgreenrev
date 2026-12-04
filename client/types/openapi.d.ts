@@ -51284,97 +51284,193 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
         'mediaObjects.mediaObject.sha256'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
         'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
         'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
         'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
         'mediaObjects.mediaObject.type.group'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
         'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
         'mediaObjects.mediaObject.type'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
         'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
         'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
         'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
-        'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[area]'?: 'asc' | 'desc'
-        'order[building]'?: 'asc' | 'desc'
-        'order[year]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit site */
         site?: string
+        /** @description StratigraphicUnit site[] */
         'site[]'?: string[]
+        /** @description StratigraphicUnit area */
         area?: string
+        /** @description StratigraphicUnit area[] */
         'area[]'?: string[]
+        /** @description StratigraphicUnit building */
         building?: string
+        /** @description StratigraphicUnit building[] */
         'building[]'?: string[]
+        /** @description StratigraphicUnit chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'stratigraphicUnitContexts.context'?: string
-        'stratigraphicUnitContexts.context[]'?: string[]
-        'stratigraphicUnitSamples.sample'?: string
-        'stratigraphicUnitSamples.sample[]'?: string[]
-        'stratigraphicUnitContexts.context.name'?: string
-        number?: number
-        'number[]'?: number[]
-        year?: number
-        'year[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
-        'year[between]'?: string
-        'year[gt]'?: string
-        'year[gte]'?: string
-        'year[lt]'?: string
-        'year[lte]'?: string
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description StratigraphicUnit chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description StratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description StratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description StratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context */
+        'stratigraphicUnitContexts.context'?: string
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context[] */
+        'stratigraphicUnitContexts.context[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample */
+        'stratigraphicUnitSamples.sample'?: string
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample[] */
+        'stratigraphicUnitSamples.sample[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context.name */
+        'stratigraphicUnitContexts.context.name'?: string
+        /** @description StratigraphicUnit number */
+        number?: number
+        /** @description StratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description StratigraphicUnit number */
+        'number[between]'?: string
+        /** @description StratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description StratigraphicUnit year */
+        year?: number
+        /** @description StratigraphicUnit year */
+        'year[gt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[gte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[ne]'?: number
+        /** @description StratigraphicUnit year */
+        'year[between]'?: string
+        /** @description StratigraphicUnit year[] */
+        'year[]'?: number[]
+        /** @description StratigraphicUnit description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
+        /** @description StratigraphicUnit interpretation */
         interpretation?: string
+        /** @description StratigraphicUnit exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description StratigraphicUnit exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description StratigraphicUnit exists[description] */
         'exists[description]'?: boolean
+        /** @description StratigraphicUnit exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
-        /**
-         * @description Filter sample to only those from sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description When enabled, filters stratigraphic units to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description StratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[area] */
+        'order[area]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[building] */
+        'order[building]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
         search?: string
       }
       header?: never
@@ -51407,97 +51503,193 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
         'mediaObjects.mediaObject.sha256'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
         'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
         'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
         'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
         'mediaObjects.mediaObject.type.group'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
         'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
         'mediaObjects.mediaObject.type'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
         'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
         'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
         'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
-        'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[area]'?: 'asc' | 'desc'
-        'order[building]'?: 'asc' | 'desc'
-        'order[year]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit site */
         site?: string
+        /** @description StratigraphicUnit site[] */
         'site[]'?: string[]
+        /** @description StratigraphicUnit area */
         area?: string
+        /** @description StratigraphicUnit area[] */
         'area[]'?: string[]
+        /** @description StratigraphicUnit building */
         building?: string
+        /** @description StratigraphicUnit building[] */
         'building[]'?: string[]
+        /** @description StratigraphicUnit chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'stratigraphicUnitContexts.context'?: string
-        'stratigraphicUnitContexts.context[]'?: string[]
-        'stratigraphicUnitSamples.sample'?: string
-        'stratigraphicUnitSamples.sample[]'?: string[]
-        'stratigraphicUnitContexts.context.name'?: string
-        number?: number
-        'number[]'?: number[]
-        year?: number
-        'year[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
-        'year[between]'?: string
-        'year[gt]'?: string
-        'year[gte]'?: string
-        'year[lt]'?: string
-        'year[lte]'?: string
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description StratigraphicUnit chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description StratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description StratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description StratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context */
+        'stratigraphicUnitContexts.context'?: string
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context[] */
+        'stratigraphicUnitContexts.context[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample */
+        'stratigraphicUnitSamples.sample'?: string
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample[] */
+        'stratigraphicUnitSamples.sample[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context.name */
+        'stratigraphicUnitContexts.context.name'?: string
+        /** @description StratigraphicUnit number */
+        number?: number
+        /** @description StratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description StratigraphicUnit number */
+        'number[between]'?: string
+        /** @description StratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description StratigraphicUnit year */
+        year?: number
+        /** @description StratigraphicUnit year */
+        'year[gt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[gte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[ne]'?: number
+        /** @description StratigraphicUnit year */
+        'year[between]'?: string
+        /** @description StratigraphicUnit year[] */
+        'year[]'?: number[]
+        /** @description StratigraphicUnit description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
+        /** @description StratigraphicUnit interpretation */
         interpretation?: string
+        /** @description StratigraphicUnit exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description StratigraphicUnit exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description StratigraphicUnit exists[description] */
         'exists[description]'?: boolean
+        /** @description StratigraphicUnit exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
-        /**
-         * @description Filter sample to only those from sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description When enabled, filters stratigraphic units to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description StratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[area] */
+        'order[area]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[building] */
+        'order[building]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
         search?: string
       }
       header?: never
@@ -51732,97 +51924,193 @@ export interface operations {
       query?: {
         /** @description Export format: geojson, shapefile, csv, kml, gml3 */
         outputFormat?: 'geojson' | 'shapefile' | 'csv' | 'kml' | 'gml3'
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
         'mediaObjects.mediaObject.sha256'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
         'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
         'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
         'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
         'mediaObjects.mediaObject.type.group'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
         'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
         'mediaObjects.mediaObject.type'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
         'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
         'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
         'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
-        'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[area]'?: 'asc' | 'desc'
-        'order[building]'?: 'asc' | 'desc'
-        'order[year]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit site */
         site?: string
+        /** @description StratigraphicUnit site[] */
         'site[]'?: string[]
+        /** @description StratigraphicUnit area */
         area?: string
+        /** @description StratigraphicUnit area[] */
         'area[]'?: string[]
+        /** @description StratigraphicUnit building */
         building?: string
+        /** @description StratigraphicUnit building[] */
         'building[]'?: string[]
+        /** @description StratigraphicUnit chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'stratigraphicUnitContexts.context'?: string
-        'stratigraphicUnitContexts.context[]'?: string[]
-        'stratigraphicUnitSamples.sample'?: string
-        'stratigraphicUnitSamples.sample[]'?: string[]
-        'stratigraphicUnitContexts.context.name'?: string
-        number?: number
-        'number[]'?: number[]
-        year?: number
-        'year[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
-        'year[between]'?: string
-        'year[gt]'?: string
-        'year[gte]'?: string
-        'year[lt]'?: string
-        'year[lte]'?: string
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description StratigraphicUnit chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description StratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description StratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description StratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context */
+        'stratigraphicUnitContexts.context'?: string
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context[] */
+        'stratigraphicUnitContexts.context[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample */
+        'stratigraphicUnitSamples.sample'?: string
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample[] */
+        'stratigraphicUnitSamples.sample[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context.name */
+        'stratigraphicUnitContexts.context.name'?: string
+        /** @description StratigraphicUnit number */
+        number?: number
+        /** @description StratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description StratigraphicUnit number */
+        'number[between]'?: string
+        /** @description StratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description StratigraphicUnit year */
+        year?: number
+        /** @description StratigraphicUnit year */
+        'year[gt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[gte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[ne]'?: number
+        /** @description StratigraphicUnit year */
+        'year[between]'?: string
+        /** @description StratigraphicUnit year[] */
+        'year[]'?: number[]
+        /** @description StratigraphicUnit description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
+        /** @description StratigraphicUnit interpretation */
         interpretation?: string
+        /** @description StratigraphicUnit exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description StratigraphicUnit exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description StratigraphicUnit exists[description] */
         'exists[description]'?: boolean
+        /** @description StratigraphicUnit exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
-        /**
-         * @description Filter sample to only those from sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description When enabled, filters stratigraphic units to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description StratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[area] */
+        'order[area]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[building] */
+        'order[building]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never
@@ -51856,7 +52144,195 @@ export interface operations {
   }
   api_featuresextent_matchedstratigraphic_units_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
+        'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit site */
+        site?: string
+        /** @description StratigraphicUnit site[] */
+        'site[]'?: string[]
+        /** @description StratigraphicUnit area */
+        area?: string
+        /** @description StratigraphicUnit area[] */
+        'area[]'?: string[]
+        /** @description StratigraphicUnit building */
+        building?: string
+        /** @description StratigraphicUnit building[] */
+        'building[]'?: string[]
+        /** @description StratigraphicUnit chronologyLower */
+        chronologyLower?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description StratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description StratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description StratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context */
+        'stratigraphicUnitContexts.context'?: string
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context[] */
+        'stratigraphicUnitContexts.context[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample */
+        'stratigraphicUnitSamples.sample'?: string
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample[] */
+        'stratigraphicUnitSamples.sample[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context.name */
+        'stratigraphicUnitContexts.context.name'?: string
+        /** @description StratigraphicUnit number */
+        number?: number
+        /** @description StratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description StratigraphicUnit number */
+        'number[between]'?: string
+        /** @description StratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description StratigraphicUnit year */
+        year?: number
+        /** @description StratigraphicUnit year */
+        'year[gt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[gte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[ne]'?: number
+        /** @description StratigraphicUnit year */
+        'year[between]'?: string
+        /** @description StratigraphicUnit year[] */
+        'year[]'?: number[]
+        /** @description StratigraphicUnit description */
+        description?: string
+        /** @description StratigraphicUnit interpretation */
+        interpretation?: string
+        /** @description StratigraphicUnit exists[chronologyLower] */
+        'exists[chronologyLower]'?: boolean
+        /** @description StratigraphicUnit exists[chronologyUpper] */
+        'exists[chronologyUpper]'?: boolean
+        /** @description StratigraphicUnit exists[description] */
+        'exists[description]'?: boolean
+        /** @description StratigraphicUnit exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description When enabled, filters stratigraphic units to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
+        granted?: string
+        /** @description StratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[area] */
+        'order[area]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[building] */
+        'order[building]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+      }
       header?: never
       path?: never
       cookie?: never
@@ -51887,7 +52363,195 @@ export interface operations {
   }
   api_featuresnumber_matchedstratigraphic_units_get: {
     parameters: {
-      query?: never
+      query?: {
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
+        'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
+        'mediaObjects.mediaObject.sha256'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
+        'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
+        'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
+        'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
+        'mediaObjects.mediaObject.type.group'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
+        'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
+        'mediaObjects.mediaObject.type'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
+        'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
+        'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
+        'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
+        'mediaObjects.mediaObject.uploadDate'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[lte]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit site */
+        site?: string
+        /** @description StratigraphicUnit site[] */
+        'site[]'?: string[]
+        /** @description StratigraphicUnit area */
+        area?: string
+        /** @description StratigraphicUnit area[] */
+        'area[]'?: string[]
+        /** @description StratigraphicUnit building */
+        building?: string
+        /** @description StratigraphicUnit building[] */
+        'building[]'?: string[]
+        /** @description StratigraphicUnit chronologyLower */
+        chronologyLower?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[between]'?: string
+        /** @description StratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description StratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[between]'?: string
+        /** @description StratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context */
+        'stratigraphicUnitContexts.context'?: string
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context[] */
+        'stratigraphicUnitContexts.context[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample */
+        'stratigraphicUnitSamples.sample'?: string
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample[] */
+        'stratigraphicUnitSamples.sample[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context.name */
+        'stratigraphicUnitContexts.context.name'?: string
+        /** @description StratigraphicUnit number */
+        number?: number
+        /** @description StratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description StratigraphicUnit number */
+        'number[between]'?: string
+        /** @description StratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description StratigraphicUnit year */
+        year?: number
+        /** @description StratigraphicUnit year */
+        'year[gt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[gte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[ne]'?: number
+        /** @description StratigraphicUnit year */
+        'year[between]'?: string
+        /** @description StratigraphicUnit year[] */
+        'year[]'?: number[]
+        /** @description StratigraphicUnit description */
+        description?: string
+        /** @description StratigraphicUnit interpretation */
+        interpretation?: string
+        /** @description StratigraphicUnit exists[chronologyLower] */
+        'exists[chronologyLower]'?: boolean
+        /** @description StratigraphicUnit exists[chronologyUpper] */
+        'exists[chronologyUpper]'?: boolean
+        /** @description StratigraphicUnit exists[description] */
+        'exists[description]'?: boolean
+        /** @description StratigraphicUnit exists[mediaObjects] */
+        'exists[mediaObjects]'?: boolean
+        /** @description When enabled, filters stratigraphic units to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
+        granted?: string
+        /** @description StratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[area] */
+        'order[area]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[building] */
+        'order[building]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
+      }
       header?: never
       path?: never
       cookie?: never
@@ -51921,97 +52585,193 @@ export interface operations {
       query?: {
         /** @description BBOX filter: minx,miny,maxx,maxy[,CRS]. CRS defaults to EPSG:3857. */
         bbox?: string
-        'mediaObjects.mediaObject.public'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.public */
+        'mediaObjects.mediaObject.public'?: ('true' | 'false') | (0 | 1)
+        /** @description StratigraphicUnit exists[mediaObjects.mediaObject.description] */
         'exists[mediaObjects.mediaObject.description]'?: boolean
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256 */
         'mediaObjects.mediaObject.sha256'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.sha256[] */
         'mediaObjects.mediaObject.sha256[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.originalFilename */
         'mediaObjects.mediaObject.originalFilename'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.mimeType */
         'mediaObjects.mediaObject.mimeType'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group */
         'mediaObjects.mediaObject.type.group'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type.group[] */
         'mediaObjects.mediaObject.type.group[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type */
         'mediaObjects.mediaObject.type'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.type[] */
         'mediaObjects.mediaObject.type[]'?: string[]
+        /** @description StratigraphicUnit mediaObjects.mediaObject.description */
         'mediaObjects.mediaObject.description'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadedBy.email */
         'mediaObjects.mediaObject.uploadedBy.email'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate */
         'mediaObjects.mediaObject.uploadDate'?: string
-        'mediaObjects.mediaObject.uploadDate[]'?: string
-        'mediaObjects.mediaObject.size[between]'?: string
-        'mediaObjects.mediaObject.size[gt]'?: string
-        'mediaObjects.mediaObject.size[gte]'?: string
-        'mediaObjects.mediaObject.size[lt]'?: string
-        'mediaObjects.mediaObject.size[lte]'?: string
-        'mediaObjects.mediaObject.uploadDate[between]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[gte]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lt]'?: string
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
         'mediaObjects.mediaObject.uploadDate[lte]'?: string
-        'order[id]'?: 'asc' | 'desc'
-        'order[area]'?: 'asc' | 'desc'
-        'order[building]'?: 'asc' | 'desc'
-        'order[year]'?: 'asc' | 'desc'
-        'order[number]'?: 'asc' | 'desc'
-        'order[site.code]'?: 'asc' | 'desc'
-        'order[codeView.code]'?: 'asc' | 'desc'
-        'order[chronologyLower]'?: 'asc' | 'desc'
-        'order[chronologyUpper]'?: 'asc' | 'desc'
+        /**
+         * @deprecated
+         * @description StratigraphicUnit mediaObjects.mediaObject.uploadDate
+         */
+        'mediaObjects.mediaObject.uploadDate[ne]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.uploadDate[] */
+        'mediaObjects.mediaObject.uploadDate[]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[gte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lt]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[lte]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[ne]'?: number
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size */
+        'mediaObjects.mediaObject.size[between]'?: string
+        /** @description StratigraphicUnit mediaObjects.mediaObject.size[] */
+        'mediaObjects.mediaObject.size[]'?: number[]
+        /** @description StratigraphicUnit site */
         site?: string
+        /** @description StratigraphicUnit site[] */
         'site[]'?: string[]
+        /** @description StratigraphicUnit area */
         area?: string
+        /** @description StratigraphicUnit area[] */
         'area[]'?: string[]
+        /** @description StratigraphicUnit building */
         building?: string
+        /** @description StratigraphicUnit building[] */
         'building[]'?: string[]
+        /** @description StratigraphicUnit chronologyLower */
         chronologyLower?: number
-        'chronologyLower[]'?: number[]
-        chronologyUpper?: number
-        'chronologyUpper[]'?: number[]
-        'stratigraphicUnitContexts.context'?: string
-        'stratigraphicUnitContexts.context[]'?: string[]
-        'stratigraphicUnitSamples.sample'?: string
-        'stratigraphicUnitSamples.sample[]'?: string[]
-        'stratigraphicUnitContexts.context.name'?: string
-        number?: number
-        'number[]'?: number[]
-        year?: number
-        'year[]'?: number[]
-        'number[between]'?: string
-        'number[gt]'?: string
-        'number[gte]'?: string
-        'number[lt]'?: string
-        'number[lte]'?: string
-        'year[between]'?: string
-        'year[gt]'?: string
-        'year[gte]'?: string
-        'year[lt]'?: string
-        'year[lte]'?: string
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[gte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lt]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[lte]'?: number
+        /** @description StratigraphicUnit chronologyLower */
+        'chronologyLower[ne]'?: number
+        /** @description StratigraphicUnit chronologyLower */
         'chronologyLower[between]'?: string
-        'chronologyLower[gt]'?: string
-        'chronologyLower[gte]'?: string
-        'chronologyLower[lt]'?: string
-        'chronologyLower[lte]'?: string
+        /** @description StratigraphicUnit chronologyLower[] */
+        'chronologyLower[]'?: number[]
+        /** @description StratigraphicUnit chronologyUpper */
+        chronologyUpper?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[gte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lt]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[lte]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
+        'chronologyUpper[ne]'?: number
+        /** @description StratigraphicUnit chronologyUpper */
         'chronologyUpper[between]'?: string
-        'chronologyUpper[gt]'?: string
-        'chronologyUpper[gte]'?: string
-        'chronologyUpper[lt]'?: string
-        'chronologyUpper[lte]'?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: description
-         * @example cafè
-         */
+        /** @description StratigraphicUnit chronologyUpper[] */
+        'chronologyUpper[]'?: number[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context */
+        'stratigraphicUnitContexts.context'?: string
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context[] */
+        'stratigraphicUnitContexts.context[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample */
+        'stratigraphicUnitSamples.sample'?: string
+        /** @description StratigraphicUnit stratigraphicUnitSamples.sample[] */
+        'stratigraphicUnitSamples.sample[]'?: string[]
+        /** @description StratigraphicUnit stratigraphicUnitContexts.context.name */
+        'stratigraphicUnitContexts.context.name'?: string
+        /** @description StratigraphicUnit number */
+        number?: number
+        /** @description StratigraphicUnit number */
+        'number[gt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[gte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lt]'?: number
+        /** @description StratigraphicUnit number */
+        'number[lte]'?: number
+        /** @description StratigraphicUnit number */
+        'number[ne]'?: number
+        /** @description StratigraphicUnit number */
+        'number[between]'?: string
+        /** @description StratigraphicUnit number[] */
+        'number[]'?: number[]
+        /** @description StratigraphicUnit year */
+        year?: number
+        /** @description StratigraphicUnit year */
+        'year[gt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[gte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lt]'?: number
+        /** @description StratigraphicUnit year */
+        'year[lte]'?: number
+        /** @description StratigraphicUnit year */
+        'year[ne]'?: number
+        /** @description StratigraphicUnit year */
+        'year[between]'?: string
+        /** @description StratigraphicUnit year[] */
+        'year[]'?: number[]
+        /** @description StratigraphicUnit description */
         description?: string
-        /**
-         * @description Case insensitive unaccented string matching. Filters on: interpretation
-         * @example cafè
-         */
+        /** @description StratigraphicUnit interpretation */
         interpretation?: string
+        /** @description StratigraphicUnit exists[chronologyLower] */
         'exists[chronologyLower]'?: boolean
+        /** @description StratigraphicUnit exists[chronologyUpper] */
         'exists[chronologyUpper]'?: boolean
+        /** @description StratigraphicUnit exists[description] */
         'exists[description]'?: boolean
+        /** @description StratigraphicUnit exists[mediaObjects] */
         'exists[mediaObjects]'?: boolean
-        /**
-         * @description Filter sample to only those from sites where the current user has privileges. If no user is authenticated, returns empty set.
-         * @example true
-         */
+        /** @description When enabled, filters stratigraphic units to sites where the current user has privileges. Anonymous users receive no results; administrators are not restricted by this filter. An absent or false value leaves results unfiltered. This is a query filter, not an authorization control. */
         granted?: string
+        /** @description StratigraphicUnit order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[area] */
+        'order[area]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[building] */
+        'order[building]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[year] */
+        'order[year]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[number] */
+        'order[number]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[site.code] */
+        'order[site.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[codeView.code] */
+        'order[codeView.code]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyLower] */
+        'order[chronologyLower]'?: 'asc' | 'desc'
+        /** @description StratigraphicUnit order[chronologyUpper] */
+        'order[chronologyUpper]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never

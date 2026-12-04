@@ -2,12 +2,6 @@
 
 namespace App\Entity\Data;
 
-use ApiPlatform\Doctrine\Orm\Filter\ExistsFilter;
-use ApiPlatform\Doctrine\Orm\Filter\NumericFilter;
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -17,8 +11,6 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
-use App\Doctrine\Filter\Granted\GrantedParentSiteFilter;
-use App\Doctrine\Filter\UnaccentedSearchFilter;
 use App\Dto\Output\WfsGetFeatureCollectionExtentMatched;
 use App\Dto\Output\WfsGetFeatureCollectionNumberMatched;
 use App\Entity\Data\Botany\Charcoal;
@@ -29,9 +21,20 @@ use App\Entity\Data\Join\SampleStratigraphicUnit;
 use App\Entity\Data\View\Code\StratigraphicUnitCodeView;
 use App\Entity\Data\Zoo\Bone;
 use App\Entity\Data\Zoo\Tooth;
-use App\Metadata\Attribute\SubResourceFilters\ApiMediaObjectSubresourceFilters;
+use App\Entity\Vocabulary\MediaObject\Type as MediaObjectType;
 use App\Metadata\ExportFeatureCollection;
 use App\Metadata\GetAggregatedFeatureCollection;
+use App\Metadata\QueryParameter\ArrayQueryParameter;
+use App\Metadata\QueryParameter\BooleanQueryParameter;
+use App\Metadata\QueryParameter\DateTimeRangeQueryParameter;
+use App\Metadata\QueryParameter\ExactStringQueryParameter;
+use App\Metadata\QueryParameter\ExistsQueryParameter;
+use App\Metadata\QueryParameter\GrantedParentSiteQueryParameter;
+use App\Metadata\QueryParameter\IntegerRangeQueryParameter;
+use App\Metadata\QueryParameter\IriQueryParameter;
+use App\Metadata\QueryParameter\PartialStringQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
+use App\Metadata\QueryParameter\UnaccentedQueryParameter;
 use App\Repository\StratigraphicUnitRepository;
 use App\State\GeoserverAggregatedExtentMatchedProvider;
 use App\State\GeoserverAggregatedNumberMatchedProvider;
@@ -60,6 +63,59 @@ use Symfony\Component\Validator\Constraints as Assert;
             uriTemplate: '/data/stratigraphic_units',
             formats: ['jsonld' => 'application/ld+json', 'csv' => 'text/csv'],
             parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'area' => new ExactStringQueryParameter(property: 'area'),
+                'area[]' => new ArrayQueryParameter(property: 'area'),
+                'building' => new ExactStringQueryParameter(property: 'building'),
+                'building[]' => new ArrayQueryParameter(property: 'building'),
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'stratigraphicUnitContexts.context' => new IriQueryParameter(property: 'stratigraphicUnitContexts.context', targetClass: Context::class),
+                'stratigraphicUnitContexts.context[]' => new ArrayQueryParameter(property: 'stratigraphicUnitContexts.context'),
+                'stratigraphicUnitSamples.sample' => new IriQueryParameter(property: 'stratigraphicUnitSamples.sample', targetClass: Sample::class),
+                'stratigraphicUnitSamples.sample[]' => new ArrayQueryParameter(property: 'stratigraphicUnitSamples.sample'),
+                'stratigraphicUnitContexts.context.name' => new PartialStringQueryParameter(property: 'stratigraphicUnitContexts.context.name'),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'year' => new IntegerRangeQueryParameter(property: 'year'),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation'),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower'),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'granted' => new GrantedParentSiteQueryParameter(),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[area]' => new RequestedOrderQueryParameter(property: 'area'),
+                'order[building]' => new RequestedOrderQueryParameter(property: 'building'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
                 'search' => new QueryParameter(
                     filter: 'app.filter.su_code_search',
                     property: 'codeView.code',
@@ -76,6 +132,59 @@ use Symfony\Component\Validator\Constraints as Assert;
                 ),
             ],
             parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'area' => new ExactStringQueryParameter(property: 'area'),
+                'area[]' => new ArrayQueryParameter(property: 'area'),
+                'building' => new ExactStringQueryParameter(property: 'building'),
+                'building[]' => new ArrayQueryParameter(property: 'building'),
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'stratigraphicUnitContexts.context' => new IriQueryParameter(property: 'stratigraphicUnitContexts.context', targetClass: Context::class),
+                'stratigraphicUnitContexts.context[]' => new ArrayQueryParameter(property: 'stratigraphicUnitContexts.context'),
+                'stratigraphicUnitSamples.sample' => new IriQueryParameter(property: 'stratigraphicUnitSamples.sample', targetClass: Sample::class),
+                'stratigraphicUnitSamples.sample[]' => new ArrayQueryParameter(property: 'stratigraphicUnitSamples.sample'),
+                'stratigraphicUnitContexts.context.name' => new PartialStringQueryParameter(property: 'stratigraphicUnitContexts.context.name'),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'year' => new IntegerRangeQueryParameter(property: 'year'),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation'),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower'),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'granted' => new GrantedParentSiteQueryParameter(),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[area]' => new RequestedOrderQueryParameter(property: 'area'),
+                'order[building]' => new RequestedOrderQueryParameter(property: 'building'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
                 'search' => new QueryParameter(
                     filter: 'app.filter.su_code_search',
                     property: 'codeView.code',
@@ -102,6 +211,61 @@ use Symfony\Component\Validator\Constraints as Assert;
             typeName: 'mgr:archaeological_sites',
             parentAccessor: 'site',
             entityTypeName: 'mgr:stratigraphic_units',
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'area' => new ExactStringQueryParameter(property: 'area'),
+                'area[]' => new ArrayQueryParameter(property: 'area'),
+                'building' => new ExactStringQueryParameter(property: 'building'),
+                'building[]' => new ArrayQueryParameter(property: 'building'),
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'stratigraphicUnitContexts.context' => new IriQueryParameter(property: 'stratigraphicUnitContexts.context', targetClass: Context::class),
+                'stratigraphicUnitContexts.context[]' => new ArrayQueryParameter(property: 'stratigraphicUnitContexts.context'),
+                'stratigraphicUnitSamples.sample' => new IriQueryParameter(property: 'stratigraphicUnitSamples.sample', targetClass: Sample::class),
+                'stratigraphicUnitSamples.sample[]' => new ArrayQueryParameter(property: 'stratigraphicUnitSamples.sample'),
+                'stratigraphicUnitContexts.context.name' => new PartialStringQueryParameter(property: 'stratigraphicUnitContexts.context.name'),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'year' => new IntegerRangeQueryParameter(property: 'year'),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation'),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower'),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'granted' => new GrantedParentSiteQueryParameter(),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[area]' => new RequestedOrderQueryParameter(property: 'area'),
+                'order[building]' => new RequestedOrderQueryParameter(property: 'building'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+            ],
         ),
         new Get(
             uriTemplate: '/features/number_matched/stratigraphic_units',
@@ -109,6 +273,61 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_number_matched:read']],
             output: WfsGetFeatureCollectionNumberMatched::class,
             provider: GeoserverAggregatedNumberMatchedProvider::class,
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'area' => new ExactStringQueryParameter(property: 'area', hydra: false),
+                'area[]' => new ArrayQueryParameter(property: 'area'),
+                'building' => new ExactStringQueryParameter(property: 'building', hydra: false),
+                'building[]' => new ArrayQueryParameter(property: 'building'),
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'stratigraphicUnitContexts.context' => new IriQueryParameter(property: 'stratigraphicUnitContexts.context', targetClass: Context::class, hydra: false),
+                'stratigraphicUnitContexts.context[]' => new ArrayQueryParameter(property: 'stratigraphicUnitContexts.context'),
+                'stratigraphicUnitSamples.sample' => new IriQueryParameter(property: 'stratigraphicUnitSamples.sample', targetClass: Sample::class, hydra: false),
+                'stratigraphicUnitSamples.sample[]' => new ArrayQueryParameter(property: 'stratigraphicUnitSamples.sample'),
+                'stratigraphicUnitContexts.context.name' => new PartialStringQueryParameter(property: 'stratigraphicUnitContexts.context.name', hydra: false),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'year' => new IntegerRangeQueryParameter(property: 'year', hydra: false),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'granted' => new GrantedParentSiteQueryParameter(hydra: false),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[area]' => new RequestedOrderQueryParameter(property: 'area'),
+                'order[building]' => new RequestedOrderQueryParameter(property: 'building'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+            ],
         ),
         new Get(
             uriTemplate: '/features/extent_matched/stratigraphic_units',
@@ -116,79 +335,126 @@ use Symfony\Component\Validator\Constraints as Assert;
             normalizationContext: ['groups' => ['wfs_extent_matched:read']],
             output: WfsGetFeatureCollectionExtentMatched::class,
             provider: GeoserverAggregatedExtentMatchedProvider::class,
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description', hydra: false),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType', hydra: false),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename', hydra: false),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public', hydra: false),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256', hydra: false),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class, hydra: false),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group', hydra: false),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate', hydra: false),
+                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email', hydra: false),
+                // ------
+                'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class, hydra: false),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'area' => new ExactStringQueryParameter(property: 'area', hydra: false),
+                'area[]' => new ArrayQueryParameter(property: 'area'),
+                'building' => new ExactStringQueryParameter(property: 'building', hydra: false),
+                'building[]' => new ArrayQueryParameter(property: 'building'),
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower', hydra: false),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper', hydra: false),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'stratigraphicUnitContexts.context' => new IriQueryParameter(property: 'stratigraphicUnitContexts.context', targetClass: Context::class, hydra: false),
+                'stratigraphicUnitContexts.context[]' => new ArrayQueryParameter(property: 'stratigraphicUnitContexts.context'),
+                'stratigraphicUnitSamples.sample' => new IriQueryParameter(property: 'stratigraphicUnitSamples.sample', targetClass: Sample::class, hydra: false),
+                'stratigraphicUnitSamples.sample[]' => new ArrayQueryParameter(property: 'stratigraphicUnitSamples.sample'),
+                'stratigraphicUnitContexts.context.name' => new PartialStringQueryParameter(property: 'stratigraphicUnitContexts.context.name', hydra: false),
+                'number' => new IntegerRangeQueryParameter(property: 'number', hydra: false),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'year' => new IntegerRangeQueryParameter(property: 'year', hydra: false),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description', hydra: false),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation', hydra: false),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower', hydra: false),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper', hydra: false),
+                'exists[description]' => new ExistsQueryParameter(property: 'description', hydra: false),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects', hydra: false),
+                'granted' => new GrantedParentSiteQueryParameter(hydra: false),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[area]' => new RequestedOrderQueryParameter(property: 'area'),
+                'order[building]' => new RequestedOrderQueryParameter(property: 'building'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+            ],
         ),
         new ExportFeatureCollection(
             uriTemplate: '/features/export/stratigraphic_units',
             typeName: 'mgr:stratigraphic_units',
+            parameters: [
+                // ------ mediaObject subresource (prefix: `mediaObjects.mediaObject`)
+                'exists[mediaObjects.mediaObject.description]' => new ExistsQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.description' => new UnaccentedQueryParameter(property: 'mediaObjects.mediaObject.description'),
+                'mediaObjects.mediaObject.mimeType' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.mimeType'),
+                'mediaObjects.mediaObject.originalFilename' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.originalFilename'),
+                'mediaObjects.mediaObject.public' => new BooleanQueryParameter(property: 'mediaObjects.mediaObject.public'),
+                'mediaObjects.mediaObject.sha256' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.sha256[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.sha256'),
+                'mediaObjects.mediaObject.size' => new IntegerRangeQueryParameter(property: 'mediaObjects.mediaObject.size', hydra: false),
+                'mediaObjects.mediaObject.size[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.size', itemsSchema: ['type' => 'integer']),
+                'mediaObjects.mediaObject.type' => new IriQueryParameter(property: 'mediaObjects.mediaObject.type', targetClass: MediaObjectType::class),
+                'mediaObjects.mediaObject.type.group' => new ExactStringQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type.group[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type.group'),
+                'mediaObjects.mediaObject.type[]' => new ArrayQueryParameter(property: 'mediaObjects.mediaObject.type'),
+                'mediaObjects.mediaObject.uploadDate' => new DateTimeRangeQueryParameter(property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadDate[]' => new QueryParameter(schema: ['type' => 'string'], property: 'mediaObjects.mediaObject.uploadDate'),
+                'mediaObjects.mediaObject.uploadedBy.email' => new PartialStringQueryParameter(property: 'mediaObjects.mediaObject.uploadedBy.email'),
+                // ------
+                'site' => new IriQueryParameter(property: 'site', targetClass: ArchaeologicalSite::class),
+                'site[]' => new ArrayQueryParameter(property: 'site'),
+                'area' => new ExactStringQueryParameter(property: 'area'),
+                'area[]' => new ArrayQueryParameter(property: 'area'),
+                'building' => new ExactStringQueryParameter(property: 'building'),
+                'building[]' => new ArrayQueryParameter(property: 'building'),
+                'chronologyLower' => new IntegerRangeQueryParameter(property: 'chronologyLower'),
+                'chronologyLower[]' => new ArrayQueryParameter(property: 'chronologyLower', itemsSchema: ['type' => 'integer']),
+                'chronologyUpper' => new IntegerRangeQueryParameter(property: 'chronologyUpper'),
+                'chronologyUpper[]' => new ArrayQueryParameter(property: 'chronologyUpper', itemsSchema: ['type' => 'integer']),
+                'stratigraphicUnitContexts.context' => new IriQueryParameter(property: 'stratigraphicUnitContexts.context', targetClass: Context::class),
+                'stratigraphicUnitContexts.context[]' => new ArrayQueryParameter(property: 'stratigraphicUnitContexts.context'),
+                'stratigraphicUnitSamples.sample' => new IriQueryParameter(property: 'stratigraphicUnitSamples.sample', targetClass: Sample::class),
+                'stratigraphicUnitSamples.sample[]' => new ArrayQueryParameter(property: 'stratigraphicUnitSamples.sample'),
+                'stratigraphicUnitContexts.context.name' => new PartialStringQueryParameter(property: 'stratigraphicUnitContexts.context.name'),
+                'number' => new IntegerRangeQueryParameter(property: 'number'),
+                'number[]' => new ArrayQueryParameter(property: 'number', itemsSchema: ['type' => 'integer']),
+                'year' => new IntegerRangeQueryParameter(property: 'year'),
+                'year[]' => new ArrayQueryParameter(property: 'year', itemsSchema: ['type' => 'integer']),
+                'description' => new UnaccentedQueryParameter(property: 'description'),
+                'interpretation' => new UnaccentedQueryParameter(property: 'interpretation'),
+                'exists[chronologyLower]' => new ExistsQueryParameter(property: 'chronologyLower'),
+                'exists[chronologyUpper]' => new ExistsQueryParameter(property: 'chronologyUpper'),
+                'exists[description]' => new ExistsQueryParameter(property: 'description'),
+                'exists[mediaObjects]' => new ExistsQueryParameter(property: 'mediaObjects'),
+                'granted' => new GrantedParentSiteQueryParameter(),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[area]' => new RequestedOrderQueryParameter(property: 'area'),
+                'order[building]' => new RequestedOrderQueryParameter(property: 'building'),
+                'order[year]' => new RequestedOrderQueryParameter(property: 'year'),
+                'order[number]' => new RequestedOrderQueryParameter(property: 'number'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[codeView.code]' => new RequestedOrderQueryParameter(property: 'codeView.code'),
+                'order[chronologyLower]' => new RequestedOrderQueryParameter(property: 'chronologyLower'),
+                'order[chronologyUpper]' => new RequestedOrderQueryParameter(property: 'chronologyUpper'),
+            ],
         ),
     ],
     normalizationContext: ['groups' => ['sus:acl:read']],
     denormalizationContext: ['groups' => ['su:create']],
     order: ['id' => 'DESC'],
 )]
-#[ApiFilter(
-    OrderFilter::class,
-    properties: [
-        'id',
-        'area',
-        'building',
-        'year',
-        'number',
-        'site.code',
-        'codeView.code',
-        'chronologyLower',
-        'chronologyUpper',
-    ])]
-#[ApiFilter(
-    SearchFilter::class,
-    properties: [
-        'site' => 'exact',
-        'area' => 'exact',
-        'building' => 'exact',
-        'chronologyLower' => 'exact',
-        'chronologyUpper' => 'exact',
-        'stratigraphicUnitContexts.context' => 'exact',
-        'stratigraphicUnitSamples.sample' => 'exact',
-        'stratigraphicUnitContexts.context.name' => 'ipartial',
-    ]
-)]
-#[ApiFilter(
-    NumericFilter::class,
-    properties: [
-        'number',
-        'year',
-        'chronologyLower',
-        'chronologyUpper',
-    ]
-)]
-#[ApiFilter(
-    RangeFilter::class,
-    properties: [
-        'number',
-        'year',
-        'chronologyLower' => 'exact',
-        'chronologyUpper' => 'exact',
-    ]
-)]
-#[ApiFilter(
-    UnaccentedSearchFilter::class,
-    properties: [
-        'description',
-        'interpretation',
-    ]
-)]
-#[ApiFilter(
-    ExistsFilter::class,
-    properties: [
-        'chronologyLower',
-        'chronologyUpper',
-        'description',
-        'mediaObjects',
-    ]
-)]
-// #[ApiFilter(SearchStratigraphicUnitFilter::class)]
-#[ApiFilter(GrantedParentSiteFilter::class)]
-#[ApiMediaObjectSubresourceFilters('mediaObjects.mediaObject')]
 #[UniqueEntity(
     fields: ['site', 'year', 'number'],
     message: 'Duplicate [site, year, number] combination.',

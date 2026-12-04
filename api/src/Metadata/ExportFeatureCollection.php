@@ -29,6 +29,7 @@ class ExportFeatureCollection extends HttpOperation implements CollectionOperati
     public function __construct(
         string $uriTemplate,
         string $typeName,
+        ?array $parameters = null,
     ) {
         parent::__construct(
             method: 'GET',
@@ -52,6 +53,7 @@ class ExportFeatureCollection extends HttpOperation implements CollectionOperati
                 ]
             ),
             paginationEnabled: false,
+            parameters: $parameters,
             security: 'is_granted("IS_AUTHENTICATED_FULLY")',
             provider: GeoserverExportProvider::class,
         );
