@@ -12,11 +12,12 @@ final class PartialStringQueryParameter extends QueryParameter
         string $property,
         OpenApiParameter|false|null $openApi = null,
         ?false $hydra = null,
+        bool $caseSensitive = false,
     ) {
         parent::__construct(
             schema: ['type' => 'string'],
             openApi: $openApi,
-            filter: new PartialSearchFilter(),
+            filter: new PartialSearchFilter(caseSensitive: $caseSensitive),
             property: $property,
             hydra: $hydra,
             castToArray: false,

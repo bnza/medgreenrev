@@ -7,6 +7,8 @@ use ApiPlatform\Doctrine\Orm\Filter\ComparisonFilter;
 use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
 use ApiPlatform\Metadata\QueryParameter;
 use ApiPlatform\OpenApi\Model\Parameter as OpenApiParameter;
+use App\Validator\DecimalRangeQueryParameterValidator;
+use Symfony\Component\Validator\Constraints as Assert;
 
 final class DecimalRangeQueryParameter extends QueryParameter
 {
@@ -21,6 +23,7 @@ final class DecimalRangeQueryParameter extends QueryParameter
             filter: new ChainFilter([new ExactFilter(), new ComparisonFilter(new ExactFilter())]),
             property: $property,
             hydra: $hydra,
+            constraints: [new Assert\Callback([DecimalRangeQueryParameterValidator::class, 'validate'])],
             castToNativeType: false,
         );
     }
