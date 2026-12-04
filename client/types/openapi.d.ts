@@ -62713,9 +62713,13 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description SiteUserPrivilege order[id] */
         'order[id]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[site.code] */
         'order[site.code]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[user.email] */
         'order[user.email]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[privilege] */
         'order[privilege]'?: 'asc' | 'desc'
       }
       header?: never
@@ -62805,9 +62809,13 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description SiteUserPrivilege order[id] */
         'order[id]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[site.code] */
         'order[site.code]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[user.email] */
         'order[user.email]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[privilege] */
         'order[privilege]'?: 'asc' | 'desc'
       }
       header?: never
@@ -63065,9 +63073,13 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description SiteUserPrivilege order[id] */
         'order[id]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[site.code] */
         'order[site.code]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[user.email] */
         'order[user.email]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[privilege] */
         'order[privilege]'?: 'asc' | 'desc'
       }
       header?: never
@@ -63107,9 +63119,13 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
+        /** @description SiteUserPrivilege order[id] */
         'order[id]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[site.code] */
         'order[site.code]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[user.email] */
         'order[user.email]'?: 'asc' | 'desc'
+        /** @description SiteUserPrivilege order[privilege] */
         'order[privilege]'?: 'asc' | 'desc'
       }
       header?: never
@@ -66357,10 +66373,14 @@ export interface operations {
         page?: number
         /** @description The number of items per page */
         itemsPerPage?: number
-        'order[id]'?: 'asc' | 'desc'
-        'order[email]'?: 'asc' | 'desc'
-        'order[enabled]'?: 'asc' | 'desc'
+        /** @description User search */
         search?: string
+        /** @description User order[id] */
+        'order[id]'?: 'asc' | 'desc'
+        /** @description User order[email] */
+        'order[email]'?: 'asc' | 'desc'
+        /** @description User order[enabled] */
+        'order[enabled]'?: 'asc' | 'desc'
       }
       header?: never
       path?: never

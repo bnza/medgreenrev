@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Entity\Auth;
 
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -15,6 +13,7 @@ use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use App\Entity\Data\ArchaeologicalSite;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\Entity;
 use Doctrine\ORM\Mapping\Table;
@@ -56,7 +55,14 @@ use Symfony\Component\Validator\Constraints as Assert;
                 ),
             ]
         ),
-        new GetCollection(),
+        new GetCollection(
+            parameters: [
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[user.email]' => new RequestedOrderQueryParameter(property: 'user.email'),
+                'order[privilege]' => new RequestedOrderQueryParameter(property: 'privilege'),
+            ],
+        ),
         new GetCollection(
             uriTemplate: '/archaeological_sites/{parentId}/site_user_privileges',
             uriVariables: [
@@ -64,7 +70,13 @@ use Symfony\Component\Validator\Constraints as Assert;
                     toProperty: 'site',
                     fromClass: ArchaeologicalSite::class,
                 ),
-            ]
+            ],
+            parameters: [
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[user.email]' => new RequestedOrderQueryParameter(property: 'user.email'),
+                'order[privilege]' => new RequestedOrderQueryParameter(property: 'privilege'),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/users/{parentId}/site_user_privileges',
@@ -74,11 +86,23 @@ use Symfony\Component\Validator\Constraints as Assert;
                     fromClass: User::class,
                 ),
             ],
-            requirements: ['parentId' => '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}']
+            requirements: ['parentId' => '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'],
+            parameters: [
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[user.email]' => new RequestedOrderQueryParameter(property: 'user.email'),
+                'order[privilege]' => new RequestedOrderQueryParameter(property: 'privilege'),
+            ],
         ),
         new GetCollection(
             uriTemplate: '/users/me/site_user_privileges',
             security: 'is_granted("IS_AUTHENTICATED_FULLY")',
+            parameters: [
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[site.code]' => new RequestedOrderQueryParameter(property: 'site.code'),
+                'order[user.email]' => new RequestedOrderQueryParameter(property: 'user.email'),
+                'order[privilege]' => new RequestedOrderQueryParameter(property: 'privilege'),
+            ],
         ),
         new Post(
             denormalizationContext: ['groups' => ['site_user_privilege:create']],
@@ -105,7 +129,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     message: 'This user already has permissions set for this site.',
     groups: ['validation:site_user_privilege:create']
 )]
-#[ApiFilter(OrderFilter::class, properties: ['id', 'site.code', 'user.email', 'privilege'])]
 class SiteUserPrivilege
 {
     #[ORM\Id,

@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Entity\Auth;
 
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
@@ -13,9 +11,10 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
-use ApiPlatform\Metadata\QueryParameter;
 use App\Dto\Input\UserPasswordChangeInputDto;
 use App\Entity\Data\ArchaeologicalSite;
+use App\Metadata\QueryParameter\PartialStringQueryParameter;
+use App\Metadata\QueryParameter\RequestedOrderQueryParameter;
 use App\Repository\UserRepository;
 use App\State\CurrentUserProvider;
 use App\State\UserPasswordChangeProcessor;
@@ -53,10 +52,10 @@ use Symfony\Component\Validator\Constraints as Assert;
         new GetCollection(
             security: 'is_granted("ROLE_ADMIN") || is_granted("ROLE_EDITOR")',
             parameters: [
-                'search' => new QueryParameter(
-                    filter: 'app.filter.user_email_search',
-                    property: 'email',
-                ),
+                'search' => new PartialStringQueryParameter(property: 'email'),
+                'order[id]' => new RequestedOrderQueryParameter(property: 'id'),
+                'order[email]' => new RequestedOrderQueryParameter(property: 'email'),
+                'order[enabled]' => new RequestedOrderQueryParameter(property: 'enabled'),
             ],
         ),
         new Delete(
@@ -96,7 +95,6 @@ use Symfony\Component\Validator\Constraints as Assert;
     order: ['id' => 'DESC'],
     security: 'is_granted("ROLE_ADMIN")',
 )]
-#[ApiFilter(OrderFilter::class, properties: ['id', 'email', 'enabled'])]
 #[AppAssert\NotReferenced(User::class, message: 'Cannot delete the user because it is referenced by: {{ classes }}.', groups: ['validation:user:delete'])]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
